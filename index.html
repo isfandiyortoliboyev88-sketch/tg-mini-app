@@ -1,81 +1,212 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mening Mini App</title>
-  <!-- Telegram Mini App SDK -->
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--tg-theme-bg-color, #ffffff);
-      color: var(--tg-theme-text-color, #111111);
-      margin: 0;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 90vh;
-      text-align: center;
-    }
-    .card {
-      background-color: var(--tg-theme-secondary-bg-color, #f4f4f5);
-      padding: 24px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 360px;
-      box-sizing: border-box;
-    }
-    h1 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-    p {
-      font-size: 15px;
-      color: var(--tg-theme-hint-color, #666666);
-      margin-bottom: 20px;
-    }
-    button {
-      background-color: var(--tg-theme-button-color, #2481cc);
-      color: var(--tg-theme-button-text-color, #ffffff);
-      border: none;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      width: 100%;
-      cursor: pointer;
-    }
-    button:active {
-      opacity: 0.85;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Hamyon va Eslatma</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#fff);--card:var(--tg-theme-secondary-bg-color,#f1f2f6);--text:var(--tg-theme-text-color,#15161a);--hint:var(--tg-theme-hint-color,#7a7d87);--accent:var(--tg-theme-button-color,#6c5ce7);--on:var(--tg-theme-button-text-color,#fff)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:auto}
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;position:relative}
+.tabs button{flex:1;background:none;border:0;color:var(--text);padding:11px;font-size:15px;font-weight:600;position:relative;z-index:1;transition:color .3s}
+.tabs button.on{color:var(--on)}
+#slider{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--accent);border-radius:11px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+section{display:none}section.on{display:block;animation:up .35s}
+.hero{margin:14px 0;padding:20px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#6c5ce7,#00b8a9,#fd7e50);background-size:250% 250%;animation:flow 8s ease infinite}
+.hero b{display:block;font-size:30px;margin:4px 0}
+form{display:grid;gap:8px;background:var(--card);padding:14px;border-radius:16px}
+input,select{width:100%;min-width:0;padding:12px;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--text);font-size:16px}
+input:focus,select:focus{outline:0;border-color:var(--accent)}
+.go{padding:13px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-size:16px;font-weight:700;transition:transform .1s}
+.go:active{transform:scale(.96)}
+label.check{display:flex;gap:8px;align-items:center;font-size:14px}label.check input{width:18px;height:18px}
+.bar{margin:10px 0;font-size:13px}.bar div{display:flex;justify-content:space-between}
+.track{height:8px;background:var(--card);border-radius:8px;overflow:hidden;margin-top:4px}
+.fill{height:100%;width:0;background:var(--accent);border-radius:8px;transition:width .8s ease}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px;border-radius:14px;margin-top:8px;animation:up .3s}
+.item .info{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--hint);margin-top:2px}
+.item.hot{box-shadow:inset 4px 0 #ff4d6d}.item.done .info{opacity:.45;text-decoration:line-through}
+.icon{border:0;background:var(--bg);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:16px;flex:none}
+.item.out{transform:translateX(110%);opacity:0;transition:.3s}
+.empty{text-align:center;color:var(--hint);padding:28px}.empty span{display:block;font-size:44px;animation:float 2s ease-in-out infinite}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 1.4s ease-in forwards}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;background:#222;color:#fff;padding:12px;border-radius:12px;text-align:center;transform:translateY(150%);transition:.3s;visibility:hidden}
+#toast.on{transform:none;visibility:visible}
+.note{font-size:12px;color:var(--hint);text-align:center;margin:18px 0}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1 id="greeting">Salom!</h1>
-    <p>Birinchi Telegram Mini App muvaffaqiyatli ishga tushdi.</p>
-    <button onclick="handleClick()">Tugmani bosish</button>
-  </div>
+<main>
+<nav class="tabs"><i id="slider"></i><button class="on" data-t="0">💰 Xarajatlar</button><button data-t="1">📌 Eslatmalar</button></nav>
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand(); // Ilovani to'liq ekranga ochish
+<section class="on">
+<div class="hero">Shu oydagi xarajat<b id="month">0</b>Bugun: <span id="today">0</span></div>
+<form id="ef">
+<input id="sum" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" placeholder="Summa (so'm)" required>
+<select id="cat"><option>🍔 Ovqat</option><option>🚌 Yo'l</option><option>🏠 Uy</option><option>📚 O'qish</option><option>🎉 Dam olish</option><option>📦 Boshqa</option></select>
+<input id="note" maxlength="80" placeholder="Izoh (ixtiyoriy)">
+<button class="go">Qo'shish</button>
+</form>
+<div id="bars"></div><div id="elist"></div>
+</section>
 
-    // Telegram foydalanuvchi ismini olish
-    const user = tg.initDataUnsafe?.user;
-    if (user && user.first_name) {
-      document.getElementById("greeting").innerText = `Salom, ${user.first_name}!`;
+<section>
+<div class="hero">Bajarilmagan eslatmalar<b id="left">0</b>Muhimlari tepada turadi</div>
+<form id="rf">
+<input id="title" maxlength="120" placeholder="Nimani eslab qolish kerak?" required>
+<input id="date" type="date" aria-label="Muddat" required>
+<label class="check"><input id="hot" type="checkbox"> 🔥 Juda muhim</label>
+<button class="go">Saqlash</button>
+</form>
+<div id="rlist"></div>
+</section>
+<p class="note" id="where"></p>
+</main>
+<div id="toast"></div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+const cloud = tg && tg.initData && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
+if (tg) { tg.ready(); tg.expand(); }
+const $ = id => document.getElementById(id);
+let items = {};
+
+const store = {
+  load(done) {
+    if (!cloud) {
+      try { done(null, JSON.parse(localStorage.getItem('hamyon') || '{}')); } catch (e) { done(e); }
+      return;
     }
-
-    function handleClick() {
-      // Telefon vibratsiyasi (Haptic Feedback) va xabar chiqarish
-      tg.HapticFeedback.impactOccurred("medium");
-      tg.showAlert("Ajoyib! Mini App tugmasi ishlayapti.");
+    cloud.getKeys((err, keys) => {
+      if (err) return done(err);
+      if (!keys.length) return done(null, {});
+      cloud.getItems(keys, (err2, values) => {
+        if (err2) return done(err2);
+        const out = {};
+        for (const k in values) { try { out[k] = JSON.parse(values[k]); } catch (e) {} }
+        done(null, out);
+      });
+    });
+  },
+  save(key, val, done) {
+    if (cloud) {
+      const cb = err => done(!err);
+      val ? cloud.setItem(key, JSON.stringify(val), cb) : cloud.removeItem(key, cb);
+      return;
     }
-  </script>
+    try {
+      const next = { ...items };
+      val ? next[key] = val : delete next[key];
+      localStorage.setItem('hamyon', JSON.stringify(next));
+      done(true);
+    } catch (e) { done(false); }
+  }
+};
+
+function put(key, val, after) {
+  store.save(key, val, ok => {
+    if (!ok) return toast("Saqlanmadi. Internetni tekshiring.");
+    val ? items[key] = val : delete items[key];
+    render();
+    if (after) after();
+  });
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove('on'), 2500); }
+function buzz() { if (tg && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.impactOccurred('medium'); }
+function party() {
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = `hsl(${Math.random() * 360},85%,60%)`;
+    c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.append(c); setTimeout(() => c.remove(), 2000);
+  }
+}
+const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const money = n => n.toLocaleString('ru-RU') + " so'm";
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function row(title, sub, cls, buttons) {
+  const r = el('div', 'item ' + cls), info = el('div', 'info', title);
+  info.append(el('small', '', sub)); r.append(info);
+  buttons.forEach(([icon, label, fn]) => { const b = el('button', 'icon', icon); b.setAttribute('aria-label', label); b.onclick = () => fn(r); r.append(b); });
+  return r;
+}
+function remove(key, r) {
+  const ask = ok => { if (!ok) return; r.classList.add('out'); setTimeout(() => put(key, null), 300); };
+  tg && tg.initData && tg.isVersionAtLeast('6.2') ? tg.showConfirm("O'chirilsinmi?", ask) : ask(confirm("O'chirilsinmi?"));
+}
+const empty = (box, icon, text) => { const e = el('div', 'empty', text); e.prepend(el('span', '', icon)); box.append(e); };
+
+function render() {
+  const all = Object.entries(items), today = day(), month = today.slice(0, 7);
+  const ex = all.filter(([k]) => k[0] === 'e').sort((a, b) => b[0].localeCompare(a[0]));
+  const mine = ex.filter(([, v]) => v.d.startsWith(month));
+  const total = list => list.reduce((s, [, v]) => s + v.s, 0);
+  $('month').textContent = money(total(mine));
+  $('today').textContent = money(total(mine.filter(([, v]) => v.d === today)));
+
+  const cats = {}; mine.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
+  $('bars').replaceChildren();
+  Object.entries(cats).sort((a, b) => b[1] - a[1]).forEach(([c, s]) => {
+    const b = el('div', 'bar'), head = el('div'), track = el('div', 'track'), fill = el('div', 'fill');
+    head.append(el('span', '', c), el('span', '', money(s))); track.append(fill); b.append(head, track); $('bars').append(b);
+    setTimeout(() => fill.style.width = s / total(mine) * 100 + '%', 30);
+  });
+
+  $('elist').replaceChildren();
+  ex.slice(0, 50).forEach(([k, v]) => $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [['🗑', "O'chirish", r => remove(k, r)]])));
+  if (!ex.length) empty($('elist'), '🪙', "Hali xarajat yo'q. Birinchisini qo'shing!");
+
+  const rem = all.filter(([k]) => k[0] === 'r').sort(([, a], [, b]) => a.ok - b.ok || b.h - a.h || a.d.localeCompare(b.d));
+  $('left').textContent = rem.filter(([, v]) => !v.ok).length;
+  $('rlist').replaceChildren();
+  rem.forEach(([k, v]) => {
+    const n = Math.round((Date.parse(v.d) - Date.parse(today)) / 864e5);
+    const when = v.ok ? 'Bajarildi' : n === 0 ? '⏰ Bugun' : n > 0 ? `${n} kun qoldi` : `⚠️ ${-n} kun o'tdi`;
+    $('rlist').append(row((v.h ? '🔥 ' : '') + v.t, `${v.d} · ${when}`, v.ok ? 'done' : v.h || n <= 0 ? 'hot' : '', [
+      [v.ok ? '↩️' : '✅', v.ok ? 'Qaytarish' : 'Bajarildi', () => put(k, { ...v, ok: v.ok ? 0 : 1 }, () => { if (!v.ok) { party(); buzz(); } })],
+      ['🗑', "O'chirish", r => remove(k, r)]
+    ]));
+  });
+  if (!rem.length) empty($('rlist'), '🗓', "Eslatma yo'q. Muhim ishingizni yozing!");
+}
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  const t = +b.dataset.t;
+  $('slider').style.transform = `translateX(${t * 100}%)`;
+  document.querySelectorAll('.tabs button').forEach((x, i) => x.classList.toggle('on', i === t));
+  document.querySelectorAll('section').forEach((x, i) => x.classList.toggle('on', i === t));
+  buzz();
+});
+const newKey = p => p + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+function submit(form, prefix, make) {
+  form.onsubmit = e => {
+    e.preventDefault();
+    const val = make(); if (!val) return;
+    if (Object.keys(items).length >= 1000) return toast("Joy to'ldi. Eski yozuvlarni o'chiring.");
+    const btn = form.querySelector('.go'); btn.disabled = true;
+    const free = setTimeout(() => btn.disabled = false, 5000);
+    put(newKey(prefix), val, () => { clearTimeout(free); btn.disabled = false; form.reset(); $('date').value = day(); buzz(); toast('Saqlandi ✨'); });
+  };
+}
+submit($('ef'), 'e', () => { const s = Math.round(+$('sum').value); return s > 0 && { s, c: $('cat').value, n: $('note').value.trim(), d: day() }; });
+submit($('rf'), 'r', () => { const t = $('title').value.trim(); return t && { t, d: $('date').value, h: $('hot').checked ? 1 : 0, ok: 0 }; });
+
+$('date').value = day();
+$('where').textContent = cloud ? "Ma'lumotlar Telegram bulutida, o'z akkauntingizda saqlanadi." : "Ma'lumotlar shu qurilma brauzerida saqlanadi.";
+document.querySelectorAll('.go').forEach(b => b.disabled = true);
+store.load((err, data) => {
+  if (err) return toast("Yuklanmadi. Ilovani qayta oching.");
+  items = data;
+  document.querySelectorAll('.go').forEach(b => b.disabled = false);
+  render();
+});
+</script>
 </body>
 </html>
