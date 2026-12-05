@@ -2,80 +2,1076 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Hamyon va Eslatma</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:var(--tg-theme-bg-color,#fff);--card:var(--tg-theme-secondary-bg-color,#f1f2f6);--text:var(--tg-theme-text-color,#15161a);--hint:var(--tg-theme-hint-color,#7a7d87);--accent:var(--tg-theme-button-color,#6c5ce7);--on:var(--tg-theme-button-text-color,#fff)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:16px;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:460px;margin:auto}
-.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;position:relative}
-.tabs button{flex:1;background:none;border:0;color:var(--text);padding:11px;font-size:15px;font-weight:600;position:relative;z-index:1;transition:color .3s}
-.tabs button.on{color:var(--on)}
-#slider{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--accent);border-radius:11px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-section{display:none}section.on{display:block;animation:up .35s}
-.hero{margin:14px 0;padding:20px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#6c5ce7,#00b8a9,#fd7e50);background-size:250% 250%;animation:flow 8s ease infinite}
-.hero b{display:block;font-size:30px;margin:4px 0}
-form{display:grid;gap:8px;background:var(--card);padding:14px;border-radius:16px}
-input,select{width:100%;min-width:0;padding:12px;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--text);font-size:16px}
-input:focus,select:focus{outline:0;border-color:var(--accent)}
-.go{padding:13px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-size:16px;font-weight:700;transition:transform .1s}
-.go:active{transform:scale(.96)}
-label.check{display:flex;gap:8px;align-items:center;font-size:14px}label.check input{width:18px;height:18px}
-.bar{margin:10px 0;font-size:13px}.bar div{display:flex;justify-content:space-between}
-.track{height:8px;background:var(--card);border-radius:8px;overflow:hidden;margin-top:4px}
-.fill{height:100%;width:0;background:var(--accent);border-radius:8px;transition:width .8s ease}
-.item{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px;border-radius:14px;margin-top:8px;animation:up .3s}
-.item .info{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--hint);margin-top:2px}
-.item.hot{box-shadow:inset 4px 0 #ff4d6d}.item.done .info{opacity:.45;text-decoration:line-through}
-.icon{border:0;background:var(--bg);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:16px;flex:none}
-.item.out{transform:translateX(110%);opacity:0;transition:.3s}
-.empty{text-align:center;color:var(--hint);padding:28px}.empty span{display:block;font-size:44px;animation:float 2s ease-in-out infinite}
-.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 1.4s ease-in forwards}
-#toast{position:fixed;left:16px;right:16px;bottom:16px;background:#222;color:#fff;padding:12px;border-radius:12px;text-align:center;transform:translateY(150%);transition:.3s;visibility:hidden}
-#toast.on{transform:none;visibility:visible}
-.note{font-size:12px;color:var(--hint);text-align:center;margin:18px 0}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-@keyframes flow{50%{background-position:100% 50%}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --card: #eceae4;
+  --ink: #161b33;
+  --muted: #686d80;
+  --navy: #1b2240;
+  --beige: #dfd1c3;
+  --crimson: #c82323;
+  --crimson-deep: #7c0c0c;
+  --paper: #f6f1e7;
+  --border: rgba(22, 27, 51, 0.08);
+  --shadow: 0 12px 32px rgba(22, 27, 51, 0.08);
+  --accent: #1b2240;
+  --accent-on: #ffffff;
+}
+
+body.dark {
+  --bg: #0f121d;
+  --surface: #171b2b;
+  --card: #21263b;
+  --ink: #f3f4f8;
+  --muted: #9aa0b8;
+  --navy: #283154;
+  --beige: #3a342f;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --accent: #e03a3a;
+  --accent-on: #ffffff;
+}
+
+body.theme-emerald {
+  --navy: #13382c;
+  --accent: #13382c;
+  --beige: #d5e2da;
+}
+body.dark.theme-emerald {
+  --accent: #259b74;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background .25s, color .25s;
+}
+main { max-width: 470px; margin: 0 auto; }
+
+/* Top Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.brand-wrap small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+.brand-wrap h1 {
+  margin: 2px 0 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 11px 6px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.04);
+  transition: transform .15s;
+}
+.profile-pill:active { transform: scale(.96); }
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pill-meta { text-align: left; line-height: 1.15; }
+.pill-meta b { display: block; font-size: 12.5px; font-weight: 700; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill-meta span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+/* Vintage Typewriter Stage */
+.tw-stage {
+  position: relative;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 25%, #9b1313 0%, #6d0909 100%);
+  padding: 18px 18px 0;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(109, 9, 9, 0.26);
+  margin-bottom: 18px;
+  user-select: none;
+}
+.tw-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+.tw-btn {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(20, 8, 8, 0.42);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform .15s, background .2s;
+}
+.tw-btn:active { transform: scale(.93); }
+
+.tw-paper {
+  position: relative;
+  z-index: 2;
+  width: 86%;
+  margin: 14px auto -18px;
+  background: linear-gradient(180deg, #faf6ef 0%, #efe8dc 100%);
+  color: #231f20;
+  border-radius: 4px 4px 0 0;
+  padding: 20px 18px 34px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  text-align: center;
+  min-height: 176px;
+  transform-origin: bottom center;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.tw-paper.feed { animation: paperFeed .45s cubic-bezier(.22, 1, .36, 1); }
+@keyframes paperFeed {
+  0% { transform: translateY(18px); }
+  60% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+.tw-paper-photo {
+  width: 100%;
+  max-height: 112px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(35, 31, 32, 0.12);
+  display: none;
+}
+.tw-paper-photo.show { display: block; }
+.tw-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #8f1616;
+  margin: 0 0 8px;
+}
+.tw-rule {
+  height: 1.5px;
+  width: 78%;
+  margin: 0 auto 12px;
+  background: rgba(143, 22, 22, 0.45);
+}
+.tw-body {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #242021;
+  min-height: 64px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.tw-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: #8f1616;
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: blink .8s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.tw-machine {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: block;
+  margin-top: -2px;
+}
+
+/* Section Label */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 2px 10px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.sec-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* Animated Editorial Folders */
+.folders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.folder {
+  position: relative;
+  border-radius: 22px;
+  padding: 15px 14px 14px;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 168px;
+}
+.folder:active { transform: scale(.96); }
+.folder.f-money { background: var(--navy); color: #fff; }
+.folder.f-plan { background: var(--beige); color: #161b33; }
+.folder.f-fun {
+  grid-column: span 2;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 112px;
+  flex-direction: row;
+  align-items: center;
+}
+.folder-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 8px;
+}
+.f-money .folder-tab { background: rgba(255,255,255,.14); color: #fff; }
+.f-plan .folder-tab { background: rgba(22,27,51,.1); color: #161b33; }
+.f-fun .folder-tab { background: rgba(200,35,35,.12); color: var(--crimson); }
+
+.folder h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.folder p { margin: 4px 0 0; font-size: 12px; opacity: .82; line-height: 1.35; }
+.folder-stat {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folder-illus {
+  width: 74px;
+  height: 74px;
+  flex: none;
+}
+.f-money .folder-illus, .f-plan .folder-illus {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 68px;
+  height: 68px;
+  opacity: .95;
+  pointer-events: none;
+}
+
+/* Folder Modal Overlay (Blur + Slide Up) */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 29, 0.46);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .28s ease, visibility .28s;
+}
+.backdrop.open { opacity: 1; visibility: visible; }
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  max-height: 90vh;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+  z-index: 50;
+  overflow-y: auto;
+  transform: translateY(104%);
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.25);
+}
+.sheet.open { transform: translateY(0); }
+.sheet-handle {
+  width: 42px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--muted);
+  opacity: .35;
+  margin: 0 auto 12px;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.sheet-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Inside Folder Sub-pills */
+.sub-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.sub-pills::-webkit-scrollbar { display: none; }
+.sub-pill {
+  flex: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+}
+.sub-pill.on {
+  background: var(--accent);
+  color: var(--accent-on);
+  border-color: transparent;
+}
+
+/* Existing Functionality Cards & Forms */
+.stat-banner {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-banner small { opacity: .78; font-size: 12px; display: block; }
+.stat-banner b { font-size: 24px; font-weight: 800; display: block; margin-top: 2px; }
+.stat-banner .right { text-align: right; font-size: 12.5px; }
+
+.card-form {
+  display: grid;
+  gap: 9px;
+  background: var(--surface);
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+}
+textarea { resize: vertical; min-height: 76px; }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--crimson); }
+.btn-primary {
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s;
+}
+.btn-primary:active { transform: scale(.97); }
+.btn-secondary {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+label.check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; }
+label.check input { width: 18px; height: 18px; }
+
+.bar { margin: 10px 0; font-size: 12.5px; font-weight: 600; }
+.bar div { display: flex; justify-content: space-between; }
+.track { height: 7px; background: var(--card); border-radius: 8px; overflow: hidden; margin-top: 4px; }
+.fill { height: 100%; width: 0; background: var(--crimson); border-radius: 8px; transition: width .7s ease; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 11px 12px;
+  border-radius: 15px;
+  margin-top: 8px;
+}
+.item .info { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 14px; }
+.item small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 2px; }
+.item.hot { box-shadow: inset 4px 0 var(--crimson); }
+.item.done .info { opacity: .45; text-decoration: line-through; }
+.icon-btn {
+  border: 0;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  flex: none;
+  cursor: pointer;
+}
+.item.out { transform: translateX(110%); opacity: 0; transition: .28s; }
+
+.stage-box {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.stage-box b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.badge-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.badge-card.locked { opacity: .55; filter: grayscale(.6); }
+.badge-card span { font-size: 28px; display: block; margin-bottom: 6px; }
+.badge-card b { font-size: 13px; display: block; }
+.badge-card small { font-size: 11px; color: var(--muted); }
+
+.field-group { margin-bottom: 12px; }
+.field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.empty { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 13.5px; }
+.empty span { display: block; font-size: 38px; margin-bottom: 6px; }
+.note-foot { font-size: 11.5px; color: var(--muted); text-align: center; margin: 18px 0 0; }
+.confetti { position: fixed; top: -12px; width: 8px; height: 13px; pointer-events: none; z-index: 90; animation: fall 1.4s ease-in forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(600deg); } }
+
+#toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  max-width: 440px;
+  margin: 0 auto;
+  background: #161b33;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 100;
+  transform: translateY(160%);
+  transition: .28s;
+  visibility: hidden;
+}
+#toast.on { transform: none; visibility: visible; }
 </style>
 </head>
 <body>
 <main>
-<nav class="tabs"><i id="slider"></i><button class="on" data-t="0">💰 Xarajatlar</button><button data-t="1">📌 Eslatmalar</button></nav>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <small id="lbl-stage">1-BOSQICH · SHAXSIY YORDAMCHI</small>
+      <h1 id="lbl-greeting">Salom!</h1>
+    </div>
+    <button class="profile-pill" id="open-profile" type="button">
+      <div class="avatar" id="top-avatar">I</div>
+      <div class="pill-meta">
+        <b id="top-name">Foydalanuvchi</b>
+        <span id="top-meta">UZ · UTC+5</span>
+      </div>
+    </button>
+  </header>
 
-<section class="on">
-<div class="hero">Shu oydagi xarajat<b id="month">0</b>Bugun: <span id="today">0</span></div>
-<form id="ef">
-<input id="sum" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" placeholder="Summa (so'm)" required>
-<select id="cat"><option>🍔 Ovqat</option><option>🚌 Yo'l</option><option>🏠 Uy</option><option>📚 O'qish</option><option>🎉 Dam olish</option><option>📦 Boshqa</option></select>
-<input id="note" maxlength="80" placeholder="Izoh (ixtiyoriy)">
-<button class="go">Qo'shish</button>
-</form>
-<div id="bars"></div><div id="elist"></div>
-</section>
+  <!-- Vintage Typewriter Card: Kun so'zi & Duo -->
+  <section class="tw-stage" aria-label="Kun so'zi">
+    <div class="tw-controls">
+      <button class="tw-btn" id="tw-replay" type="button" title="Qayta yozish">↻</button>
+      <button class="tw-btn" id="tw-edit" type="button">✎ <span id="lbl-edit-btn">Tahrirlash</span></button>
+    </div>
 
-<section>
-<div class="hero">Bajarilmagan eslatmalar<b id="left">0</b>Muhimlari tepada turadi</div>
-<form id="rf">
-<input id="title" maxlength="120" placeholder="Nimani eslab qolish kerak?" required>
-<input id="date" type="date" aria-label="Muddat" required>
-<label class="check"><input id="hot" type="checkbox"> 🔥 Juda muhim</label>
-<button class="go">Saqlash</button>
-</form>
-<div id="rlist"></div>
-</section>
-<p class="note" id="where"></p>
+    <div class="tw-paper" id="tw-paper">
+      <img id="tw-photo" class="tw-paper-photo" alt="">
+      <h2 class="tw-heading" id="tw-title">KUN SO'ZI & DUO</h2>
+      <div class="tw-rule"></div>
+      <div class="tw-body"><span id="tw-typed"></span><span class="tw-cursor"></span></div>
+    </div>
+
+    <!-- Custom Vintage Red & Brass Typewriter Carriage SVG -->
+    <svg class="tw-machine" viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Platen knobs -->
+      <rect x="8" y="24" width="16" height="24" rx="4" fill="#2b2625"/>
+      <rect x="12" y="20" width="8" height="32" rx="2" fill="#b8924a"/>
+      <rect x="396" y="24" width="16" height="24" rx="4" fill="#2b2625"/>
+      <rect x="400" y="20" width="8" height="32" rx="2" fill="#b8924a"/>
+      <!-- Platen roller bar -->
+      <rect x="24" y="28" width="372" height="16" rx="4" fill="#231f20"/>
+      <!-- Paper bail bar & rollers -->
+      <rect x="36" y="22" width="348" height="4" rx="2" fill="#d6c5a3"/>
+      <rect x="96" y="18" width="24" height="11" rx="3" fill="#181516"/>
+      <rect x="300" y="18" width="24" height="11" rx="3" fill="#181516"/>
+      <!-- Red Typewriter Body -->
+      <path d="M22 44C22 38.477 26.477 34 32 34H388C393.523 34 398 38.477 398 44V112H22V44Z" fill="#b61c1c"/>
+      <path d="M22 44C22 38.477 26.477 34 32 34H388C393.523 34 398 38.477 398 44V54H22V44Z" fill="#d42828"/>
+      <!-- Inner Basket / Typebars -->
+      <path d="M98 112C98 66 148 44 210 44C272 44 322 66 322 112H98Z" fill="#241918"/>
+      <path d="M114 112C114 75 156 54 210 54C264 54 306 75 306 112H114Z" fill="#3a2a24"/>
+      <!-- Brass typebar rays -->
+      <g stroke="#c7a055" stroke-width="2" opacity="0.85">
+        <line x1="210" y1="108" x2="132" y2="74"/>
+        <line x1="210" y1="108" x2="148" y2="65"/>
+        <line x1="210" y1="108" x2="168" y2="59"/>
+        <line x1="210" y1="108" x2="189" y2="56"/>
+        <line x1="210" y1="108" x2="210" y2="55"/>
+        <line x1="210" y1="108" x2="231" y2="56"/>
+        <line x1="210" y1="108" x2="252" y2="59"/>
+        <line x1="210" y1="108" x2="272" y2="65"/>
+        <line x1="210" y1="108" x2="288" y2="74"/>
+      </g>
+      <!-- Center Brass Guide -->
+      <path d="M196 42H224L219 64H201L196 42Z" fill="#d4af63"/>
+      <rect x="206" y="42" width="8" height="22" fill="#473623"/>
+    </svg>
+  </section>
+
+  <!-- Folders Header -->
+  <div class="sec-head">
+    <h2 id="lbl-folders">Papkalar</h2>
+    <span id="lbl-tap-hint">Ochish uchun bosing</span>
+  </div>
+
+  <!-- Folders Grid -->
+  <section class="folders">
+    <!-- Folder 1: Money -->
+    <article class="folder f-money" data-folder="money">
+      <div>
+        <span class="folder-tab" id="tab-money">💰 Moliya</span>
+        <h3 id="f-money-title">Pul & Hamyon</h3>
+        <p id="f-money-sub">Xarajatlar, byudjet va qarz daftari</p>
+      </div>
+      <div class="folder-stat">
+        <span id="card-month-total">0 so'm</span>
+        <span>↗</span>
+      </div>
+      <!-- Custom Editorial Character Illustration: Wallet & Coin -->
+      <svg class="folder-illus" viewBox="0 0 90 90" fill="none">
+        <circle cx="62" cy="24" r="13" fill="#c82323"/>
+        <text x="58" y="29" fill="#fff" font-size="14" font-weight="800">$</text>
+        <path d="M26 78C26 60 36 52 48 52C60 52 68 60 68 78" fill="#dfd1c3" stroke="#fff" stroke-width="2.2"/>
+        <circle cx="47" cy="36" r="11" fill="#fff" stroke="#161b33" stroke-width="2.2"/>
+        <path d="M38 32C40 24 54 24 56 32" fill="#161b33"/>
+        <circle cx="44" cy="36" r="1.4" fill="#161b33"/>
+        <circle cx="51" cy="36" r="1.4" fill="#161b33"/>
+      </svg>
+    </article>
+
+    <!-- Folder 2: Daily Routine -->
+    <article class="folder f-plan" data-folder="plan">
+      <div>
+        <span class="folder-tab" id="tab-plan">📅 Reja</span>
+        <h3 id="f-plan-title">Kun tartibi</h3>
+        <p id="f-plan-sub">Vazifalar, odatlar va fokus taymer</p>
+      </div>
+      <div class="folder-stat">
+        <span id="card-tasks-left">0 ta faol</span>
+        <span>↗</span>
+      </div>
+      <!-- Custom Editorial Character Illustration: Planner & Clock -->
+      <svg class="folder-illus" viewBox="0 0 90 90" fill="none">
+        <rect x="52" y="14" width="24" height="24" rx="12" fill="#1b2240"/>
+        <path d="M64 20V26L68 29" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22 78C22 61 32 53 44 53C56 53 64 61 64 78" fill="#1b2240"/>
+        <circle cx="43" cy="37" r="11" fill="#fff" stroke="#161b33" stroke-width="2.2"/>
+        <path d="M34 34C35 25 51 25 52 34" fill="#c82323"/>
+        <circle cx="40" cy="37" r="1.4" fill="#161b33"/>
+        <circle cx="47" cy="37" r="1.4" fill="#161b33"/>
+      </svg>
+    </article>
+
+    <!-- Folder 3: Achievements & Fun -->
+    <article class="folder f-fun" data-folder="fun">
+      <div>
+        <span class="folder-tab" id="tab-fun">🏆 Motivatsiya</span>
+        <h3 id="f-fun-title">Yutuq nishonlari</h3>
+        <p id="f-fun-sub">Ketma-ket kunlar va faollik mukofotlari</p>
+      </div>
+      <!-- Custom Editorial Character Illustration: Trophy -->
+      <svg class="folder-illus" viewBox="0 0 90 90" fill="none">
+        <circle cx="45" cy="45" r="36" fill="#dfd1c3" opacity="0.55"/>
+        <path d="M31 24H59V40C59 48 53 54 45 54C37 54 31 48 31 40V24Z" fill="#c82323" stroke="#161b33" stroke-width="2.4"/>
+        <path d="M31 29H23C23 37 27 41 31 41" stroke="#161b33" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M59 29H67C67 37 63 41 59 41" stroke="#161b33" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="41" y="54" width="8" height="11" fill="#161b33"/>
+        <rect x="33" y="65" width="24" height="6" rx="3" fill="#1b2240"/>
+      </svg>
+    </article>
+  </section>
+
+  <p class="note-foot" id="where"></p>
 </main>
+
+<!-- Backdrop -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Sheet 1: Pul & Hamyon -->
+<div class="sheet" id="sheet-money">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2 id="sh-money-title">💰 Pul & Hamyon</h2>
+    <button class="close-btn" data-close type="button">✕</button>
+  </div>
+  <div class="sub-pills" id="money-pills">
+    <button class="sub-pill on" data-sub="m-exp" id="pill-exp">Xarajatlar</button>
+    <button class="sub-pill" data-sub="m-bud" id="pill-bud">Oylik byudjet</button>
+    <button class="sub-pill" data-sub="m-debt" id="pill-debt">Qarz daftari</button>
+    <button class="sub-pill" data-sub="m-chart" id="pill-chart">Diagramma</button>
+  </div>
+
+  <!-- Sub 1: Expenses (Active from original index.html) -->
+  <div class="sub-view" id="m-exp">
+    <div class="stat-banner">
+      <div>
+        <small id="lbl-month-exp">Shu oydagi xarajat</small>
+        <b id="month">0 so'm</b>
+      </div>
+      <div class="right">
+        <small id="lbl-today-exp">Bugun</small>
+        <strong id="today">0 so'm</strong>
+      </div>
+    </div>
+    <form class="card-form" id="ef">
+      <input id="sum" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" placeholder="Summa (so'm)" required>
+      <select id="cat">
+        <option>🍔 Ovqat</option>
+        <option>🚌 Yo'l</option>
+        <option>🏠 Uy</option>
+        <option>📚 O'qish</option>
+        <option>🎉 Dam olish</option>
+        <option>📦 Boshqa</option>
+      </select>
+      <input id="note" maxlength="80" placeholder="Izoh (ixtiyoriy)">
+      <button class="btn-primary" id="btn-add-exp" type="submit">Qo'shish</button>
+    </form>
+    <div id="bars"></div>
+    <div id="elist"></div>
+  </div>
+
+  <!-- Sub 2, 3, 4: Ready for Step 2 -->
+  <div class="sub-view" id="m-bud" style="display:none">
+    <div class="stage-box">
+      <b id="st-bud-t">Oylik byudjet, daromad va qoldiq</b>
+      <span id="st-bud-d">2-bosqichda oylik limit o'rnatish, limitdan oshganda ogohlantirish va daromad/qoldiq hisobi ulanadi.</span>
+    </div>
+  </div>
+  <div class="sub-view" id="m-debt" style="display:none">
+    <div class="stage-box">
+      <b id="st-debt-t">Qarz daftari (qaytarish sanasi bilan)</b>
+      <span id="st-debt-d">2-bosqichda kim kimga qancha bergani, qaytarish muddati va eslatma izohlari qo'shiladi.</span>
+    </div>
+  </div>
+  <div class="sub-view" id="m-chart" style="display:none">
+    <div class="stage-box">
+      <b id="st-chart-t">Doiraviy diagramma va haftalik hisobot</b>
+      <span id="st-chart-d">2-bosqichda kategoriyalar bo'yicha vizual doiraviy diagramma va haftalik tahlil qo'shiladi.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet 2: Kun tartibi -->
+<div class="sheet" id="sheet-plan">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2 id="sh-plan-title">📅 Kun tartibi</h2>
+    <button class="close-btn" data-close type="button">✕</button>
+  </div>
+  <div class="sub-pills" id="plan-pills">
+    <button class="sub-pill on" data-sub="p-rem" id="pill-rem">Reja & Eslatma</button>
+    <button class="sub-pill" data-sub="p-hab" id="pill-hab">Odatlar 🔥</button>
+    <button class="sub-pill" data-sub="p-pom" id="pill-pom">Fokus 25/5</button>
+  </div>
+
+  <!-- Sub 1: Reminders (Active from original index.html) -->
+  <div class="sub-view" id="p-rem">
+    <div class="stat-banner">
+      <div>
+        <small id="lbl-left-rem">Bajarilmagan rejalar</small>
+        <b id="left">0</b>
+      </div>
+      <div class="right">
+        <small id="lbl-prio-note">Muhimlari tepada</small>
+        <strong>🔥</strong>
+      </div>
+    </div>
+    <form class="card-form" id="rf">
+      <input id="title" maxlength="120" placeholder="Nimani eslab qolish kerak?" required>
+      <input id="date" type="date" aria-label="Muddat" required>
+      <label class="check"><input id="hot" type="checkbox"> <span id="lbl-hot">🔥 Juda muhim</span></label>
+      <button class="btn-primary" id="btn-save-rem" type="submit">Saqlash</button>
+    </form>
+    <div id="rlist"></div>
+  </div>
+
+  <!-- Sub 2, 3: Ready for Step 2 -->
+  <div class="sub-view" id="p-hab" style="display:none">
+    <div class="stage-box">
+      <b id="st-hab-t">Odatlar va ketma-ket kunlar (Streak 🔥)</b>
+      <span id="st-hab-d">2-bosqichda suv ichish, kitob o'qish va shaxsiy odatlar kuzatuvi qo'shiladi.</span>
+    </div>
+  </div>
+  <div class="sub-view" id="p-pom" style="display:none">
+    <div class="stage-box">
+      <b id="st-pom-t">Fokus taymeri (25 daqiqa ish / 5 daqiqa dam)</b>
+      <span id="st-pom-d">2-bosqichda ovozli va tebranishli Pomodoro taymeri ishga tushadi.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet 3: Yutuqlar -->
+<div class="sheet" id="sheet-fun">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2 id="sh-fun-title">🏆 Yutuq nishonlari</h2>
+    <button class="close-btn" data-close type="button">✕</button>
+  </div>
+  <div class="badge-grid" id="badge-grid"></div>
+</div>
+
+<!-- Sheet 4: Edit Typewriter (Kun so'zi & Duo) -->
+<div class="sheet" id="sheet-tw">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2 id="sh-tw-title">✎ Kun so'zi va Duo</h2>
+    <button class="close-btn" data-close type="button">✕</button>
+  </div>
+  <form class="card-form" id="tw-form">
+    <div class="preset-chips" id="tw-presets"></div>
+    <div class="field-group">
+      <label id="lbl-tw-head">Sarlavha (qog'oz tepasida)</label>
+      <input id="in-tw-title" maxlength="36" placeholder="KUN SO'ZI & DUO" required>
+    </div>
+    <div class="field-group">
+      <label id="lbl-tw-text">Matn (motivatsiya, duo yoki eslatma)</label>
+      <textarea id="in-tw-body" maxlength="240" required></textarea>
+    </div>
+    <div class="field-group">
+      <label id="lbl-tw-img">Rasm (ixtiyoriy, faqat shu qurilmada saqlanadi)</label>
+      <input id="in-tw-file" type="file" accept="image/*">
+      <button type="button" class="btn-secondary" id="btn-clear-tw-img" style="margin-top:6px;width:100%">Rasmni olib tashlash</button>
+    </div>
+    <button class="btn-primary" id="btn-save-tw" type="submit">Saqlash va yozish</button>
+  </form>
+</div>
+
+<!-- Sheet 5: Profile, Language, Timezone & Theme -->
+<div class="sheet" id="sheet-profile">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h2 id="sh-prof-title">👤 Profil va Sozlamalar</h2>
+    <button class="close-btn" data-close type="button">✕</button>
+  </div>
+  <form class="card-form" id="prof-form">
+    <div class="field-group">
+      <label id="lbl-p-name">Ismingiz</label>
+      <input id="in-p-name" maxlength="40" placeholder="Ismingiz" required>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-photo">Profil rasmi (qurilmada saqlanadi)</label>
+      <input id="in-p-file" type="file" accept="image/*">
+      <button type="button" class="btn-secondary" id="btn-clear-p-img" style="margin-top:6px;width:100%">Rasmni o'chirish</button>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-lang">Ilova tili</label>
+      <select id="in-p-lang">
+        <option value="uz">🇺🇿 O'zbek tili</option>
+        <option value="ru">🇷🇺 Русский язык</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-tz">Vaqt mintaqasi (eslatmalar uchun)</label>
+      <select id="in-p-tz">
+        <option value="Asia/Tashkent">UTC+5 — Toshkent / Samarqand</option>
+        <option value="Asia/Almaty">UTC+6 — Olmaota / Astana</option>
+        <option value="Asia/Dubai">UTC+4 — Dubay / Boku</option>
+        <option value="Europe/Moscow">UTC+3 — Moskva / Istanbul</option>
+        <option value="Europe/Berlin">UTC+1 — Berlin / Parij</option>
+        <option value="Europe/London">UTC+0 — London</option>
+        <option value="America/New_York">UTC-5 — Nyu-York</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-theme">Ko'rinish va rang mavzusi</label>
+      <select id="in-p-theme">
+        <option value="light-crimson">Editorial Oq & Qizil</option>
+        <option value="dark-crimson">Tungi Ko'k & Qizil</option>
+        <option value="light-emerald">Oq & Zumrad Yashil</option>
+        <option value="dark-emerald">Tungi & Zumrad Yashil</option>
+      </select>
+    </div>
+    <button class="btn-primary" id="btn-save-prof" type="submit">Sozlamalarni saqlash</button>
+  </form>
+</div>
+
 <div id="toast"></div>
+
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 const cloud = tg && tg.initData && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
 if (tg) { tg.ready(); tg.expand(); }
 const $ = id => document.getElementById(id);
+
 let items = {};
+const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+const defaultCfg = {
+  name: (tgUser && [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ')) || 'Foydalanuvchi',
+  lang: 'uz',
+  tz: 'Asia/Tashkent',
+  theme: (tg && tg.colorScheme === 'dark') ? 'dark-crimson' : 'light-crimson',
+  twTitle: "KUN SO'ZI & DUO",
+  twBody: "Allohim, bugungi kunimizga baraka, ishlarimizga rivoj va qalbimizga xotirjamlik ato et."
+};
+
+let cfg = { ...defaultCfg };
+let localMedia = { twPhoto: '', avatarPhoto: '' };
+
+try {
+  const savedMedia = JSON.parse(localStorage.getItem('hamyon_media') || '{}');
+  localMedia = { ...localMedia, ...savedMedia };
+} catch (e) {}
+
+const I18N = {
+  uz: {
+    stage: "1-BOSQICH · SHAXSIY YORDAMCHI",
+    greeting: n => `Salom, ${n}!`,
+    editBtn: "Tahrirlash",
+    folders: "Papkalar",
+    tapHint: "Ochish uchun bosing",
+    tabMoney: "💰 Moliya",
+    fMoneyT: "Pul & Hamyon",
+    fMoneyS: "Xarajatlar, byudjet va qarz daftari",
+    tabPlan: "📅 Reja",
+    fPlanT: "Kun tartibi",
+    fPlanS: "Vazifalar, odatlar va fokus taymer",
+    tabFun: "🏆 Motivatsiya",
+    fFunT: "Yutuq nishonlari",
+    fFunS: "Ketma-ket kunlar va faollik mukofotlari",
+    activeTasks: n => `${n} ta faol`,
+    currency: "so'm",
+    monthExp: "Shu oydagi xarajat",
+    todayExp: "Bugun",
+    addExp: "Qo'shish",
+    sumPh: "Summa (so'm)",
+    notePh: "Izoh (ixtiyoriy)",
+    leftRem: "Bajarilmagan rejalar",
+    prioNote: "Muhimlari tepada",
+    remPh: "Nimani eslab qolish kerak?",
+    hotLbl: "🔥 Juda muhim",
+    saveBtn: "Saqlash",
+    doneTxt: "Bajarildi",
+    todayTxt: "⏰ Bugun",
+    daysLeft: n => `${n} kun qoldi`,
+    daysOver: n => `⚠️ ${n} kun o'tdi`,
+    emptyExp: "Hali xarajat yo'q. Birinchisini qo'shing!",
+    emptyRem: "Reja yo'q. Muhim ishingizni yozing!",
+    confirmDel: "O'chirilsinmi?",
+    saved: "Saqlandi ✨",
+    cloudOn: "Ma'lumotlar Telegram bulutida xavfsiz saqlanadi.",
+    cloudOff: "Ma'lumotlar shu qurilmada saqlanadi.",
+    presets: [
+      { t: "KUN DUOSI", b: "Allohim, bugungi kunimizga baraka, rizqimizga kenglik va ishlarimizga xayrli natija ber." },
+      { t: "MOTIVATSIYA", b: "Kichik qadamlar har kuni takrorlansa, katta natijalarga aylanadi. Bugun ham to'xtama!" },
+      { t: "MAQSAD", b: "Vaqtim va pulim — eng katta sarmoyam. Bugun faqat muhim ishlarga diqqat qilaman." }
+    ]
+  },
+  ru: {
+    stage: "ЭТАП 1 · ЛИЧНЫЙ ПОМОЩНИК",
+    greeting: n => `Привет, ${n}!`,
+    editBtn: "Изменить",
+    folders: "Папки",
+    tapHint: "Нажмите, чтобы открыть",
+    tabMoney: "💰 Финансы",
+    fMoneyT: "Кошелёк",
+    fMoneyS: "Расходы, бюджет и книга долгов",
+    tabPlan: "📅 План",
+    fPlanT: "Распорядок дня",
+    fPlanS: "Задачи, привычки и фокус-таймер",
+    tabFun: "🏆 Мотивация",
+    fFunT: "Достижения",
+    fFunS: "Серии дней и награды за активность",
+    activeTasks: n => `${n} активных`,
+    currency: "сум",
+    monthExp: "Расходы за месяц",
+    todayExp: "Сегодня",
+    addExp: "Добавить",
+    sumPh: "Сумма (сум)",
+    notePh: "Комментарий (необязательно)",
+    leftRem: "Невыполненные задачи",
+    prioNote: "Важные сверху",
+    remPh: "Что нужно запомнить?",
+    hotLbl: "🔥 Очень важно",
+    saveBtn: "Сохранить",
+    doneTxt: "Выполнено",
+    todayTxt: "⏰ Сегодня",
+    daysLeft: n => `Осталось ${n} дн.`,
+    daysOver: n => `⚠️ Просрочено ${n} дн.`,
+    emptyExp: "Расходов пока нет. Добавьте первый!",
+    emptyRem: "Задач нет. Запишите важную цель!",
+    confirmDel: "Удалить запись?",
+    saved: "Сохранено ✨",
+    cloudOn: "Данные надёжно хранятся в облаке Telegram.",
+    cloudOff: "Данные сохраняются на этом устройстве.",
+    presets: [
+      { t: "СЛОВО ДНЯ", b: "Пусть сегодняшний день принесёт благополучие, ясность мыслей и успех в каждом деле." },
+      { t: "МОТИВАЦИЯ", b: "Маленькие шаги каждый день приводят к большим результатам. Продолжай двигаться!" },
+      { t: "ФОКУС", b: "Время и финансы любят порядок. Сегодня я управляю ими осознанно." }
+    ]
+  },
+  en: {
+    stage: "STEP 1 · PERSONAL ASSISTANT",
+    greeting: n => `Hello, ${n}!`,
+    editBtn: "Edit",
+    folders: "Folders",
+    tapHint: "Tap to open",
+    tabMoney: "💰 Finance",
+    fMoneyT: "Wallet",
+    fMoneyS: "Expenses, budget & debt ledger",
+    tabPlan: "📅 Routine",
+    fPlanT: "Daily Routine",
+    fPlanS: "Tasks, habits & focus timer",
+    tabFun: "🏆 Motivation",
+    fFunT: "Achievements",
+    fFunS: "Daily streaks & activity badges",
+    activeTasks: n => `${n} active`,
+    currency: "UZS",
+    monthExp: "Monthly spending",
+    todayExp: "Today",
+    addExp: "Add",
+    sumPh: "Amount",
+    notePh: "Note (optional)",
+    leftRem: "Pending tasks",
+    prioNote: "Priority on top",
+    remPh: "What do you want to remember?",
+    hotLbl: "🔥 High priority",
+    saveBtn: "Save",
+    doneTxt: "Completed",
+    todayTxt: "⏰ Today",
+    daysLeft: n => `${n}d left`,
+    daysOver: n => `⚠️ ${n}d overdue`,
+    emptyExp: "No expenses yet. Add your first one!",
+    emptyRem: "No tasks yet. Write down your plan!",
+    confirmDel: "Delete this item?",
+    saved: "Saved ✨",
+    cloudOn: "Data is safely stored in your Telegram Cloud.",
+    cloudOff: "Data is stored locally on this device.",
+    presets: [
+      { t: "WORD OF THE DAY", b: "May today bring clarity, steady progress, and barakah in every good effort." },
+      { t: "MOTIVATION", b: "Small disciplined steps repeated daily turn into remarkable results." },
+      { t: "FOCUS", b: "Time and money follow intention. Today I invest both wisely." }
+    ]
+  }
+};
+
+const t = () => I18N[cfg.lang] || I18N.uz;
 
 const store = {
   load(done) {
@@ -111,101 +1107,441 @@ const store = {
 
 function put(key, val, after) {
   store.save(key, val, ok => {
-    if (!ok) return toast("Saqlanmadi. Internetni tekshiring.");
+    if (!ok) return toast("Saqlanmadi / Error saving");
     val ? items[key] = val : delete items[key];
     render();
     if (after) after();
   });
 }
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove('on'), 2500); }
-function buzz() { if (tg && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.impactOccurred('medium'); }
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(el.t);
+  el.t = setTimeout(() => el.classList.remove('on'), 2400);
+}
+
+function buzz(style = 'light') {
+  if (tg && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.impactOccurred(style);
+}
+
 function party() {
-  for (let i = 0; i < 40; i++) {
-    const c = document.createElement('i'); c.className = 'confetti';
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement('i');
+    c.className = 'confetti';
     c.style.left = Math.random() * 100 + 'vw';
-    c.style.background = `hsl(${Math.random() * 360},85%,60%)`;
-    c.style.animationDelay = Math.random() * .4 + 's';
-    document.body.append(c); setTimeout(() => c.remove(), 2000);
+    c.style.background = `hsl(${Math.random() * 360}, 82%, 58%)`;
+    c.style.animationDelay = Math.random() * .35 + 's';
+    document.body.append(c);
+    setTimeout(() => c.remove(), 2000);
   }
 }
-const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const money = n => n.toLocaleString('ru-RU') + " so'm";
-function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// Timezone-aware YYYY-MM-DD
+function day(d = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: cfg.tz || 'Asia/Tashkent',
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(d);
+    const get = type => parts.find(p => p.type === type).value;
+    return `${get('year')}-${get('month')}-${get('day')}`;
+  } catch (e) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+}
+
+const money = n => `${n.toLocaleString('ru-RU')} ${t().currency}`;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
 function row(title, sub, cls, buttons) {
   const r = el('div', 'item ' + cls), info = el('div', 'info', title);
-  info.append(el('small', '', sub)); r.append(info);
-  buttons.forEach(([icon, label, fn]) => { const b = el('button', 'icon', icon); b.setAttribute('aria-label', label); b.onclick = () => fn(r); r.append(b); });
+  info.append(el('small', '', sub));
+  r.append(info);
+  buttons.forEach(([icon, label, fn]) => {
+    const b = el('button', 'icon-btn', icon);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.onclick = () => fn(r);
+    r.append(b);
+  });
   return r;
 }
+
 function remove(key, r) {
-  const ask = ok => { if (!ok) return; r.classList.add('out'); setTimeout(() => put(key, null), 300); };
-  tg && tg.initData && tg.isVersionAtLeast('6.2') ? tg.showConfirm("O'chirilsinmi?", ask) : ask(confirm("O'chirilsinmi?"));
+  const ask = ok => {
+    if (!ok) return;
+    r.classList.add('out');
+    setTimeout(() => put(key, null), 280);
+  };
+  tg && tg.initData && tg.isVersionAtLeast('6.2') ? tg.showConfirm(t().confirmDel, ask) : ask(confirm(t().confirmDel));
 }
-const empty = (box, icon, text) => { const e = el('div', 'empty', text); e.prepend(el('span', '', icon)); box.append(e); };
+
+const empty = (box, icon, text) => {
+  const e = el('div', 'empty', text);
+  e.prepend(el('span', '', icon));
+  box.append(e);
+};
+
+// Typewriter Engine
+let twTimer = null;
+function playTypewriter() {
+  clearInterval(twTimer);
+  const paper = $('tw-paper');
+  paper.classList.remove('feed');
+  void paper.offsetWidth;
+  paper.classList.add('feed');
+
+  $('tw-title').textContent = cfg.twTitle || defaultCfg.twTitle;
+  const photoEl = $('tw-photo');
+  if (localMedia.twPhoto) {
+    photoEl.src = localMedia.twPhoto;
+    photoEl.classList.add('show');
+  } else {
+    photoEl.removeAttribute('src');
+    photoEl.classList.remove('show');
+  }
+
+  const full = cfg.twBody || defaultCfg.twBody;
+  const target = $('tw-typed');
+  target.textContent = '';
+  let i = 0;
+  twTimer = setInterval(() => {
+    target.textContent += full[i] || '';
+    i++;
+    if (i >= full.length) clearInterval(twTimer);
+  }, 26);
+}
+
+// Apply Theme & Translations
+function applyProfileUI() {
+  const L = t();
+  document.documentElement.lang = cfg.lang;
+  document.body.className = '';
+  if (cfg.theme.startsWith('dark')) document.body.classList.add('dark');
+  if (cfg.theme.endsWith('emerald')) document.body.classList.add('theme-emerald');
+
+  const firstName = (cfg.name || 'User').split(' ')[0];
+  $('lbl-stage').textContent = L.stage;
+  $('lbl-greeting').textContent = L.greeting(firstName);
+  $('top-name').textContent = cfg.name;
+  const tzShort = (cfg.tz.split('/')[1] || cfg.tz).replace('_', ' ');
+  $('top-meta').textContent = `${cfg.lang.toUpperCase()} · ${tzShort}`;
+
+  const av = $('top-avatar');
+  av.replaceChildren();
+  if (localMedia.avatarPhoto) {
+    const img = document.createElement('img');
+    img.src = localMedia.avatarPhoto;
+    av.append(img);
+  } else {
+    av.textContent = (cfg.name || 'U').trim()[0].toUpperCase();
+  }
+
+  $('lbl-edit-btn').textContent = L.editBtn;
+  $('lbl-folders').textContent = L.folders;
+  $('lbl-tap-hint').textContent = L.tapHint;
+  $('tab-money').textContent = L.tabMoney;
+  $('f-money-title').textContent = L.fMoneyT;
+  $('f-money-sub').textContent = L.fMoneyS;
+  $('tab-plan').textContent = L.tabPlan;
+  $('f-plan-title').textContent = L.fPlanT;
+  $('f-plan-sub').textContent = L.fPlanS;
+  $('tab-fun').textContent = L.tabFun;
+  $('f-fun-title').textContent = L.fFunT;
+  $('f-fun-sub').textContent = L.fFunS;
+
+  $('lbl-month-exp').textContent = L.monthExp;
+  $('lbl-today-exp').textContent = L.todayExp;
+  $('sum').placeholder = L.sumPh;
+  $('note').placeholder = L.notePh;
+  $('btn-add-exp').textContent = L.addExp;
+
+  $('lbl-left-rem').textContent = L.leftRem;
+  $('lbl-prio-note').textContent = L.prioNote;
+  $('title').placeholder = L.remPh;
+  $('lbl-hot').textContent = L.hotLbl;
+  $('btn-save-rem').textContent = L.saveBtn;
+  $('where').textContent = cloud ? L.cloudOn : L.cloudOff;
+}
 
 function render() {
-  const all = Object.entries(items), today = day(), month = today.slice(0, 7);
-  const ex = all.filter(([k]) => k[0] === 'e').sort((a, b) => b[0].localeCompare(a[0]));
-  const mine = ex.filter(([, v]) => v.d.startsWith(month));
-  const total = list => list.reduce((s, [, v]) => s + v.s, 0);
-  $('month').textContent = money(total(mine));
-  $('today').textContent = money(total(mine.filter(([, v]) => v.d === today)));
+  if (items.cfg) cfg = { ...defaultCfg, ...items.cfg };
+  applyProfileUI();
 
-  const cats = {}; mine.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
+  const L = t();
+  const all = Object.entries(items);
+  const todayStr = day();
+  const monthStr = todayStr.slice(0, 7);
+
+  // Expenses (e_*)
+  const ex = all.filter(([k]) => k.startsWith('e_')).sort((a, b) => b[0].localeCompare(a[0]));
+  const mine = ex.filter(([, v]) => v.d && v.d.startsWith(monthStr));
+  const total = list => list.reduce((s, [, v]) => s + (v.s || 0), 0);
+  const monthTotal = total(mine);
+
+  $('month').textContent = money(monthTotal);
+  $('card-month-total').textContent = money(monthTotal);
+  $('today').textContent = money(total(mine.filter(([, v]) => v.d === todayStr)));
+
+  const cats = {};
+  mine.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
   $('bars').replaceChildren();
   Object.entries(cats).sort((a, b) => b[1] - a[1]).forEach(([c, s]) => {
     const b = el('div', 'bar'), head = el('div'), track = el('div', 'track'), fill = el('div', 'fill');
-    head.append(el('span', '', c), el('span', '', money(s))); track.append(fill); b.append(head, track); $('bars').append(b);
-    setTimeout(() => fill.style.width = s / total(mine) * 100 + '%', 30);
+    head.append(el('span', '', c), el('span', '', money(s)));
+    track.append(fill);
+    b.append(head, track);
+    $('bars').append(b);
+    setTimeout(() => fill.style.width = (monthTotal ? (s / monthTotal * 100) : 0) + '%', 30);
   });
 
   $('elist').replaceChildren();
-  ex.slice(0, 50).forEach(([k, v]) => $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [['🗑', "O'chirish", r => remove(k, r)]])));
-  if (!ex.length) empty($('elist'), '🪙', "Hali xarajat yo'q. Birinchisini qo'shing!");
-
-  const rem = all.filter(([k]) => k[0] === 'r').sort(([, a], [, b]) => a.ok - b.ok || b.h - a.h || a.d.localeCompare(b.d));
-  $('left').textContent = rem.filter(([, v]) => !v.ok).length;
-  $('rlist').replaceChildren();
-  rem.forEach(([k, v]) => {
-    const n = Math.round((Date.parse(v.d) - Date.parse(today)) / 864e5);
-    const when = v.ok ? 'Bajarildi' : n === 0 ? '⏰ Bugun' : n > 0 ? `${n} kun qoldi` : `⚠️ ${-n} kun o'tdi`;
-    $('rlist').append(row((v.h ? '🔥 ' : '') + v.t, `${v.d} · ${when}`, v.ok ? 'done' : v.h || n <= 0 ? 'hot' : '', [
-      [v.ok ? '↩️' : '✅', v.ok ? 'Qaytarish' : 'Bajarildi', () => put(k, { ...v, ok: v.ok ? 0 : 1 }, () => { if (!v.ok) { party(); buzz(); } })],
-      ['🗑', "O'chirish", r => remove(k, r)]
+  ex.slice(0, 50).forEach(([k, v]) => {
+    $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [
+      ['🗑', 'Delete', r => remove(k, r)]
     ]));
   });
-  if (!rem.length) empty($('rlist'), '🗓', "Eslatma yo'q. Muhim ishingizni yozing!");
+  if (!ex.length) empty($('elist'), '🪙', L.emptyExp);
+
+  // Reminders / Daily Plan (r_*)
+  const rem = all.filter(([k]) => k.startsWith('r_')).sort(([, a], [, b]) => a.ok - b.ok || b.h - a.h || a.d.localeCompare(b.d));
+  const activeCount = rem.filter(([, v]) => !v.ok).length;
+  $('left').textContent = activeCount;
+  $('card-tasks-left').textContent = L.activeTasks(activeCount);
+
+  $('rlist').replaceChildren();
+  rem.forEach(([k, v]) => {
+    const n = Math.round((Date.parse(v.d) - Date.parse(todayStr)) / 864e5);
+    const when = v.ok ? L.doneTxt : n === 0 ? L.todayTxt : n > 0 ? L.daysLeft(n) : L.daysOver(-n);
+    $('rlist').append(row((v.h ? '🔥 ' : '') + v.t, `${v.d} · ${when}`, v.ok ? 'done' : v.h || n <= 0 ? 'hot' : '', [
+      [v.ok ? '↩️' : '✅', 'Toggle', () => put(k, { ...v, ok: v.ok ? 0 : 1 }, () => { if (!v.ok) { party(); buzz('medium'); } })],
+      ['🗑', 'Delete', r => remove(k, r)]
+    ]));
+  });
+  if (!rem.length) empty($('rlist'), '🗓', L.emptyRem);
+
+  // Achievements preview
+  const doneCount = rem.filter(([, v]) => v.ok).length;
+  const badges = [
+    { icon: '🪙', title: 'Birinchi qadam', desc: '1-xarajat yozildi', ok: ex.length >= 1 },
+    { icon: '📊', title: 'Moliyachi', desc: '10 ta xarajat nazorati', ok: ex.length >= 10 },
+    { icon: '✅', title: 'Intizom', desc: '1-reja bajarildi', ok: doneCount >= 1 },
+    { icon: '🏆', title: '7 kunlik seriya', desc: '2-bosqichda faollashadi', ok: false }
+  ];
+  $('badge-grid').replaceChildren();
+  badges.forEach(b => {
+    const card = el('div', 'badge-card' + (b.ok ? '' : ' locked'));
+    card.append(el('span', '', b.icon), el('b', '', b.title), el('small', '', b.desc));
+    $('badge-grid').append(card);
+  });
 }
 
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  const t = +b.dataset.t;
-  $('slider').style.transform = `translateX(${t * 100}%)`;
-  document.querySelectorAll('.tabs button').forEach((x, i) => x.classList.toggle('on', i === t));
-  document.querySelectorAll('section').forEach((x, i) => x.classList.toggle('on', i === t));
-  buzz();
+// Folder Sheet Navigation
+let activeSheet = null;
+function openSheet(id) {
+  closeSheet(false);
+  activeSheet = $(id);
+  if (!activeSheet) return;
+  $('backdrop').classList.add('open');
+  activeSheet.classList.add('open');
+  buzz('medium');
+}
+function closeSheet(vibrate = true) {
+  $('backdrop').classList.remove('open');
+  document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
+  activeSheet = null;
+  if (vibrate) buzz('light');
+}
+
+document.querySelectorAll('[data-folder]').forEach(f => {
+  f.onclick = () => openSheet('sheet-' + f.dataset.folder);
 });
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeSheet());
+$('backdrop').onclick = () => closeSheet();
+
+// Sub-pills inside sheets
+function bindSubPills(containerId) {
+  const box = $(containerId);
+  box.querySelectorAll('.sub-pill').forEach(btn => {
+    btn.onclick = () => {
+      box.querySelectorAll('.sub-pill').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      const parent = box.parentElement;
+      parent.querySelectorAll('.sub-view').forEach(v => v.style.display = 'none');
+      const target = $(btn.dataset.sub);
+      if (target) target.style.display = 'block';
+      buzz('light');
+    };
+  });
+}
+bindSubPills('money-pills');
+bindSubPills('plan-pills');
+
+// Image compression helper (for device-only storage)
+function compressImage(file, maxW, done) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      done(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveLocalMedia() {
+  try { localStorage.setItem('hamyon_media', JSON.stringify(localMedia)); } catch (e) { toast("Rasm hajmi juda katta"); }
+}
+
+// Typewriter Editor
+$('tw-replay').onclick = () => { buzz('light'); playTypewriter(); };
+$('tw-edit').onclick = () => {
+  $('in-tw-title').value = cfg.twTitle;
+  $('in-tw-body').value = cfg.twBody;
+  $('in-tw-file').value = '';
+  const box = $('tw-presets');
+  box.replaceChildren();
+  t().presets.forEach(p => {
+    const c = el('button', 'chip', p.t);
+    c.type = 'button';
+    c.onclick = () => { $('in-tw-title').value = p.t; $('in-tw-body').value = p.b; buzz('light'); };
+    box.append(c);
+  });
+  openSheet('sheet-tw');
+};
+
+$('btn-clear-tw-img').onclick = () => {
+  localMedia.twPhoto = '';
+  saveLocalMedia();
+  playTypewriter();
+  toast(t().saved);
+};
+
+$('tw-form').onsubmit = e => {
+  e.preventDefault();
+  const nextCfg = {
+    ...cfg,
+    twTitle: $('in-tw-title').value.trim() || defaultCfg.twTitle,
+    twBody: $('in-tw-body').value.trim() || defaultCfg.twBody
+  };
+  const file = $('in-tw-file').files[0];
+  const finish = () => {
+    put('cfg', nextCfg, () => {
+      closeSheet(false);
+      playTypewriter();
+      buzz('medium');
+      toast(t().saved);
+    });
+  };
+  if (file) {
+    compressImage(file, 640, dataUrl => {
+      localMedia.twPhoto = dataUrl;
+      saveLocalMedia();
+      finish();
+    });
+  } else {
+    finish();
+  }
+};
+
+// Profile Editor
+$('open-profile').onclick = () => {
+  $('in-p-name').value = cfg.name;
+  $('in-p-lang').value = cfg.lang;
+  $('in-p-tz').value = cfg.tz;
+  $('in-p-theme').value = cfg.theme;
+  $('in-p-file').value = '';
+  openSheet('sheet-profile');
+};
+
+$('btn-clear-p-img').onclick = () => {
+  localMedia.avatarPhoto = '';
+  saveLocalMedia();
+  applyProfileUI();
+  toast(t().saved);
+};
+
+$('prof-form').onsubmit = e => {
+  e.preventDefault();
+  const nextCfg = {
+    ...cfg,
+    name: $('in-p-name').value.trim() || defaultCfg.name,
+    lang: $('in-p-lang').value,
+    tz: $('in-p-tz').value,
+    theme: $('in-p-theme').value
+  };
+  const file = $('in-p-file').files[0];
+  const finish = () => {
+    put('cfg', nextCfg, () => {
+      $('date').value = day();
+      closeSheet(false);
+      buzz('medium');
+      toast(t().saved);
+    });
+  };
+  if (file) {
+    compressImage(file, 240, dataUrl => {
+      localMedia.avatarPhoto = dataUrl;
+      saveLocalMedia();
+      finish();
+    });
+  } else {
+    finish();
+  }
+};
+
+// Expense & Reminder Forms (Preserved)
 const newKey = p => p + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
 function submit(form, prefix, make) {
   form.onsubmit = e => {
     e.preventDefault();
-    const val = make(); if (!val) return;
-    if (Object.keys(items).length >= 1000) return toast("Joy to'ldi. Eski yozuvlarni o'chiring.");
-    const btn = form.querySelector('.go'); btn.disabled = true;
-    const free = setTimeout(() => btn.disabled = false, 5000);
-    put(newKey(prefix), val, () => { clearTimeout(free); btn.disabled = false; form.reset(); $('date').value = day(); buzz(); toast('Saqlandi ✨'); });
+    const val = make();
+    if (!val) return;
+    if (Object.keys(items).length >= 1000) return toast("Joy to'ldi.");
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    const free = setTimeout(() => btn.disabled = false, 4000);
+    put(newKey(prefix), val, () => {
+      clearTimeout(free);
+      btn.disabled = false;
+      form.reset();
+      $('date').value = day();
+      buzz('medium');
+      toast(t().saved);
+    });
   };
 }
-submit($('ef'), 'e', () => { const s = Math.round(+$('sum').value); return s > 0 && { s, c: $('cat').value, n: $('note').value.trim(), d: day() }; });
-submit($('rf'), 'r', () => { const t = $('title').value.trim(); return t && { t, d: $('date').value, h: $('hot').checked ? 1 : 0, ok: 0 }; });
 
+submit($('ef'), 'e', () => {
+  const s = Math.round(+$('sum').value);
+  return s > 0 && { s, c: $('cat').value, n: $('note').value.trim(), d: day() };
+});
+submit($('rf'), 'r', () => {
+  const titleVal = $('title').value.trim();
+  return titleVal && { t: titleVal, d: $('date').value, h: $('hot').checked ? 1 : 0, ok: 0 };
+});
+
+// Boot
 $('date').value = day();
-$('where').textContent = cloud ? "Ma'lumotlar Telegram bulutida, o'z akkauntingizda saqlanadi." : "Ma'lumotlar shu qurilma brauzerida saqlanadi.";
-document.querySelectorAll('.go').forEach(b => b.disabled = true);
 store.load((err, data) => {
-  if (err) return toast("Yuklanmadi. Ilovani qayta oching.");
-  items = data;
-  document.querySelectorAll('.go').forEach(b => b.disabled = false);
+  if (err) toast("Yuklanmadi / Load error");
+  items = data || {};
   render();
+  playTypewriter();
 });
 </script>
 </body>
