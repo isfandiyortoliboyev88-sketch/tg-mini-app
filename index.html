@@ -2,134 +2,130 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#eaf1ec">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f6f2e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hamyon">
-<title>Hamyon va Eslatma</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Hamyon va Kun Tartibi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root {
-  --bg: #eaf1ec;
-  --glass: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(244,250,246,0.84) 100%);
-  --glass-strong: #ffffff;
-  --glass-border: rgba(30, 107, 75, 0.14);
-  --ink: #13261d;
-  --muted: #536c5f;
-  --accent: #1e6b4b;
-  --accent-soft: rgba(30, 107, 75, 0.12);
-  --accent-on: #ffffff;
-  --amber: #c98628;
-  --danger: #c84b4b;
-  --card-1: linear-gradient(155deg, #dff3e2 0%, #c8e9cf 100%);
-  --card-2: linear-gradient(155deg, #d2eee9 0%, #bae2db 100%);
-  --card-3: linear-gradient(155deg, #edf3df 0%, #dce8c9 100%);
-  --sheet-bg: #f3f8f4;
-  --shadow: 0 10px 26px rgba(19, 46, 33, 0.08);
-  --stack-shadow: 0 -5px 16px rgba(19, 46, 33, 0.05), 0 12px 24px rgba(19, 46, 33, 0.10);
+  --bg: #f6f2e9;
+  --surface: #ffffff;
+  --surface-soft: #efe9dc;
+  --border: rgba(24, 24, 24, 0.09);
+  --ink: #181818;
+  --muted: #6b665c;
+
+  /* 2-rasmdagi 3 asosiy rang */
+  --crimson: #9e1f2d;
+  --crimson-deep: #74141f;
+  --sand: #efd2ad;
+  --sand-ink: #1a1815;
+  --petrol: #175854;
+
+  --accent: #175854;
+  --accent-soft: rgba(23, 88, 84, 0.11);
+  --accent-on: #fcf9f2;
+  --amber: #c27d24;
+  --danger: #b83232;
+  --paper: #fcf8ef;
+
+  --shadow-sm: 0 4px 14px rgba(24, 20, 15, 0.06);
+  --shadow-card: 0 -4px 16px rgba(24, 20, 15, 0.06), 0 12px 26px rgba(24, 20, 15, 0.12);
 }
 
 body.dark {
-  --bg: #0c1712;
-  --glass: linear-gradient(145deg, rgba(26,48,38,0.95) 0%, rgba(18,35,27,0.92) 100%);
-  --glass-strong: #1b3127;
-  --glass-border: rgba(164, 218, 188, 0.18);
-  --ink: #ecf6f0;
-  --muted: #8fb09e;
-  --accent: #48c28c;
-  --accent-soft: rgba(72, 194, 140, 0.16);
-  --accent-on: #091a12;
-  --amber: #e6a84c;
-  --danger: #e56b6b;
-  --card-1: linear-gradient(155deg, #1b382a 0%, #142a20 100%);
-  --card-2: linear-gradient(155deg, #173430 0%, #112724 100%);
-  --card-3: linear-gradient(155deg, #233827 0%, #19291c 100%);
-  --sheet-bg: #101f18;
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-  --stack-shadow: 0 -6px 18px rgba(0, 0, 0, 0.28), 0 12px 26px rgba(0, 0, 0, 0.42);
-}
+  --bg: #121110;
+  --surface: #1c1a18;
+  --surface-soft: #262320;
+  --border: rgba(255, 248, 235, 0.1);
+  --ink: #f4efe6;
+  --muted: #9e9689;
 
-body.theme-mint {
-  --bg: #e6f2ef;
-  --accent: #16695c;
-  --card-1: linear-gradient(155deg, #d4f1ea 0%, #bce5dc 100%);
-  --card-2: linear-gradient(155deg, #dff2dd 0%, #c8e7c6 100%);
-  --card-3: linear-gradient(155deg, #eaf2e7 0%, #d5e6d3 100%);
+  --crimson: #8c1c28;
+  --crimson-deep: #61111a;
+  --sand: #d9b88f;
+  --sand-ink: #171512;
+  --petrol: #154d49;
+
+  --accent: #389c94;
+  --accent-soft: rgba(56, 156, 148, 0.16);
+  --accent-on: #0e1716;
+  --paper: #f7f1e3;
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 -4px 16px rgba(0, 0, 0, 0.3), 0 14px 28px rgba(0, 0, 0, 0.45);
 }
-body.dark.theme-mint { --bg: #091715; --accent: #3ec7b0; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
-  padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+  padding: 16px 15px 36px;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   transition: background .25s ease, color .25s ease;
-  overflow-x: hidden;
 }
 
 main {
-  max-width: 460px;
+  max-width: 440px;
   margin: 0 auto;
-  transition: transform .3s ease;
 }
-body.sheet-open main { transform: scale(0.97); }
 
-/* Top Header */
+/* Header */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .brand-wrap small {
   display: block;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 .brand-wrap h1 {
   margin: 2px 0 0;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 .profile-pill {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   padding: 5px 12px 5px 5px;
   border-radius: 999px;
   cursor: pointer;
   color: var(--ink);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
 }
 .profile-pill:active { transform: scale(.96); }
 .avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-on);
-  font-weight: 800;
-  font-size: 14px;
+  background: var(--petrol);
+  color: #fcf9f2;
+  font-weight: 700;
+  font-size: 13.5px;
   display: grid;
   place-items: center;
   overflow: hidden;
   flex: none;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.pill-meta { text-align: left; line-height: 1.18; }
+.pill-meta { text-align: left; line-height: 1.2; }
 .pill-meta b {
   display: block;
   font-size: 12.5px;
@@ -139,90 +135,91 @@ body.sheet-open main { transform: scale(0.97); }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.pill-meta span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.pill-meta span { font-size: 10.5px; color: var(--muted); font-weight: 500; }
 
-/* Botanical Glass Hero Card */
+/* 1-rasmdagi Mexanik Yozuv Mashinkasi (2-rasmdagi Qirmizi rangda) */
 .tw-stage {
   position: relative;
   border-radius: 26px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), var(--shadow);
-  padding: 15px;
+  background: radial-gradient(circle at 50% 0%, #b52636 0%, var(--crimson) 55%, var(--crimson-deep) 100%);
+  padding: 14px 16px 0;
+  box-shadow: 0 14px 30px rgba(116, 20, 31, 0.24);
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
   user-select: none;
 }
-.tw-leaf-bg {
-  position: absolute;
-  right: -12px;
-  bottom: -16px;
-  width: 124px;
-  height: 124px;
-  opacity: 0.12;
-  pointer-events: none;
-  color: var(--accent);
-}
-.tw-top {
+.tw-controls {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
+  gap: 7px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 4;
 }
-.tw-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 5px 11px;
-  border-radius: 999px;
-}
-.tw-controls { display: flex; gap: 6px; }
 .tw-btn {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-strong);
-  color: var(--ink);
-  height: 30px;
-  padding: 0 10px;
+  border: 1px solid rgba(255, 244, 224, 0.24);
+  background: rgba(24, 10, 12, 0.42);
+  color: #fcf8f0;
+  height: 31px;
+  min-width: 31px;
+  padding: 0 11px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  transition: transform .18s ease, background .18s ease;
 }
+.tw-btn:hover { background: rgba(24, 10, 12, 0.62); }
 .tw-btn:active { transform: scale(.93); }
+.tw-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .tw-paper {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
-  padding: 14px 15px;
-  min-height: 102px;
+  width: 88%;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #f3ece0 0%, var(--paper) 16%, #f8f2e4 100%);
+  color: #1f1b18;
+  border-radius: 6px 6px 0 0;
+  padding: 16px 18px 20px;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18), inset 0 -10px 16px rgba(35, 25, 15, 0.08);
+  min-height: 134px;
 }
-body.dark .tw-paper {
-  background: rgba(12, 24, 19, 0.65);
-  border-color: rgba(164, 218, 188, 0.14);
-}
-.tw-paper.feed { animation: paperPulse .4s ease; }
-@keyframes paperPulse {
-  0% { transform: translateY(6px); opacity: .75; }
+.tw-paper.feed { animation: paperFeed .45s cubic-bezier(.22, 1, .36, 1); }
+@keyframes paperFeed {
+  0% { transform: translateY(18px); opacity: .82; }
   100% { transform: translateY(0); opacity: 1; }
+}
+.tw-paper-head {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8c202c;
+  padding-bottom: 8px;
+  margin-bottom: 11px;
+  position: relative;
+}
+.tw-paper-head::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(158, 31, 45, 0.55), transparent);
 }
 .tw-paper-photo {
   width: 100%;
-  max-height: 120px;
+  max-height: 116px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 6px;
   margin-bottom: 10px;
   display: none;
 }
@@ -230,9 +227,10 @@ body.dark .tw-paper {
 .tw-body {
   font-family: 'Courier Prime', 'Courier New', monospace;
   font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink);
-  min-height: 54px;
+  line-height: 1.58;
+  color: #211d1a;
+  text-align: center;
+  min-height: 62px;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -240,87 +238,128 @@ body.dark .tw-paper {
   display: inline-block;
   width: 7px;
   height: 14px;
-  background: var(--accent);
-  border-radius: 2px;
+  background: #8c202c;
   vertical-align: -2px;
   margin-left: 2px;
   animation: blink .85s steps(2) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
 
+.tw-machine {
+  position: relative;
+  z-index: 3;
+  width: 96%;
+  margin: -3px auto 0;
+  display: block;
+}
+
 /* Section Header */
 .sec-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin: 4px 4px 12px;
+  margin: 0 4px 12px;
 }
-.sec-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
-.sec-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.sec-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; }
+.sec-head span { font-size: 12px; color: var(--muted); font-weight: 500; }
 
-/* Vertically Stacked Overlapping Sheet Cards */
+/* 2-rasmdagi 3 rangli ustma-ust varaqlar + 3-rasmdagi tiniq uslub */
 .stack-cards { display: flex; flex-direction: column; }
 .stack-card {
   position: relative;
   border-radius: 26px;
-  padding: 18px 20px 0;
-  height: 152px;
+  padding: 20px 22px 28px;
   cursor: pointer;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), var(--stack-shadow);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  box-shadow: var(--shadow-card);
   transition: transform .28s cubic-bezier(.22, 1, .36, 1);
   user-select: none;
 }
-body.dark .stack-card {
-  border-color: rgba(164, 218, 188, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), var(--stack-shadow);
-}
-.stack-card:not(:first-child) { margin-top: -20px; }
-.stack-card.sc-1 { background: var(--card-1); z-index: 1; }
-.stack-card.sc-2 { background: var(--card-2); z-index: 2; }
-.stack-card.sc-3 { background: var(--card-3); z-index: 3; height: 144px; }
+.stack-card:not(:first-child) { margin-top: -18px; }
 .stack-card:hover { transform: translateY(-6px); }
 .stack-card:active { transform: translateY(-2px) scale(0.985); }
 
-.sc-top {
+.stack-card.sc-1 {
+  background: var(--crimson);
+  color: #fcf8f0;
+  z-index: 1;
+}
+.stack-card.sc-2 {
+  background: var(--sand);
+  color: var(--sand-ink);
+  z-index: 2;
+}
+.stack-card.sc-3 {
+  background: var(--petrol);
+  color: #fcf8f0;
+  z-index: 3;
+  padding-bottom: 22px;
+}
+
+.sc-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  position: relative;
-  z-index: 2;
+  gap: 12px;
 }
-.sc-left h3 { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--ink); }
-.sc-left p { margin: 3px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.sc-left { display: flex; align-items: flex-start; gap: 13px; }
+.sc-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.sc-1 .sc-icon { background: rgba(255, 248, 238, 0.14); color: #fcf8f0; }
+.sc-2 .sc-icon { background: rgba(26, 24, 21, 0.08); color: var(--sand-ink); }
+.sc-3 .sc-icon { background: rgba(255, 248, 238, 0.14); color: #fcf8f0; }
+.sc-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.sc-title-wrap h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.sc-title-wrap p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+/* 2-rasmdagi BRAVE uslubidagi ingichka chiziq */
+.sc-rule {
+  height: 1px;
+  width: 44px;
+  margin-top: 12px;
+  opacity: 0.28;
+  background: currentColor;
+}
+
 .sc-right { text-align: right; flex: none; }
 .sc-right b {
   display: block;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
 }
-.sc-right span { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }
-
-.sc-mascot {
-  width: 114px;
-  height: 74px;
-  margin: 0 auto;
-  display: block;
-  pointer-events: none;
-  transition: transform .28s ease;
+.sc-right span {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
 }
-.stack-card:hover .sc-mascot { transform: translateY(-4px) scale(1.04); }
+.sc-1 .sc-right span, .sc-3 .sc-right span { background: rgba(255, 248, 238, 0.15); }
+.sc-2 .sc-right span { background: rgba(26, 24, 21, 0.08); }
 
-/* Modal Backdrop & Bottom Sheets */
+/* Bottom Sheets & Backdrop */
 .backdrop {
   position: fixed;
-  inset: 0;
-  background: rgba(9, 22, 16, 0.52);
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(16, 14, 12, 0.48);
   z-index: 40;
   opacity: 0;
   visibility: hidden;
@@ -333,295 +372,286 @@ body.dark .stack-card {
   left: 0;
   right: 0;
   bottom: 0;
-  max-width: 480px;
+  max-width: 460px;
   margin: 0 auto;
   max-height: 90vh;
-  background: var(--sheet-bg);
-  border-top: 1px solid var(--glass-border);
+  background: var(--bg);
   color: var(--ink);
-  border-radius: 28px 28px 0 0;
-  padding: 10px 16px calc(26px + env(safe-area-inset-bottom));
+  border-radius: 30px 30px 0 0;
+  padding: 10px 18px 30px;
   z-index: 50;
   overflow-y: auto;
   transform: translateY(104%);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
-  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.22);
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.2);
 }
 .sheet.open { transform: translateY(0); }
-.sheet-handle-zone { padding: 4px 0 10px; cursor: grab; touch-action: none; }
-.sheet-handle { width: 42px; height: 5px; border-radius: 99px; background: var(--muted); opacity: .35; margin: 0 auto; }
+.sheet-handle-zone { padding: 4px 0 12px; cursor: pointer; }
+.sheet-handle { width: 40px; height: 4.5px; border-radius: 99px; background: var(--muted); opacity: .32; margin: 0 auto; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .close-btn {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+  transition: transform .18s ease;
 }
+.close-btn:active { transform: scale(.9); }
 
-/* Sub-tabs */
+/* 3-rasmdagi kapsula tugmalar */
 .sub-pills {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   overflow-x: auto;
   padding-bottom: 8px;
-  margin-bottom: 12px;
-  scrollbar-width: none;
+  margin-bottom: 14px;
 }
-.sub-pills::-webkit-scrollbar { display: none; }
 .sub-pill {
   flex: none;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--ink);
-  padding: 8px 13px;
+  padding: 8px 14px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: all .2s ease;
 }
-.sub-pill.on { background: var(--accent); color: var(--accent-on); border-color: transparent; }
+.sub-pill.on { background: var(--petrol); color: #fcf9f2; border-color: transparent; }
 
-/* Banners, Forms & Lists */
+/* Stat Banners */
 .stat-banner {
-  background: var(--accent);
-  color: var(--accent-on);
-  border-radius: 20px;
-  padding: 15px 17px;
-  margin-bottom: 12px;
+  background: var(--petrol);
+  color: #fcf9f2;
+  border-radius: 22px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.stat-banner small { opacity: .84; font-size: 12px; display: block; font-weight: 600; }
+.stat-banner.crimson-bg { background: var(--crimson); }
+.stat-banner.sand-bg { background: var(--sand); color: var(--sand-ink); }
+.stat-banner small { opacity: .8; font-size: 12px; display: block; font-weight: 500; }
 .stat-banner b { font-size: 22px; font-weight: 800; display: block; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .stat-banner .right { text-align: right; font-size: 12.5px; }
 
 .warn-banner {
-  background: rgba(201, 134, 40, 0.16);
-  border: 1px solid rgba(201, 134, 40, 0.42);
+  background: rgba(194, 125, 36, 0.14);
+  border: 1px solid rgba(194, 125, 36, 0.35);
   color: var(--ink);
-  border-radius: 15px;
+  border-radius: 16px;
   padding: 11px 14px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 600;
   margin-bottom: 12px;
   display: none;
 }
-.warn-banner.danger { background: rgba(200, 75, 75, 0.16); border-color: rgba(200, 75, 75, 0.45); }
+.warn-banner.danger { background: rgba(184, 50, 50, 0.14); border-color: rgba(184, 50, 50, 0.38); }
 .warn-banner.show { display: block; }
 
+/* Clean White Cards & Inputs (3-rasm uslubi) */
 .card-form {
   display: grid;
-  gap: 9px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  padding: 14px;
-  border-radius: 18px;
-  margin-bottom: 12px;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 15px;
+  border-radius: 22px;
+  margin-bottom: 14px;
 }
-.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 input, select, textarea {
   width: 100%;
   min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  background: var(--glass-strong);
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
   color: var(--ink);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
 }
 textarea { resize: vertical; min-height: 74px; }
-input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--accent); }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--petrol); background: var(--surface); }
 
 .btn-primary {
-  padding: 12px;
+  padding: 12px 16px;
   border: 0;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--accent-on);
-  font-size: 14px;
+  border-radius: 999px;
+  background: var(--petrol);
+  color: #fcf9f2;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1);
 }
 .btn-primary:active { transform: scale(.97); }
 .btn-secondary {
-  padding: 10px 12px;
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  background: var(--glass-strong);
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
 }
-label.check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; }
-label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); }
+label.check input { width: 17px; height: 17px; accent-color: var(--crimson); }
 
 .bar { margin: 10px 0; font-size: 12.5px; font-weight: 700; }
 .bar div { display: flex; justify-content: space-between; }
-.track { height: 8px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; margin-top: 5px; }
-.fill { height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .6s ease; }
+.track { height: 7px; background: var(--surface-soft); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.fill { height: 100%; width: 0; background: var(--petrol); border-radius: 99px; transition: width .55s cubic-bezier(.22, 1, .36, 1); }
 
+/* 3-rasm (o'ng ekran) uslubidagi tiniq ro'yxat elementlari */
 .item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  padding: 11px 13px;
-  border-radius: 15px;
-  margin-top: 8px;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 14px;
+  border-radius: 18px;
+  margin-top: 9px;
+  transition: transform .24s ease, opacity .24s ease;
 }
-.item .info { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 14px; }
-.item small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; margin-top: 2px; }
-.item.hot { box-shadow: inset 4px 0 var(--amber); }
-.item.debt-lent { box-shadow: inset 4px 0 var(--accent); }
-.item.debt-borrowed { box-shadow: inset 4px 0 var(--danger); }
+.status-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--petrol);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: transparent;
+  transition: all .2s ease;
+}
+.item.hot .status-dot { border-color: var(--crimson); }
+.item.done .status-dot { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.item .info { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 13.5px; }
+.item small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; margin-top: 2px; }
+.item.hot { border-left: 3.5px solid var(--crimson); }
+.item.debt-lent { border-left: 3.5px solid var(--petrol); }
+.item.debt-borrowed { border-left: 3.5px solid var(--crimson); }
 .item.done .info { opacity: .48; text-decoration: line-through; }
+
 .icon-btn {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-strong);
+  border: 0;
+  background: var(--surface-soft);
   color: var(--ink);
-  border-radius: 10px;
-  width: 36px;
-  height: 36px;
-  font-size: 15px;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   flex: none;
   cursor: pointer;
+  transition: transform .16s ease, background .16s ease;
 }
-.item.out { transform: translateX(110%); opacity: 0; transition: .28s; }
+.icon-btn:active { transform: scale(.88); }
+.icon-btn.primary-circle { background: var(--petrol); color: #fcf9f2; }
+.icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.item.out { transform: translateX(105%); opacity: 0; }
 
 /* Charts */
 .chart-box {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 22px;
+  padding: 16px;
   margin-bottom: 12px;
 }
 .chart-box h4 { margin: 0 0 12px; font-size: 14px; font-weight: 800; }
 .donut-wrap { display: flex; align-items: center; gap: 16px; }
-.donut-legend { flex: 1; display: grid; gap: 6px; font-size: 12px; font-weight: 600; }
+.donut-legend { flex: 1; display: grid; gap: 7px; font-size: 12px; font-weight: 600; }
 .leg-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 7px; }
 .week-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 118px; padding-top: 14px; }
-.w-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
-.w-bar { width: 100%; max-width: 24px; min-height: 6px; background: var(--accent); border-radius: 8px 8px 4px 4px; transition: height .5s ease; }
-.w-col span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.w-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.w-bar { width: 100%; max-width: 22px; min-height: 6px; background: var(--crimson); border-radius: 99px; transition: height .5s ease; }
+.w-col span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
 
 /* Pomodoro */
-.pom-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 22px; padding: 18px 16px; text-align: center; }
-.pom-modes { display: inline-flex; background: var(--accent-soft); padding: 4px; border-radius: 999px; gap: 4px; margin-bottom: 14px; }
-.pom-mode-btn { border: 0; background: transparent; color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-.pom-mode-btn.on { background: var(--accent); color: var(--accent-on); }
-.pom-ring-wrap { position: relative; width: 186px; height: 186px; margin: 0 auto 14px; display: grid; place-items: center; }
-.pom-ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-.pom-time { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pom-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.pom-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 24px; padding: 20px 16px; text-align: center; }
+.pom-modes { display: inline-flex; background: var(--surface-soft); padding: 4px; border-radius: 999px; gap: 4px; margin-bottom: 16px; }
+.pom-mode-btn { border: 0; background: transparent; color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.pom-mode-btn.on { background: var(--petrol); color: #fcf9f2; }
+.pom-ring-wrap { position: relative; width: 184px; height: 184px; margin: 0 auto 16px; display: grid; place-items: center; }
+.pom-ring-wrap svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.pom-time { font-size: 35px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pom-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .pom-actions { display: flex; justify-content: center; gap: 10px; }
 
 /* Badges */
 .badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.badge-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; text-align: center; }
-.badge-card.locked { opacity: .48; filter: grayscale(.7); }
-.badge-card span { font-size: 28px; display: block; margin-bottom: 6px; }
+.badge-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 20px; padding: 15px 12px; text-align: center; }
+.badge-card.locked { opacity: .44; }
+.badge-icon-ring { width: 42px; height: 42px; border-radius: 50%; background: var(--sand); color: var(--sand-ink); display: grid; place-items: center; margin: 0 auto 8px; }
+.badge-icon-ring svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .badge-card b { font-size: 13px; display: block; }
 .badge-card small { font-size: 11px; color: var(--muted); }
 
 .field-group { margin-bottom: 10px; }
 .field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.chip { border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--ink); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.chip { border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 
-.empty { text-align: center; color: var(--muted); padding: 22px 12px; font-size: 13.5px; font-weight: 600; }
-.empty span { display: block; font-size: 36px; margin-bottom: 6px; }
-.note-foot { font-size: 11.5px; color: var(--muted); text-align: center; margin: 18px 0 0; font-weight: 600; }
+.empty { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 13px; font-weight: 500; }
+.note-foot { font-size: 11px; color: var(--muted); text-align: center; margin: 20px 0 0; font-weight: 500; }
 
-/* Disco Ball Celebration */
-#disco-stage {
+/* Subtle Warm Reward Pulse (No tacky AI clutter) */
+#reward-pulse {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 95;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .35s ease, visibility .35s;
-}
-#disco-stage.active { opacity: 1; visibility: visible; }
-.disco-beams {
-  position: absolute;
-  top: 52px;
+  top: 18px;
   left: 50%;
-  width: 640px;
-  height: 640px;
-  margin-left: -320px;
-  margin-top: -320px;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 20deg, rgba(255,224,130,0.24) 26deg 40deg,
-    transparent 46deg 80deg, rgba(110,231,183,0.24) 86deg 102deg,
-    transparent 108deg 145deg, rgba(147,197,253,0.22) 150deg 166deg,
-    transparent 172deg 215deg, rgba(253,186,116,0.24) 220deg 236deg,
-    transparent 242deg 285deg, rgba(167,243,208,0.22) 290deg 308deg,
-    transparent 314deg 360deg
-  );
-  border-radius: 50%;
-  animation: spinBeams 4.5s linear infinite;
-}
-@keyframes spinBeams { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-.disco-drop {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -120px);
-  display: flex;
-  flex-direction: column;
+  transform: translate(-50%, -80px);
+  background: var(--petrol);
+  color: #fcf9f2;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
-  transition: transform .5s cubic-bezier(.22, 1.25, .36, 1);
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(23, 88, 84, 0.35);
+  z-index: 95;
+  opacity: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+  pointer-events: none;
 }
-#disco-stage.active .disco-drop { transform: translate(-50%, 0); }
-.disco-cord { width: 2px; height: 24px; background: rgba(255, 255, 255, 0.8); }
-.disco-ball { width: 72px; height: 72px; animation: swayBall 1.8s ease-in-out infinite alternate; }
-@keyframes swayBall { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-.sparkle {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #fde68a;
-  animation: floatSparkle 1.8s ease-out forwards;
-}
-@keyframes floatSparkle {
-  0% { transform: translateY(0) scale(0.4); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(140px) scale(1.1); opacity: 0; }
-}
+#reward-pulse.active { transform: translate(-50%, 0); opacity: 1; }
 
 #toast {
   position: fixed;
   left: 16px;
   right: 16px;
   bottom: 18px;
-  max-width: 440px;
+  max-width: 420px;
   margin: 0 auto;
-  background: #13261d;
-  color: #fff;
+  background: #181818;
+  color: #fcf9f2;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: 999px;
   text-align: center;
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   z-index: 100;
   transform: translateY(160%);
-  transition: .28s;
+  transition: .28s cubic-bezier(.22, 1, .36, 1);
   visibility: hidden;
 }
 #toast.on { transform: none; visibility: visible; }
@@ -631,1102 +661,73 @@ label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
 <main>
   <header class="topbar">
     <div class="brand-wrap">
-      <small id="lbl-stage">2-BOSQICH · SHAXSIY YORDAMCHI</small>
-      <h1 id="lbl-greeting">Salom!</h1>
+      <small id="lbl-today-date">6-dekabr · Yakshanba</small>
+      <h1 id="lbl-greeting">Salom, Isfandiyor</h1>
     </div>
     <button class="profile-pill" id="open-profile" type="button">
       <div class="avatar" id="top-avatar">I</div>
       <div class="pill-meta">
         <b id="top-name">Isfandiyor</b>
-        <span id="top-meta">UZ · Tashkent</span>
+        <span id="top-meta">UZ · Toshkent</span>
       </div>
     </button>
   </header>
 
+  <!-- 1-rasmdagi Mexanik Yozuv Mashinkasi -->
   <section class="tw-stage">
-    <svg class="tw-leaf-bg" viewBox="0 0 120 120" fill="none">
-      <path d="M18 102C22 54 58 22 104 18C100 64 68 98 18 102Z" fill="currentColor"/>
-    </svg>
-    <div class="tw-top">
-      <span class="tw-badge" id="tw-title">🌿 KUN SO'ZI & DUO</span>
-      <div class="tw-controls">
-        <button class="tw-btn" id="tw-sound" type="button">🔊</button>
-        <button class="tw-btn" id="tw-replay" type="button">↻</button>
-        <button class="tw-btn" id="tw-edit" type="button">✎ <span id="lbl-edit-btn">Tahrirlash</span></button>
-      </div>
+    <div class="tw-controls">
+      <button class="tw-btn" id="tw-sound" type="button" aria-label="Ovoz">
+        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button class="tw-btn" id="tw-replay" type="button" aria-label="Qayta yozish">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button class="tw-btn" id="tw-edit" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span id="lbl-edit-btn">Tahrirlash</span>
+      </button>
     </div>
+
     <div class="tw-paper" id="tw-paper">
+      <div class="tw-paper-head" id="tw-title">KUN SO'ZI & DUO</div>
       <img id="tw-photo" class="tw-paper-photo" alt="">
-      <div class="tw-body"><span id="tw-typed"></span><span class="tw-cursor"></span></div>
+      <div class="tw-body"><span id="tw-typed">Allohim, bugungi kunimizga baraka, ishlarimizga rivoj va qalbimizga xotirjamlik ato et.</span><span class="tw-cursor"></span></div>
     </div>
-  </section>
 
-  <div class="sec-head">
-    <h2 id="lbl-folders">Bo'limlar</h2>
-    <span id="lbl-tap-hint">Ochish uchun bosing</span>
-  </div>
-
-  <section class="stack-cards">
-    <article class="stack-card sc-1" data-folder="money">
-      <div class="sc-top">
-        <div class="sc-left">
-          <h3 id="f-money-title">💰 Pul & Hamyon</h3>
-          <p id="f-money-sub">Xarajatlar, byudjet va qarz daftari</p>
-        </div>
-        <div class="sc-right">
-          <b id="card-month-total">0 so'm</b>
-          <span id="card-today-mini">Bugun: 0</span>
-        </div>
-      </div>
-      <svg class="sc-mascot" viewBox="0 0 120 78" fill="none">
-        <circle cx="60" cy="54" r="36" fill="#fef3c7" stroke="#13261d" stroke-width="2.2"/>
-        <circle cx="60" cy="54" r="28" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <circle cx="51" cy="48" r="2.3" fill="#13261d"/>
-        <circle cx="69" cy="48" r="2.3" fill="#13261d"/>
-        <path d="M56 54C58 56.5 62 56.5 64 54" stroke="#13261d" stroke-width="2" stroke-linecap="round"/>
-        <path d="M25 56L13 49" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="12" cy="48" r="3.2" fill="#13261d"/>
-        <path d="M95 56L107 49" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="108" cy="48" r="3.2" fill="#13261d"/>
-      </svg>
-    </article>
-
-    <article class="stack-card sc-2" data-folder="plan">
-      <div class="sc-top">
-        <div class="sc-left">
-          <h3 id="f-plan-title">📅 Kun tartibi</h3>
-          <p id="f-plan-sub">Vazifalar, odatlar va fokus taymer</p>
-        </div>
-        <div class="sc-right">
-          <b id="card-tasks-left">0 ta faol</b>
-          <span id="card-plan-pct">0% bajarildi</span>
-        </div>
-      </div>
-      <svg class="sc-mascot" viewBox="0 0 120 78" fill="none">
-        <polygon points="60,16 92,35 92,72 28,72 28,35" fill="#a7f3d0" stroke="#13261d" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M51 46C52.5 43.5 55.5 43.5 57 46" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M63 46C64.5 43.5 67.5 43.5 69 46" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M57 52C58.5 54 61.5 54 63 52" stroke="#13261d" stroke-width="2" stroke-linecap="round"/>
-        <path d="M28 54L15 58" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="14" cy="58" r="3.2" fill="#13261d"/>
-        <path d="M92 54L105 58" stroke="#13261d" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="106" cy="58" r="3.2" fill="#13261d"/>
-      </svg>
-    </article>
-
-    <article class="stack-card sc-3" data-folder="fun">
-      <div class="sc-top">
-        <div class="sc-left">
-          <h3 id="f-fun-title">🏆 Yutuq nishonlari</h3>
-          <p id="f-fun-sub">Ketma-ket kunlar va faollik mukofotlari</p>
-        </div>
-        <div class="sc-right">
-          <b id="card-badges-count">0/6</b>
-          <span id="card-streak-mini">🔥 0 kun</span>
-        </div>
-      </div>
-      <svg class="sc-mascot" viewBox="0 0 120 74" fill="none">
-        <path d="M32 74C32 46 44 30 60 30C76 30 88 46 88 74" fill="#fde68a" stroke="#13261d" stroke-width="2.2"/>
-        <path d="M60 30C60 20 68 14 75 16C73 23 67 28 60 30Z" fill="#34d399" stroke="#13261d" stroke-width="1.8"/>
-        <circle cx="52" cy="49" r="2.3" fill="#13261d"/>
-        <circle cx="68" cy="49" r="2.3" fill="#13261d"/>
-        <path d="M56 55C58 57.5 62 57.5 64 55" stroke="#13261d" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </article>
-  </section>
-
-  <p class="note-foot" id="where"></p>
-</main>
-
-<div id="disco-stage" aria-hidden="true">
-  <div class="disco-beams"></div>
-  <div class="disco-drop">
-    <div class="disco-cord"></div>
-    <svg class="disco-ball" viewBox="0 0 80 80" fill="none">
-      <circle cx="40" cy="40" r="35" fill="#d97706" stroke="#13261d" stroke-width="2.2"/>
-      <ellipse cx="40" cy="40" rx="25" ry="35" stroke="#13261d" stroke-width="1.4"/>
-      <ellipse cx="40" cy="40" rx="13" ry="35" stroke="#13261d" stroke-width="1.4"/>
-      <line x1="40" y1="5" x2="40" y2="75" stroke="#13261d" stroke-width="1.4"/>
-      <line x1="6" y1="28" x2="74" y2="28" stroke="#13261d" stroke-width="1.4"/>
-      <line x1="5" y1="40" x2="75" y2="40" stroke="#13261d" stroke-width="1.4"/>
-      <line x1="6" y1="52" x2="74" y2="52" stroke="#13261d" stroke-width="1.4"/>
-      <rect x="28" y="29" width="11" height="10" rx="1.5" fill="#fef08a"/>
-      <rect x="41" y="29" width="11" height="10" rx="1.5" fill="#93c5fd"/>
-      <rect x="16" y="41" width="11" height="10" rx="1.5" fill="#6ee7b7"/>
-      <rect x="41" y="41" width="11" height="10" rx="1.5" fill="#fca5a5"/>
-      <rect x="28" y="18" width="11" height="10" rx="1.5" fill="#fde68a"/>
+    <svg class="tw-machine" viewBox="0 0 360 88" fill="none">
+      <!-- Carriage knobs -->
+      <rect x="4" y="13" width="14" height="22" rx="4" fill="#9a7b3e"/>
+      <rect x="18" y="19" width="12" height="10" fill="#231f1e"/>
+      <rect x="342" y="13" width="14" height="22" rx="4" fill="#9a7b3e"/>
+      <rect x="330" y="19" width="12" height="10" fill="#231f1e"/>
+      <!-- Platen roller -->
+      <rect x="28" y="12" width="304" height="24" rx="5" fill="#1e1b1a"/>
+      <rect x="30" y="15" width="300" height="5" rx="2" fill="#36312f"/>
+      <!-- Paper clamps -->
+      <rect x="64" y="8" width="14" height="14" rx="2" fill="#111010"/>
+      <rect x="282" y="8" width="14" height="14" rx="2" fill="#111010"/>
+      <!-- Crimson upper chassis -->
+      <path d="M22 34H338L350 88H10L22 34Z" fill="#b82433"/>
+      <path d="M22 34H338L341 43H19L22 34Z" fill="#d93848"/>
+      <!-- Center typebasket dome -->
+      <path d="M88 88C88 53 128 38 180 38C232 38 272 53 272 88H88Z" fill="#211817"/>
+      <path d="M98 88C98 59 134 45 180 45C226 45 262 59 262 88H98Z" fill="#2d201e" stroke="#9a7b3e" stroke-width="1.5"/>
+      <!-- Radial gold typebars -->
+      <g stroke="#c9a45c" stroke-width="1.4" stroke-linecap="round">
+        <line x1="180" y1="86" x2="112" y2="66"/>
+        <line x1="180" y1="86" x2="128" y2="57"/>
+        <line x1="180" y1="86" x2="146" y2="51"/>
+        <line x1="180" y1="86" x2="163" y2="48"/>
+        <line x1="180" y1="86" x2="180" y2="47"/>
+        <line x1="180" y1="86" x2="197" y2="48"/>
+        <line x1="180" y1="86" x2="214" y2="51"/>
+        <line x1="180" y1="86" x2="232" y2="57"/>
+        <line x1="180" y1="86" x2="248" y2="66"/>
+      </g>
+      <!-- Center gold ribbon guide -->
+      <polygon points="171,36 189,36 185,54 175,54" fill="#c9a45c"/>
+      <rect x="178" y="36" width="4" height="18" fill="#1e1b1a"/>
     </svg>
-  </div>
-</div>
+  </section>
 
-<div class="backdrop" id="backdrop"></div>
-
-<!-- Sheet 1: Pul & Hamyon -->
-<div class="sheet" id="sheet-money">
-  <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
-  <div class="sheet-head">
-    <h2 id="sh-money-title">💰 Pul & Hamyon</h2>
-    <button class="close-btn" data-close type="button">✕</button>
-  </div>
-  <div class="sub-pills" id="money-pills">
-    <button class="sub-pill on" data-sub="m-exp" id="pill-exp">Xarajatlar</button>
-    <button class="sub-pill" data-sub="m-bud" id="pill-bud">Byudjet & Daromad</button>
-    <button class="sub-pill" data-sub="m-debt" id="pill-debt">Qarz daftari</button>
-    <button class="sub-pill" data-sub="m-chart" id="pill-chart">Diagramma</button>
-  </div>
-
-  <div class="sub-view" id="m-exp">
-    <div class="stat-banner">
-      <div><small id="lbl-month-exp">Shu oydagi xarajat</small><b id="month">0 so'm</b></div>
-      <div class="right"><small id="lbl-today-exp">Bugun</small><strong id="today">0 so'm</strong></div>
-    </div>
-    <form class="card-form" id="ef">
-      <input id="sum" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" placeholder="Summa (so'm)" required>
-      <select id="cat">
-        <option>🍔 Ovqat</option><option>🚌 Yo'l</option><option>🏠 Uy</option>
-        <option>📚 O'qish</option><option>🎉 Dam olish</option><option>📦 Boshqa</option>
-      </select>
-      <input id="note" maxlength="80" placeholder="Izoh (ixtiyoriy)">
-      <button class="btn-primary" id="btn-add-exp" type="submit">Qo'shish</button>
-    </form>
-    <div id="bars"></div>
-    <div id="elist"></div>
-  </div>
-
-  <div class="sub-view" id="m-bud" style="display:none">
-    <div class="stat-banner">
-      <div><small id="lbl-net-bal">Sof qoldiq (Daromad − Xarajat)</small><b id="net-bal">0 so'm</b></div>
-      <div class="right"><small id="lbl-inc-month">Oylik daromad</small><strong id="inc-total">0 so'm</strong></div>
-    </div>
-    <div class="warn-banner" id="bud-warn"></div>
-    <div class="card-form">
-      <div class="field-group" style="margin:0">
-        <label id="lbl-bud-limit">Oylik xarajat limiti (so'm)</label>
-        <div class="row-2">
-          <input id="in-bud-limit" type="number" inputmode="numeric" min="0" placeholder="Masalan: 3000000">
-          <button type="button" class="btn-primary" id="btn-save-limit">Limitni saqlash</button>
-        </div>
-      </div>
-      <div class="bar" style="margin:6px 0 0">
-        <div><span id="lbl-bud-usage">Limit sarfi</span><span id="bud-pct-txt">0%</span></div>
-        <div class="track"><div class="fill" id="bud-fill"></div></div>
-      </div>
-    </div>
-    <form class="card-form" id="inf">
-      <input id="inc-sum" type="number" inputmode="numeric" min="1" placeholder="Daromad summasi (so'm)" required>
-      <input id="inc-note" maxlength="80" placeholder="Manba (masalan: Oylik, Sotuv)">
-      <button class="btn-primary" id="btn-add-inc" type="submit">Daromad qo'shish</button>
-    </form>
-    <div id="ilist"></div>
-  </div>
-
-  <div class="sub-view" id="m-debt" style="display:none">
-    <div class="stat-banner">
-      <div><small id="lbl-debt-lent">Menga qaytariladi</small><b id="debt-lent-total">0 so'm</b></div>
-      <div class="right"><small id="lbl-debt-bor">Men qaytaraman</small><strong id="debt-bor-total">0 so'm</strong></div>
-    </div>
-    <form class="card-form" id="df">
-      <div class="row-2">
-        <input id="d-person" maxlength="50" placeholder="Kim? (Ism)" required>
-        <input id="d-sum" type="number" inputmode="numeric" min="1" placeholder="Summa" required>
-      </div>
-      <div class="row-2">
-        <select id="d-type">
-          <option value="lent">↗ Men berdim</option>
-          <option value="borrowed">↙ Men oldim</option>
-        </select>
-        <input id="d-date" type="date" required>
-      </div>
-      <input id="d-note" maxlength="80" placeholder="Eslatma izohi (ixtiyoriy)">
-      <button class="btn-primary" id="btn-add-debt" type="submit">Qarzni saqlash</button>
-    </form>
-    <div id="dlist"></div>
-  </div>
-
-  <div class="sub-view" id="m-chart" style="display:none">
-    <div class="chart-box">
-      <h4 id="lbl-donut-title">Kategoriyalar bo'yicha ulush</h4>
-      <div class="donut-wrap">
-        <svg id="donut-svg" width="130" height="130" viewBox="0 0 130 130"></svg>
-        <div class="donut-legend" id="donut-legend"></div>
-      </div>
-    </div>
-    <div class="chart-box">
-      <h4 id="lbl-week-title">So'nggi 7 kunlik xarajatlar</h4>
-      <div class="week-bars" id="week-bars"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Sheet 2: Kun tartibi -->
-<div class="sheet" id="sheet-plan">
-  <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
-  <div class="sheet-head">
-    <h2 id="sh-plan-title">📅 Kun tartibi</h2>
-    <button class="close-btn" data-close type="button">✕</button>
-  </div>
-  <div class="sub-pills" id="plan-pills">
-    <button class="sub-pill on" data-sub="p-rem" id="pill-rem">Reja & Eslatma</button>
-    <button class="sub-pill" data-sub="p-hab" id="pill-hab">Odatlar 🔥</button>
-    <button class="sub-pill" data-sub="p-pom" id="pill-pom">Fokus 25/5</button>
-  </div>
-
-  <div class="sub-view" id="p-rem">
-    <div class="stat-banner">
-      <div><small id="lbl-left-rem">Bajarilmagan rejalar</small><b id="left">0</b></div>
-      <div class="right"><small id="lbl-prio-note">Muhimlari tepada</small><strong>🔥</strong></div>
-    </div>
-    <form class="card-form" id="rf">
-      <input id="title" maxlength="120" placeholder="Nimani eslab qolish kerak?" required>
-      <input id="date" type="date" required>
-      <label class="check"><input id="hot" type="checkbox"> <span id="lbl-hot">🔥 Juda muhim</span></label>
-      <button class="btn-primary" id="btn-save-rem" type="submit">Saqlash</button>
-    </form>
-    <div id="rlist"></div>
-  </div>
-
-  <div class="sub-view" id="p-hab" style="display:none">
-    <div class="preset-chips" id="hab-presets"></div>
-    <form class="card-form" id="hf">
-      <div class="row-2" style="grid-template-columns: 1fr auto;">
-        <input id="h-title" maxlength="60" placeholder="Yangi odat (masalan: Suv ichish)" required>
-        <button class="btn-primary" id="btn-add-hab" type="submit" style="padding:0 16px">+</button>
-      </div>
-    </form>
-    <div id="hlist"></div>
-  </div>
-
-  <div class="sub-view" id="p-pom" style="display:none">
-    <div class="pom-card">
-      <div class="pom-modes">
-        <button type="button" class="pom-mode-btn on" id="pom-m-work">Fokus (25:00)</button>
-        <button type="button" class="pom-mode-btn" id="pom-m-break">Dam olish (05:00)</button>
-      </div>
-      <div class="pom-ring-wrap">
-        <svg width="186" height="186" viewBox="0 0 186 186">
-          <circle cx="93" cy="93" r="82" fill="none" stroke="var(--accent-soft)" stroke-width="10"/>
-          <circle id="pom-prog" cx="93" cy="93" r="82" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="0"/>
-        </svg>
-        <div>
-          <div class="pom-time" id="pom-display">25:00</div>
-          <div class="pom-sub" id="pom-sessions">Bugun: 0 sessiya</div>
-        </div>
-      </div>
-      <div class="pom-actions">
-        <button type="button" class="btn-primary" id="pom-toggle" style="min-width:120px">Boshlash</button>
-        <button type="button" class="btn-secondary" id="pom-reset">Qayta</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Sheet 3: Badges -->
-<div class="sheet" id="sheet-fun">
-  <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
-  <div class="sheet-head">
-    <h2 id="sh-fun-title">🏆 Yutuq nishonlari</h2>
-    <button class="close-btn" data-close type="button">✕</button>
-  </div>
-  <div class="badge-grid" id="badge-grid"></div>
-</div>
-
-<!-- Sheet 4: Edit Typewriter -->
-<div class="sheet" id="sheet-tw">
-  <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
-  <div class="sheet-head">
-    <h2 id="sh-tw-title">✎ Kun so'zi va Duo</h2>
-    <button class="close-btn" data-close type="button">✕</button>
-  </div>
-  <form class="card-form" id="tw-form">
-    <div class="preset-chips" id="tw-presets"></div>
-    <div class="field-group">
-      <label id="lbl-tw-head">Sarlavha</label>
-      <input id="in-tw-title" maxlength="36" placeholder="🌿 KUN SO'ZI & DUO" required>
-    </div>
-    <div class="field-group">
-      <label id="lbl-tw-text">Matn</label>
-      <textarea id="in-tw-body" maxlength="240" required></textarea>
-    </div>
-    <div class="field-group">
-      <label id="lbl-tw-img">Rasm (ixtiyoriy)</label>
-      <input id="in-tw-file" type="file" accept="image/*">
-      <button type="button" class="btn-secondary" id="btn-clear-tw-img" style="margin-top:6px;width:100%">Rasmni olib tashlash</button>
-    </div>
-    <button class="btn-primary" id="btn-save-tw" type="submit">Saqlash va yozish</button>
-  </form>
-</div>
-
-<!-- Sheet 5: Profile -->
-<div class="sheet" id="sheet-profile">
-  <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
-  <div class="sheet-head">
-    <h2 id="sh-prof-title">👤 Profil va Sozlamalar</h2>
-    <button class="close-btn" data-close type="button">✕</button>
-  </div>
-  <form class="card-form" id="prof-form">
-    <div class="field-group">
-      <label id="lbl-p-name">Ismingiz</label>
-      <input id="in-p-name" maxlength="40" required>
-    </div>
-    <div class="field-group">
-      <label id="lbl-p-photo">Profil rasmi</label>
-      <input id="in-p-file" type="file" accept="image/*">
-      <button type="button" class="btn-secondary" id="btn-clear-p-img" style="margin-top:6px;width:100%">Rasmni o'chirish</button>
-    </div>
-    <div class="field-group">
-      <label id="lbl-p-lang">Ilova tili</label>
-      <select id="in-p-lang">
-        <option value="uz">🇺🇿 O'zbek tili</option>
-        <option value="ru">🇷🇺 Русский язык</option>
-        <option value="en">🇬🇧 English</option>
-      </select>
-    </div>
-    <div class="field-group">
-      <label id="lbl-p-tz">Vaqt mintaqasi</label>
-      <select id="in-p-tz">
-        <option value="Asia/Tashkent">UTC+5 — Toshkent / Samarqand</option>
-        <option value="Asia/Almaty">UTC+6 — Olmaota / Astana</option>
-        <option value="Asia/Dubai">UTC+4 — Dubay / Boku</option>
-        <option value="Europe/Moscow">UTC+3 — Moskva / Istanbul</option>
-        <option value="Europe/Berlin">UTC+1 — Berlin / Parij</option>
-        <option value="Europe/London">UTC+0 — London</option>
-        <option value="America/New_York">UTC-5 — Nyu-York</option>
-      </select>
-    </div>
-    <div class="field-group">
-      <label id="lbl-p-theme">Ko'rinish va rang mavzusi</label>
-      <select id="in-p-theme">
-        <option value="light-sage">Kun · Mayin Yashil Shisha</option>
-        <option value="dark-forest">Tun · Zumrad Shisha</option>
-        <option value="light-mint">Kun · Yalpiz & Qaymoq</option>
-        <option value="dark-moss">Tun · Tungi O'rmon</option>
-      </select>
-    </div>
-    <button class="btn-primary" id="btn-save-prof" type="submit">Sozlamalarni saqlash</button>
-  </form>
-</div>
-
-<div id="toast"></div>
-
-<script>
-const tg = window.Telegram && window.Telegram.WebApp;
-const cloud = tg && tg.initData && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
-if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
-const $ = id => document.getElementById(id);
-
-let items = {};
-const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-
-const defaultCfg = {
-  name: (tgUser && [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ')) || 'Isfandiyor',
-  lang: 'uz',
-  tz: 'Asia/Tashkent',
-  theme: (tg && tg.colorScheme === 'dark') ? 'dark-forest' : 'light-sage',
-  twTitle: "🌿 KUN SO'ZI & DUO",
-  twBody: "Allohim, bugungi kunimizga baraka, ishlarimizga rivoj va qalbimizga xotirjamlik ato et.",
-  twSound: true,
-  monthlyLimit: 0,
-  pomDay: '',
-  pomCount: 0
-};
-
-let cfg = { ...defaultCfg };
-let localMedia = { twPhoto: '', avatarPhoto: '' };
-try { localMedia = { ...localMedia, ...JSON.parse(localStorage.getItem('hamyon_media') || '{}') }; } catch (e) {}
-
-const I18N = {
-  uz: {
-    stage: "2-BOSQICH · SHAXSIY YORDAMCHI", greeting: n => `Salom, ${n}!`,
-    editBtn: "Tahrirlash", folders: "Bo'limlar", tapHint: "Ochish uchun bosing",
-    fMoneyT: "💰 Pul & Hamyon", fMoneyS: "Xarajatlar, byudjet va qarz daftari",
-    fPlanT: "📅 Kun tartibi", fPlanS: "Vazifalar, odatlar va fokus taymer",
-    fFunT: "🏆 Yutuq nishonlari", fFunS: "Ketma-ket kunlar va faollik mukofotlari",
-    todayMini: s => `Bugun: ${s}`, activeTasks: n => `${n} ta faol`, pctDone: p => `${p}% bajarildi`, streakMini: n => `🔥 ${n} kun`,
-    currency: "so'm", pillExp: "Xarajatlar", pillBud: "Byudjet & Daromad", pillDebt: "Qarz daftari", pillChart: "Diagramma",
-    pillRem: "Reja & Eslatma", pillHab: "Odatlar 🔥", pillPom: "Fokus 25/5",
-    monthExp: "Shu oydagi xarajat", todayExp: "Bugun", addExp: "Qo'shish", sumPh: "Summa (so'm)", notePh: "Izoh (ixtiyoriy)",
-    netBal: "Sof qoldiq (Daromad − Xarajat)", incMonth: "Oylik daromad", budLimitLbl: "Oylik xarajat limiti (so'm)",
-    saveLimit: "Limitni saqlash", budUsage: "Limit sarfi", incSumPh: "Daromad summasi (so'm)", incNotePh: "Manba (Oylik, Sotuv)", addInc: "Daromad qo'shish",
-    warn80: p => `⚠️ Diqqat: oylik byudjet limitining ${p}% qismi sarflandi.`,
-    warn100: p => `🚨 Ogohlantirish: oylik limitdan oshib ketdingiz (${p}%)!`,
-    debtLent: "Menga qaytariladi", debtBor: "Men qaytaraman", dPersonPh: "Kim? (Ism)", dSumPh: "Summa",
-    dLentOpt: "↗ Men berdim", dBorOpt: "↙ Men oldim", dNotePh: "Eslatma izohi", addDebt: "Qarzni saqlash",
-    settledTxt: "To'langan", settleBtn: "To'landi", donutTitle: "Kategoriyalar bo'yicha ulush", weekTitle: "So'nggi 7 kunlik xarajatlar",
-    leftRem: "Bajarilmagan rejalar", prioNote: "Muhimlari tepada", remPh: "Nimani eslab qolish kerak?", hotLbl: "🔥 Juda muhim", saveBtn: "Saqlash",
-    habPh: "Yangi odat (Suv ichish)", habDone: "Bugun bajarildi ✓", habDo: "Bajarish",
-    habPresets: ["💧 2L suv ichish", "📖 20 bet kitob", "🏃‍♂️ 30 daq sport", "🧘‍♂️ 10 daq tinchlik"],
-    pomWork: "Fokus (25:00)", pomBreak: "Dam olish (05:00)", pomSess: n => `Bugun: ${n} sessiya`,
-    pomStart: "Boshlash", pomPause: "Pauza", pomReset: "Qayta",
-    doneTxt: "Bajarildi", todayTxt: "⏰ Bugun", daysLeft: n => `${n} kun qoldi`, daysOver: n => `⚠️ ${n} kun o'tdi`,
-    emptyExp: "Hali xarajat yo'q. Birinchisini qo'shing!", emptyInc: "Hali daromad kiritilmagan.",
-    emptyDebt: "Qarz yozuvlari yo'q.", emptyRem: "Reja yo'q. Muhim ishingizni yozing!", emptyHab: "Odat qo'shing!",
-    confirmDel: "O'chirilsinmi?", saved: "Saqlandi ✨",
-    cloudOn: "Telegram bulutida xavfsiz saqlanadi.", cloudOff: "Shu qurilmada saqlanadi.",
-    badges: [
-      { icon: '🌱', title: 'Birinchi qadam', desc: '1-xarajat yozildi' },
-      { icon: '📊', title: 'Moliyachi', desc: '10 ta xarajat nazorati' },
-      { icon: '💰', title: "Jamg'armachi", desc: '1-daromad kiritildi' },
-      { icon: '🤝', title: 'Halol hisob', desc: 'Qarz yopildi' },
-      { icon: '✅', title: 'Intizom', desc: '1-reja bajarildi' },
-      { icon: '🔥', title: '7 kunlik seriya', desc: 'Odatda 7 kun streak' }
-    ],
-    presets: [
-      { t: "🌿 KUN DUOSI", b: "Allohim, bugungi kunimizga baraka, rizqimizga kenglik va ishlarimizga xayrli natija ber." },
-      { t: "🌱 MOTIVATSIYA", b: "Kichik qadamlar har kuni takrorlansa, katta natijalarga aylanadi. Bugun ham to'xtama!" },
-      { t: "🎯 MAQSAD", b: "Vaqtim va pulim — eng katta sarmoyam. Bugun faqat muhim ishlarga diqqat qilaman." }
-    ]
-  },
-  ru: {
-    stage: "ЭТАП 2 · ЛИЧНЫЙ ПОМОЩНИК", greeting: n => `Привет, ${n}!`,
-    editBtn: "Изменить", folders: "Разделы", tapHint: "Нажмите, чтобы открыть",
-    fMoneyT: "💰 Кошелёк", fMoneyS: "Расходы, бюджет и книга долгов",
-    fPlanT: "📅 Распорядок дня", fPlanS: "Задачи, привычки и фокус-таймер",
-    fFunT: "🏆 Достижения", fFunS: "Серии дней и награды за активность",
-    todayMini: s => `Сегодня: ${s}`, activeTasks: n => `${n} активных`, pctDone: p => `${p}% выполнено`, streakMini: n => `🔥 ${n} дн.`,
-    currency: "сум", pillExp: "Расходы", pillBud: "Бюджет и Доход", pillDebt: "Долги", pillChart: "Графики",
-    pillRem: "Задачи", pillHab: "Привычки 🔥", pillPom: "Фокус 25/5",
-    monthExp: "Расходы за месяц", todayExp: "Сегодня", addExp: "Добавить", sumPh: "Сумма (сум)", notePh: "Комментарий",
-    netBal: "Чистый остаток", incMonth: "Доход за месяц", budLimitLbl: "Месячный лимит (сум)",
-    saveLimit: "Сохранить лимит", budUsage: "Использовано", incSumPh: "Сумма дохода", incNotePh: "Источник", addInc: "Добавить доход",
-    warn80: p => `⚠️ Внимание: израсходовано ${p}% месячного лимита.`,
-    warn100: p => `🚨 Превышен месячный лимит расходов (${p}%)!`,
-    debtLent: "Мне должны", debtBor: "Я должен", dPersonPh: "Кто? (Имя)", dSumPh: "Сумма",
-    dLentOpt: "↗ Я дал в долг", dBorOpt: "↙ Я взял в долг", dNotePh: "Заметка", addDebt: "Сохранить долг",
-    settledTxt: "Закрыто", settleBtn: "Оплачено", donutTitle: "По категориям", weekTitle: "За последние 7 дней",
-    leftRem: "Невыполненные задачи", prioNote: "Важные сверху", remPh: "Что нужно запомнить?", hotLbl: "🔥 Очень важно", saveBtn: "Сохранить",
-    habPh: "Новая привычка", habDone: "Выполнено сегодня ✓", habDo: "Выполнить",
-    habPresets: ["💧 2л воды", "📖 20 стр. книги", "🏃‍♂️ 30 мин спорт", "🧘‍♂️ 10 мин тишины"],
-    pomWork: "Фокус (25:00)", pomBreak: "Перерыв (05:00)", pomSess: n => `Сегодня: ${n} сессий`,
-    pomStart: "Старт", pomPause: "Пауза", pomReset: "Сброс",
-    doneTxt: "Выполнено", todayTxt: "⏰ Сегодня", daysLeft: n => `Осталось ${n} дн.`, daysOver: n => `⚠️ Просрочено ${n} дн.`,
-    emptyExp: "Расходов пока нет.", emptyInc: "Доходов пока нет.", emptyDebt: "Записей о долгах нет.",
-    emptyRem: "Задач нет.", emptyHab: "Добавьте привычку!", confirmDel: "Удалить?", saved: "Сохранено ✨",
-    cloudOn: "Хранится в облаке Telegram.", cloudOff: "Сохраняется на этом устройстве.",
-    badges: [
-      { icon: '🌱', title: 'Первый шаг', desc: '1-й расход' },
-      { icon: '📊', title: 'Финансист', desc: '10 расходов' },
-      { icon: '💰', title: 'Капитал', desc: '1-й доход' },
-      { icon: '🤝', title: 'Честный расчёт', desc: 'Закрыт долг' },
-      { icon: '✅', title: 'Дисциплина', desc: '1-я задача' },
-      { icon: '🔥', title: 'Серия 7 дней', desc: '7 дней подряд' }
-    ],
-    presets: [
-      { t: "🌿 СЛОВО ДНЯ", b: "Пусть сегодняшний день принесёт благополучие, ясность мыслей и успех в каждом деле." },
-      { t: "🌱 МОТИВАЦИЯ", b: "Маленькие шаги каждый день приводят к большим результатам." },
-      { t: "🎯 ФОКУС", b: "Время и финансы любят порядок. Сегодня я управляю ими осознанно." }
-    ]
-  },
-  en: {
-    stage: "STAGE 2 · PERSONAL ASSISTANT", greeting: n => `Hello, ${n}!`,
-    editBtn: "Edit", folders: "Sections", tapHint: "Tap to open",
-    fMoneyT: "💰 Wallet", fMoneyS: "Expenses, budget & debt ledger",
-    fPlanT: "📅 Daily Routine", fPlanS: "Tasks, habits & focus timer",
-    fFunT: "🏆 Achievements", fFunS: "Daily streaks & activity badges",
-    todayMini: s => `Today: ${s}`, activeTasks: n => `${n} active`, pctDone: p => `${p}% done`, streakMini: n => `🔥 ${n}d`,
-    currency: "UZS", pillExp: "Expenses", pillBud: "Budget & Income", pillDebt: "Debt Ledger", pillChart: "Analytics",
-    pillRem: "Tasks", pillHab: "Habits 🔥", pillPom: "Focus 25/5",
-    monthExp: "Monthly spending", todayExp: "Today", addExp: "Add", sumPh: "Amount", notePh: "Note",
-    netBal: "Net Balance", incMonth: "Monthly income", budLimitLbl: "Monthly limit",
-    saveLimit: "Save limit", budUsage: "Used", incSumPh: "Income amount", incNotePh: "Source", addInc: "Add income",
-    warn80: p => `⚠️ Notice: ${p}% of monthly budget used.`,
-    warn100: p => `🚨 Alert: monthly limit exceeded (${p}%)!`,
-    debtLent: "Owed to me", debtBor: "I owe", dPersonPh: "Person", dSumPh: "Amount",
-    dLentOpt: "↗ I lent", dBorOpt: "↙ I borrowed", dNotePh: "Note", addDebt: "Save debt",
-    settledTxt: "Settled", settleBtn: "Settle", donutTitle: "By category", weekTitle: "Last 7 days",
-    leftRem: "Pending tasks", prioNote: "Priority on top", remPh: "What to remember?", hotLbl: "🔥 High priority", saveBtn: "Save",
-    habPh: "New habit", habDone: "Done today ✓", habDo: "Check in",
-    habPresets: ["💧 Drink 2L water", "📖 Read 20 pages", "🏃‍♂️ 30m workout", "🧘‍♂️ 10m calm"],
-    pomWork: "Focus (25:00)", pomBreak: "Break (05:00)", pomSess: n => `Today: ${n} sessions`,
-    pomStart: "Start", pomPause: "Pause", pomReset: "Reset",
-    doneTxt: "Completed", todayTxt: "⏰ Today", daysLeft: n => `${n}d left`, daysOver: n => `⚠️ ${n}d overdue`,
-    emptyExp: "No expenses yet.", emptyInc: "No income yet.", emptyDebt: "No debts yet.",
-    emptyRem: "No tasks yet.", emptyHab: "Add a habit!", confirmDel: "Delete?", saved: "Saved ✨",
-    cloudOn: "Stored in Telegram Cloud.", cloudOff: "Stored locally on this device.",
-    badges: [
-      { icon: '🌱', title: 'First Step', desc: '1st expense' },
-      { icon: '📊', title: 'Tracker', desc: '10 expenses' },
-      { icon: '💰', title: 'Builder', desc: '1st income' },
-      { icon: '🤝', title: 'Clear Ledger', desc: 'Settled debt' },
-      { icon: '✅', title: 'Disciplined', desc: '1st task' },
-      { icon: '🔥', title: '7-Day Streak', desc: '7-day streak' }
-    ],
-    presets: [
-      { t: "🌿 WORD OF THE DAY", b: "May today bring clarity, steady progress, and barakah in every effort." },
-      { t: "🌱 MOTIVATION", b: "Small disciplined steps repeated daily turn into remarkable results." },
-      { t: "🎯 FOCUS", b: "Time and money follow intention. Today I invest both wisely." }
-    ]
-  }
-};
-
-const t = () => I18N[cfg.lang] || I18N.uz;
-
-let audioCtx = null;
-function ensureAudio() {
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
-  }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
-}
-function playKeyTick() {
-  if (!cfg.twSound) return;
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  const osc = ctx.createOscillator(), gain = ctx.createGain();
-  osc.type = 'triangle';
-  osc.frequency.setValueAtTime(520 + Math.random() * 140, ctx.currentTime);
-  gain.gain.setValueAtTime(0.025, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
-  osc.connect(gain); gain.connect(ctx.destination);
-  osc.start(); osc.stop(ctx.currentTime + 0.04);
-}
-function playCelebrationChime() {
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = 'sine';
-    const start = ctx.currentTime + idx * 0.09;
-    osc.frequency.setValueAtTime(freq, start);
-    gain.gain.setValueAtTime(0.06, start);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(start); osc.stop(start + 0.46);
-  });
-}
-
-const store = {
-  load(done) {
-    if (!cloud) {
-      try { done(null, JSON.parse(localStorage.getItem('hamyon') || '{}')); } catch (e) { done(e); }
-      return;
-    }
-    try {
-      cloud.getKeys((err, keys) => {
-        if (err) return done(err);
-        if (!keys || !keys.length) return done(null, {});
-        cloud.getItems(keys, (err2, values) => {
-          if (err2) return done(err2);
-          const out = {};
-          for (const k in values) { try { out[k] = JSON.parse(values[k]); } catch (e) {} }
-          done(null, out);
-        });
-      });
-    } catch (e) { done(e); }
-  },
-  save(key, val, done) {
-    if (cloud) {
-      const cb = err => done(!err);
-      val ? cloud.setItem(key, JSON.stringify(val), cb) : cloud.removeItem(key, cb);
-      return;
-    }
-    try {
-      const next = { ...items };
-      val ? next[key] = val : delete next[key];
-      localStorage.setItem('hamyon', JSON.stringify(next));
-      done(true);
-    } catch (e) { done(false); }
-  }
-};
-
-function put(key, val, after) {
-  store.save(key, val, ok => {
-    if (!ok) return toast("Saqlanmadi");
-    val ? items[key] = val : delete items[key];
-    render();
-    if (after) after();
-  });
-}
-
-function toast(msg) {
-  const el = $('toast');
-  el.textContent = msg;
-  el.classList.add('on');
-  clearTimeout(el.t);
-  el.t = setTimeout(() => el.classList.remove('on'), 2400);
-}
-
-function buzz(style = 'light') {
-  if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.impactOccurred(style);
-}
-
-let discoTimer = null;
-function party() {
-  const stage = $('disco-stage');
-  stage.classList.add('active');
-  playCelebrationChime();
-  if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.notificationOccurred('success');
-  for (let i = 0; i < 16; i++) {
-    const sp = document.createElement('i');
-    sp.className = 'sparkle';
-    sp.style.left = (15 + Math.random() * 70) + 'vw';
-    sp.style.top = (25 + Math.random() * 100) + 'px';
-    sp.style.animationDelay = (Math.random() * 0.45) + 's';
-    stage.append(sp);
-    setTimeout(() => sp.remove(), 2100);
-  }
-  clearTimeout(discoTimer);
-  discoTimer = setTimeout(() => stage.classList.remove('active'), 2400);
-}
-
-function day(d = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: cfg.tz || 'Asia/Tashkent', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).formatToParts(d);
-    const get = type => parts.find(p => p.type === type).value;
-    return `${get('year')}-${get('month')}-${get('day')}`;
-  } catch (e) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
-}
-const offsetDay = n => day(new Date(Date.now() - n * 864e5));
-const money = n => `${Math.round(n).toLocaleString('ru-RU')} ${t().currency}`;
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text != null) e.textContent = text;
-  return e;
-}
-
-function row(title, sub, cls, buttons) {
-  const r = el('div', 'item ' + cls), info = el('div', 'info', title);
-  info.append(el('small', '', sub));
-  r.append(info);
-  buttons.forEach(([icon, label, fn]) => {
-    const b = el('button', 'icon-btn', icon);
-    b.type = 'button';
-    b.setAttribute('aria-label', label);
-    b.onclick = () => fn(r);
-    r.append(b);
-  });
-  return r;
-}
-
-function remove(key, r) {
-  const ask = ok => { if (ok) { r.classList.add('out'); setTimeout(() => put(key, null), 260); } };
-  tg && tg.initData && tg.isVersionAtLeast && tg.isVersionAtLeast('6.2') ? tg.showConfirm(t().confirmDel, ask) : ask(confirm(t().confirmDel));
-}
-
-const empty = (box, icon, text) => {
-  const e = el('div', 'empty', text);
-  e.prepend(el('span', '', icon));
-  box.append(e);
-};
-
-let twTimer = null;
-function playTypewriter() {
-  clearInterval(twTimer);
-  const paper = $('tw-paper');
-  paper.classList.remove('feed');
-  void paper.offsetWidth;
-  paper.classList.add('feed');
-
-  $('tw-title').textContent = cfg.twTitle || defaultCfg.twTitle;
-  const photoEl = $('tw-photo');
-  if (localMedia.twPhoto) { photoEl.src = localMedia.twPhoto; photoEl.classList.add('show'); }
-  else { photoEl.removeAttribute('src'); photoEl.classList.remove('show'); }
-
-  const full = cfg.twBody || defaultCfg.twBody;
-  const target = $('tw-typed');
-  target.textContent = '';
-  let i = 0;
-  twTimer = setInterval(() => {
-    target.textContent += full[i] || '';
-    if (i % 2 === 0 && full[i] && full[i] !== ' ') playKeyTick();
-    i++;
-    if (i >= full.length) clearInterval(twTimer);
-  }, 26);
-}
-
-function applyProfileUI() {
-  const L = t();
-  document.documentElement.lang = cfg.lang;
-  const sheetOpen = document.body.classList.contains('sheet-open');
-  document.body.className = sheetOpen ? 'sheet-open' : '';
-
-  let th = cfg.theme || 'light-sage';
-  if (th === 'light-crimson') th = 'light-sage';
-  if (th === 'dark-crimson') th = 'dark-forest';
-  if (th === 'light-emerald') th = 'light-mint';
-  if (th === 'dark-emerald') th = 'dark-moss';
-  if (th.startsWith('dark')) document.body.classList.add('dark');
-  if (th.endsWith('mint') || th.endsWith('moss')) document.body.classList.add('theme-mint');
-
-  const firstName = (cfg.name || 'User').split(' ')[0];
-  $('lbl-stage').textContent = L.stage;
-  $('lbl-greeting').textContent = L.greeting(firstName);
-  $('top-name').textContent = cfg.name;
-  $('top-meta').textContent = `${cfg.lang.toUpperCase()} · ${(cfg.tz.split('/')[1] || cfg.tz).replace('_', ' ')}`;
-  $('tw-sound').textContent = cfg.twSound ? '🔊' : '🔇';
-
-  const av = $('top-avatar');
-  av.replaceChildren();
-  if (localMedia.avatarPhoto) { const img = document.createElement('img'); img.src = localMedia.avatarPhoto; av.append(img); }
-  else av.textContent = (cfg.name || 'U').trim()[0].toUpperCase();
-
-  $('lbl-edit-btn').textContent = L.editBtn;
-  $('lbl-folders').textContent = L.folders;
-  $('lbl-tap-hint').textContent = L.tapHint;
-  $('f-money-title').textContent = L.fMoneyT;
-  $('f-money-sub').textContent = L.fMoneyS;
-  $('f-plan-title').textContent = L.fPlanT;
-  $('f-plan-sub').textContent = L.fPlanS;
-  $('f-fun-title').textContent = L.fFunT;
-  $('f-fun-sub').textContent = L.fFunS;
-
-  $('pill-exp').textContent = L.pillExp;
-  $('pill-bud').textContent = L.pillBud;
-  $('pill-debt').textContent = L.pillDebt;
-  $('pill-chart').textContent = L.pillChart;
-  $('pill-rem').textContent = L.pillRem;
-  $('pill-hab').textContent = L.pillHab;
-  $('pill-pom').textContent = L.pillPom;
-
-  $('lbl-month-exp').textContent = L.monthExp;
-  $('lbl-today-exp').textContent = L.todayExp;
-  $('sum').placeholder = L.sumPh;
-  $('note').placeholder = L.notePh;
-  $('btn-add-exp').textContent = L.addExp;
-
-  $('lbl-net-bal').textContent = L.netBal;
-  $('lbl-inc-month').textContent = L.incMonth;
-  $('lbl-bud-limit').textContent = L.budLimitLbl;
-  $('btn-save-limit').textContent = L.saveLimit;
-  $('lbl-bud-usage').textContent = L.budUsage;
-  $('inc-sum').placeholder = L.incSumPh;
-  $('inc-note').placeholder = L.incNotePh;
-  $('btn-add-inc').textContent = L.addInc;
-
-  $('lbl-debt-lent').textContent = L.debtLent;
-  $('lbl-debt-bor').textContent = L.debtBor;
-  $('d-person').placeholder = L.dPersonPh;
-  $('d-sum').placeholder = L.dSumPh;
-  $('d-type').options[0].textContent = L.dLentOpt;
-  $('d-type').options[1].textContent = L.dBorOpt;
-  $('d-note').placeholder = L.dNotePh;
-  $('btn-add-debt').textContent = L.addDebt;
-
-  $('lbl-donut-title').textContent = L.donutTitle;
-  $('lbl-week-title').textContent = L.weekTitle;
-  $('lbl-left-rem').textContent = L.leftRem;
-  $('lbl-prio-note').textContent = L.prioNote;
-  $('title').placeholder = L.remPh;
-  $('lbl-hot').textContent = L.hotLbl;
-  $('btn-save-rem').textContent = L.saveBtn;
-  $('h-title').placeholder = L.habPh;
-  $('pom-m-work').textContent = L.pomWork;
-  $('pom-m-break').textContent = L.pomBreak;
-  $('pom-reset').textContent = L.pomReset;
-  $('where').textContent = cloud ? L.cloudOn : L.cloudOff;
-}
-
-function renderCharts(mineExpenses, allExpenses, monthTotal) {
-  const cats = {};
-  mineExpenses.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
-  const entries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
-  const palette = ['#1e6b4b', '#48c28c', '#c98628', '#3b82f6', '#8b5cf6', '#64748b'];
-
-  const svg = $('donut-svg'), legend = $('donut-legend');
-  svg.replaceChildren(); legend.replaceChildren();
-  const cx = 65, cy = 65, r = 46, circ = 2 * Math.PI * r;
-  const bgC = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  bgC.setAttribute('cx', cx); bgC.setAttribute('cy', cy); bgC.setAttribute('r', r);
-  bgC.setAttribute('fill', 'none'); bgC.setAttribute('stroke', 'var(--accent-soft)'); bgC.setAttribute('stroke-width', '16');
-  svg.append(bgC);
-
-  if (monthTotal > 0 && entries.length) {
-    let offset = 0;
-    entries.forEach(([c, val], idx) => {
-      const color = palette[idx % palette.length], pct = val / monthTotal;
-      const seg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      seg.setAttribute('cx', cx); seg.setAttribute('cy', cy); seg.setAttribute('r', r);
-      seg.setAttribute('fill', 'none'); seg.setAttribute('stroke', color); seg.setAttribute('stroke-width', '16');
-      seg.setAttribute('stroke-dasharray', `${pct * circ} ${circ}`);
-      seg.setAttribute('stroke-dashoffset', `${-offset * circ}`);
-      seg.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
-      svg.append(seg);
-      offset += pct;
-
-      const rowEl = el('div', 'leg-row'), left = el('span'), dot = el('i', 'leg-dot');
-      dot.style.background = color;
-      left.append(dot, c);
-      rowEl.append(left, el('b', '', `${Math.round(pct * 100)}%`));
-      legend.append(rowEl);
-    });
-  } else legend.append(el('small', '', t().emptyExp));
-
-  const weekBox = $('week-bars');
-  weekBox.replaceChildren();
-  const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const dStr = offsetDay(i);
-    days.push({ label: dStr.slice(8, 10), sum: allExpenses.filter(([, v]) => v.d === dStr).reduce((s, [, v]) => s + (v.s || 0), 0) });
-  }
-  const maxDay = Math.max(...days.map(x => x.sum), 1);
-  days.forEach(d => {
-    const col = el('div', 'w-col'), bar = el('div', 'w-bar');
-    bar.style.height = Math.max(8, Math.round((d.sum / maxDay) * 86)) + '%';
-    col.append(bar, el('span', '', d.label));
-    weekBox.append(col);
-  });
-}
-
-function render() {
-  if (items.cfg) cfg = { ...defaultCfg, ...items.cfg };
-  applyProfileUI();
-
-  const L = t(), all = Object.entries(items), todayStr = day(), yesterdayStr = offsetDay(1), monthStr = todayStr.slice(0, 7);
-  const ex = all.filter(([k]) => k.startsWith('e_')).sort((a, b) => b[0].localeCompare(a[0]));
-  const mine = ex.filter(([, v]) => v.d && v.d.startsWith(monthStr));
-  const total = list => list.reduce((s, [, v]) => s + (v.s || 0), 0);
-  const monthTotal = total(mine), todayTotal = total(mine.filter(([, v]) => v.d === todayStr));
-
-  $('month').textContent = money(monthTotal);
-  $('card-month-total').textContent = money(monthTotal);
-  $('today').textContent = money(todayTotal);
-  $('card-today-mini').textContent = L.todayMini(todayTotal.toLocaleString('ru-RU'));
-
-  const cats = {};
-  mine.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
-  $('bars').replaceChildren();
-  Object.entries(cats).sort((a, b) => b[1] - a[1]).forEach(([c, s]) => {
-    const b = el('div', 'bar'), head = el('div'), track = el('div', 'track'), fill = el('div', 'fill');
-    head.append(el('span', '', c), el('span', '', money(s)));
-    track.append(fill); b.append(head, track); $('bars').append(b);
-    setTimeout(() => fill.style.width = (monthTotal ? (s / monthTotal * 100) : 0) + '%', 30);
-  });
-
-  $('elist').replaceChildren();
-  ex.slice(0, 50).forEach(([k, v]) => $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [['🗑', 'Delete', r => remove(k, r)]])));
-  if (!ex.length) empty($('elist'), '🌱', L.emptyExp);
-
-  const inc = all.filter(([k]) => k.startsWith('i_')).sort((a, b) => b[0].localeCompare(a[0]));
-  const incMonthTotal = total(inc.filter(([, v]) => v.d && v.d.startsWith(monthStr)));
-  $('inc-total').textContent = money(incMonthTotal);
-  $('net-bal').textContent = money(incMonthTotal - monthTotal);
-  if (document.activeElement !== $('in-bud-limit')) $('in-bud-limit').value = cfg.monthlyLimit || '';
-
-  const limit = Number(cfg.monthlyLimit) || 0, warnBox = $('bud-warn');
-  warnBox.className = 'warn-banner';
-  if (limit > 0) {
-    const pct = Math.round((monthTotal / limit) * 100);
-    $('bud-pct-txt').textContent = `${pct}% (${money(limit)})`;
-    $('bud-fill').style.width = Math.min(100, pct) + '%';
-    $('bud-fill').style.background = pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--amber)' : 'var(--accent)';
-    if (pct >= 100) { warnBox.textContent = L.warn100(pct); warnBox.classList.add('show', 'danger'); }
-    else if (pct >= 80) { warnBox.textContent = L.warn80(pct); warnBox.classList.add('show'); }
-  } else { $('bud-pct-txt').textContent = '—'; $('bud-fill').style.width = '0%'; }
-
-  $('ilist').replaceChildren();
-  inc.slice(0, 30).forEach(([k, v]) => $('ilist').append(row(`+ ${money(v.s)}`, `${v.d}${v.n ? ' · ' + v.n : ''}`, '', [['🗑', 'Delete', r => remove(k, r)]])));
-  if (!inc.length) empty($('ilist'), '💰', L.emptyInc);
-
-  const debts = all.filter(([k]) => k.startsWith('d_')).sort(([, a], [, b]) => (a.ok || 0) - (b.ok || 0) || a.d.localeCompare(b.d));
-  $('debt-lent-total').textContent = money(debts.filter(([, v]) => !v.ok && v.type === 'lent').reduce((s, [, v]) => s + v.s, 0));
-  $('debt-bor-total').textContent = money(debts.filter(([, v]) => !v.ok && v.type === 'borrowed').reduce((s, [, v]) => s + v.s, 0));
-
-  $('dlist').replaceChildren();
-  debts.forEach(([k, v]) => {
-    const n = Math.round((Date.parse(v.d) - Date.parse(todayStr)) / 864e5);
-    const when = v.ok ? L.settledTxt : n === 0 ? L.todayTxt : n > 0 ? L.daysLeft(n) : L.daysOver(-n);
-    const btns = [];
-    if (!v.ok) btns.push(['✅', L.settleBtn, () => put(k, { ...v, ok: 1 }, () => { party(); toast(L.saved); })]);
-    btns.push(['🗑', 'Delete', r => remove(k, r)]);
-    $('dlist').append(row(`${v.type === 'lent' ? '↗' : '↙'} ${v.p} — ${money(v.s)}`, `${v.d} · ${when}${v.n ? ' · ' + v.n : ''}`, v.ok ? 'done' : (v.type === 'lent' ? 'debt-lent' : 'debt-borrowed'), btns));
-  });
-  if (!debts.length) empty($('dlist'), '🤝', L.emptyDebt);
-
-  renderCharts(mine, ex, monthTotal);
-
-  const rem = all.filter(([k]) => k.startsWith('r_')).sort(([, a], [, b]) => a.ok - b.ok || b.h - a.h || a.d.localeCompare(b.d));
-  const activeCount = rem.filter(([, v]) => !v.ok).length, doneCount = rem.filter(([, v]) => v.ok).length;
-  $('left').textContent = activeCount;
-  $('card-tasks-left').textContent = L.activeTasks(activeCount);
-  $('card-plan-pct').textContent = L.pctDone(rem.length ? Math.round((doneCount / rem.length) * 100) : 0);
-
-  $('rlist').replaceChildren();
-  rem.forEach(([k, v]) => {
-    const n = Math.round((Date.parse(v.d) - Date.parse(todayStr)) / 864e5);
-    const when = v.ok ? L.doneTxt : n === 0 ? L.todayTxt : n > 0 ? L.daysLeft(n) : L.daysOver(-n);
-    $('rlist').append(row((v.h ? '🔥 ' : '') + v.t, `${v.d} · ${when}`, v.ok ? 'done' : v.h || n <= 0 ? 'hot' : '', [
-      [v.ok ? '↩️' : '✅', 'Toggle', () => put(k, { ...v, ok: v.ok ? 0 : 1 }, () => { if (!v.ok) party(); })],
-      ['🗑', 'Delete', r => remove(k, r)]
-    ]));
-  });
-  if (!rem.length) empty($('rlist'), '🗓', L.emptyRem);
-
-  const pBox = $('hab-presets');
-  pBox.replaceChildren();
-  L.habPresets.forEach(txt => { const c = el('button', 'chip', txt); c.type = 'button'; c.onclick = () => { $('h-title').value = txt; }; pBox.append(c); });
-
-  const habs = all.filter(([k]) => k.startsWith('h_')).sort((a, b) => a[0].localeCompare(b[0]));
-  let maxStreak = 0;
-  $('hlist').replaceChildren();
-  habs.forEach(([k, v]) => {
-    const doneToday = v.last === todayStr;
-    const validStreak = (v.last === todayStr || v.last === yesterdayStr) ? (v.streak || 0) : 0;
-    if (validStreak > maxStreak) maxStreak = validStreak;
-    $('hlist').append(row(v.t, `🔥 ${validStreak} · ${doneToday ? L.habDone : L.habDo}`, doneToday ? 'done' : '', [
-      [doneToday ? '↩️' : '🔥', 'Check', () => doneToday ? put(k, { ...v, last: '', streak: Math.max(0, validStreak - 1) }) : put(k, { ...v, last: todayStr, streak: validStreak + 1 }, () => { party(); toast(L.saved); })],
-      ['🗑', 'Delete', r => remove(k, r)]
-    ]));
-  });
-  if (!habs.length) empty($('hlist'), '🌿', L.emptyHab);
-  $('card-streak-mini').textContent = L.streakMini(maxStreak);
-
-  $('pom-sessions').textContent = L.pomSess(cfg.pomDay === todayStr ? (cfg.pomCount || 0) : 0);
-  updatePomUI();
-
-  const unlockStates = [ex.length >= 1, ex.length >= 10, inc.length >= 1, debts.filter(([, v]) => v.ok).length >= 1, doneCount >= 1, maxStreak >= 7];
-  $('card-badges-count').textContent = `${unlockStates.filter(Boolean).length}/6`;
-  $('badge-grid').replaceChildren();
-  L.badges.forEach((b, idx) => {
-    const card = el('div', 'badge-card' + (unlockStates[idx] ? '' : ' locked'));
-    card.append(el('span', '', b.icon), el('b', '', b.title), el('small', '', b.desc));
-    $('badge-grid').append(card);
-  });
-}
-
-function openSheet(id) {
-  closeSheet(false);
-  const s = $(id);
-  if (!s) return;
-  $('backdrop').classList.add('open');
-  document.body.classList.add('sheet-open');
-  s.classList.add('open');
-  buzz('medium');
-}
-function closeSheet(vibrate = true) {
-  $('backdrop').classList.remove('open');
-  document.body.classList.remove('sheet-open');
-  document.querySelectorAll('.sheet.open').forEach(s => { s.style.transform = ''; s.classList.remove('open'); });
-  if (vibrate) buzz('light');
-}
-document.querySelectorAll('[data-folder]').forEach(f => f.onclick = () => openSheet('sheet-' + f.dataset.folder));
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeSheet());
-$('backdrop').onclick = () => closeSheet();
-
-function bindSubPills(containerId) {
-  const box = $(containerId);
-  box.querySelectorAll('.sub-pill').forEach(btn => {
-    btn.onclick = () => {
-      box.querySelectorAll('.sub-pill').forEach(x => x.classList.remove('on'));
-      btn.classList.add('on');
-      box.parentElement.querySelectorAll('.sub-view').forEach(v => v.style.display = 'none');
-      const target = $(btn.dataset.sub);
-      if (target) target.style.display = 'block';
-    };
-  });
-}
-bindSubPills('money-pills');
-bindSubPills('plan-pills');
-
-let pomMode = 'work', pomTotal = 1500, pomLeft = 1500, pomTimer = null;
-function updatePomUI() {
-  $('pom-display').textContent = `${String(Math.floor(pomLeft / 60)).padStart(2, '0')}:${String(pomLeft % 60).padStart(2, '0')}`;
-  $('pom-prog').style.strokeDashoffset = 515.22 * (1 - pomLeft / pomTotal);
-  $('pom-toggle').textContent = pomTimer ? t().pomPause : t().pomStart;
-}
-function setPomMode(mode) {
-  clearInterval(pomTimer); pomTimer = null; pomMode = mode;
-  pomTotal = mode === 'work' ? 1500 : 300; pomLeft = pomTotal;
-  $('pom-m-work').classList.toggle('on', mode === 'work');
-  $('pom-m-break').classList.toggle('on', mode === 'break');
-  updatePomUI();
-}
-$('pom-m-work').onclick = () => setPomMode('work');
-$('pom-m-break').onclick = () => setPomMode('break');
-$('pom-reset').onclick = () => setPomMode(pomMode);
-$('pom-toggle').onclick = () => {
-  if (pomTimer) { clearInterval(pomTimer); pomTimer = null; updatePomUI(); return; }
-  pomTimer = setInterval(() => {
-    pomLeft--;
-    if (pomLeft <= 0) {
-      clearInterval(pomTimer); pomTimer = null; party();
-      if (pomMode === 'work') {
-        const todayStr = day();
-        put('cfg', { ...cfg, pomDay: todayStr, pomCount: (cfg.pomDay === todayStr ? (cfg.pomCount || 0) : 0) + 1 });
-      }
-      setPomMode(pomMode === 'work' ? 'break' : 'work');
-    } else updatePomUI();
-  }, 1000);
-  updatePomUI();
-};
-
-function compressImage(file, maxW, done) {
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, maxW / img.width), canvas = document.createElement('canvas');
-      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      done(canvas.toDataURL('image/jpeg', 0.78));
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-const saveLocalMedia = () => { try { localStorage.setItem('hamyon_media', JSON.stringify(localMedia)); } catch (e) {} };
-
-$('tw-sound').onclick = () => put('cfg', { ...cfg, twSound: !cfg.twSound }, () => { if (cfg.twSound) playKeyTick(); });
-$('tw-replay').onclick = () => playTypewriter();
-$('tw-edit').onclick = () => {
-  $('in-tw-title').value = cfg.twTitle; $('in-tw-body').value = cfg.twBody; $('in-tw-file').value = '';
-  const box = $('tw-presets'); box.replaceChildren();
-  t().presets.forEach(p => { const c = el('button', 'chip', p.t); c.type = 'button'; c.onclick = () => { $('in-tw-title').value = p.t; $('in-tw-body').value = p.b; }; box.append(c); });
-  openSheet('sheet-tw');
-};
-$('btn-clear-tw-img').onclick = () => { localMedia.twPhoto = ''; saveLocalMedia(); playTypewriter(); toast(t().saved); };
-$('tw-form').onsubmit = e => {
-  e.preventDefault();
-  const nextCfg = { ...cfg, twTitle: $('in-tw-title').value.trim() || defaultCfg.twTitle, twBody: $('in-tw-body').value.trim() || defaultCfg.twBody };
-  const file = $('in-tw-file').files[0];
-  const finish = () => put('cfg', nextCfg, () => { closeSheet(false); playTypewriter(); toast(t().saved); });
-  file ? compressImage(file, 640, url => { localMedia.twPhoto = url; saveLocalMedia(); finish(); }) : finish();
-};
-
-$('open-profile').onclick = () => {
-  $('in-p-name').value = cfg.name; $('in-p-lang').value = cfg.lang; $('in-p-tz').value = cfg.tz;
-  $('in-p-theme').value = cfg.theme; $('in-p-file').value = '';
-  openSheet('sheet-profile');
-};
-$('btn-clear-p-img').onclick = () => { localMedia.avatarPhoto = ''; saveLocalMedia(); applyProfileUI(); toast(t().saved); };
-$('prof-form').onsubmit = e => {
-  e.preventDefault();
-  const nextCfg = { ...cfg, name: $('in-p-name').value.trim() || defaultCfg.name, lang: $('in-p-lang').value, tz: $('in-p-tz').value, theme: $('in-p-theme').value };
-  const file = $('in-p-file').files[0];
-  const finish = () => put('cfg', nextCfg, () => { $('date').value = day(); $('d-date').value = day(); closeSheet(false); toast(t().saved); });
-  file ? compressImage(file, 240, url => { localMedia.avatarPhoto = url; saveLocalMedia(); finish(); }) : finish();
-};
-
-$('btn-save-limit').onclick = () => put('cfg', { ...cfg, monthlyLimit: Math.max(0, Math.round(+$('in-bud-limit').value || 0)) }, () => toast(t().saved));
-
-const newKey = p => p + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-function submit(form, prefix, make) {
-  form.onsubmit = e => {
-    e.preventDefault();
-    const val = make();
-    if (!val) return;
-    put(newKey(prefix), val, () => { form.reset(); $('date').value = day(); $('d-date').value = day(); toast(t().saved); });
-  };
-}
-submit($('ef'), 'e', () => { const s = Math.round(+$('sum').value); return s > 0 && { s, c: $('cat').value, n: $('note').value.trim(), d: day() }; });
-submit($('inf'), 'i', () => { const s = Math.round(+$('inc-sum').value); return s > 0 && { s, n: $('inc-note').value.trim(), d: day() }; });
-submit($('df'), 'd', () => { const p = $('d-person').value.trim(), s = Math.round(+$('d-sum').value); return p && s > 0 && { p, s, type: $('d-type').value, d: $('d-date').value, n: $('d-note').value.trim(), ok: 0 }; });
-submit($('rf'), 'r', () => { const tv = $('title').value.trim(); return tv && { t: tv, d: $('date').value, h: $('hot').checked ? 1 : 0, ok: 0 }; });
-submit($('hf'), 'h', () => { const tv = $('h-title').value.trim(); return tv && { t: tv, streak: 0, last: '' }; });
-
-$('date').value = day();
-$('d-date').value = day();
-render();
-playTypewriter();
-store.load((err, data) => {
-  if (!err && data) { items = data; render(); playTypewriter(); }
-});
-</script>
-</body>
-</html>
+  <div class="sec-head
