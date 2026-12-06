@@ -730,4 +730,1093 @@ label.check input { width: 17px; height: 17px; accent-color: var(--crimson); }
     </svg>
   </section>
 
-  <div class="sec-head
+  <div class="sec-head">
+    <h2 id="lbl-folders">Bo'limlar</h2>
+    <span id="lbl-tap-hint">Tanlang</span>
+  </div>
+
+  <!-- 2-rasmdagi 3 rangli ustma-ust varaqlar -->
+  <section class="stack-cards">
+    <article class="stack-card sc-1" data-folder="money">
+      <div class="sc-row">
+        <div class="sc-left">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div class="sc-title-wrap">
+            <h3 id="f-money-title">Pul va Hamyon</h3>
+            <p id="f-money-sub">Xarajatlar, byudjet va qarz daftari</p>
+            <div class="sc-rule"></div>
+          </div>
+        </div>
+        <div class="sc-right">
+          <b id="card-month-total">0 so'm</b>
+          <span id="card-today-mini">Bugun: 0</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="stack-card sc-2" data-folder="plan">
+      <div class="sc-row">
+        <div class="sc-left">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="sc-title-wrap">
+            <h3 id="f-plan-title">Kun tartibi</h3>
+            <p id="f-plan-sub">Vazifalar, odatlar va fokus taymer</p>
+            <div class="sc-rule"></div>
+          </div>
+        </div>
+        <div class="sc-right">
+          <b id="card-tasks-left">0 ta faol</b>
+          <span id="card-plan-pct">0% bajarildi</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="stack-card sc-3" data-folder="fun">
+      <div class="sc-row">
+        <div class="sc-left">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="sc-title-wrap">
+            <h3 id="f-fun-title">Yutuqlar</h3>
+            <p id="f-fun-sub">Ketma-ket kunlar va intizom ko'rsatkichi</p>
+            <div class="sc-rule"></div>
+          </div>
+        </div>
+        <div class="sc-right">
+          <b id="card-badges-count">0 / 6</b>
+          <span id="card-streak-mini">0 kun seriya</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <p class="note-foot" id="where"></p>
+</main>
+
+<div id="reward-pulse">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="reward-text">Bajarildi</span>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Sheet 1: Pul va Hamyon -->
+<div class="sheet" id="sheet-money">
+  <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
+  <div class="sheet-head">
+    <h2 id="sh-money-title">Pul va Hamyon</h2>
+    <button class="close-btn" data-close type="button" aria-label="Yopish">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sub-pills" id="money-pills">
+    <button class="sub-pill on" data-sub="m-exp" id="pill-exp">Xarajatlar</button>
+    <button class="sub-pill" data-sub="m-bud" id="pill-bud">Byudjet</button>
+    <button class="sub-pill" data-sub="m-debt" id="pill-debt">Qarzlar</button>
+    <button class="sub-pill" data-sub="m-chart" id="pill-chart">Tahlil</button>
+  </div>
+
+  <div class="sub-view" id="m-exp">
+    <div class="stat-banner crimson-bg">
+      <div><small id="lbl-month-exp">Shu oydagi xarajat</small><b id="month">0 so'm</b></div>
+      <div class="right"><small id="lbl-today-exp">Bugun</small><strong id="today">0 so'm</strong></div>
+    </div>
+    <form class="card-form" id="ef">
+      <input id="sum" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" placeholder="Summa (so'm)" required>
+      <select id="cat">
+        <option>Ovqatlanish</option><option>Yo'l va transport</option><option>Uy-ro'zg'or</option>
+        <option>O'qish va kitob</option><option>Salomatlik</option><option>Boshqa</option>
+      </select>
+      <input id="note" maxlength="80" placeholder="Izoh (ixtiyoriy)">
+      <button class="btn-primary" id="btn-add-exp" type="submit">Xarajatni qo'shish</button>
+    </form>
+    <div id="bars"></div>
+    <div id="elist"></div>
+  </div>
+
+  <div class="sub-view" id="m-bud" style="display:none">
+    <div class="stat-banner">
+      <div><small id="lbl-net-bal">Sof qoldiq</small><b id="net-bal">0 so'm</b></div>
+      <div class="right"><small id="lbl-inc-month">Oylik daromad</small><strong id="inc-total">0 so'm</strong></div>
+    </div>
+    <div class="warn-banner" id="bud-warn"></div>
+    <div class="card-form">
+      <div class="field-group" style="margin:0">
+        <label id="lbl-bud-limit">Oylik xarajat limiti (so'm)</label>
+        <div class="row-2">
+          <input id="in-bud-limit" type="number" inputmode="numeric" min="0" placeholder="3 000 000">
+          <button type="button" class="btn-primary" id="btn-save-limit">Saqlash</button>
+        </div>
+      </div>
+      <div class="bar" style="margin:6px 0 0">
+        <div><span id="lbl-bud-usage">Limit sarfi</span><span id="bud-pct-txt">0%</span></div>
+        <div class="track"><div class="fill" id="bud-fill"></div></div>
+      </div>
+    </div>
+    <form class="card-form" id="inf">
+      <input id="inc-sum" type="number" inputmode="numeric" min="1" placeholder="Daromad summasi (so'm)" required>
+      <input id="inc-note" maxlength="80" placeholder="Manba (Oylik, Loyiha)">
+      <button class="btn-primary" id="btn-add-inc" type="submit">Daromadni qo'shish</button>
+    </form>
+    <div id="ilist"></div>
+  </div>
+
+  <div class="sub-view" id="m-debt" style="display:none">
+    <div class="stat-banner sand-bg">
+      <div><small id="lbl-debt-lent">Menga qaytariladi</small><b id="debt-lent-total">0 so'm</b></div>
+      <div class="right"><small id="lbl-debt-bor">Men qaytaraman</small><strong id="debt-bor-total">0 so'm</strong></div>
+    </div>
+    <form class="card-form" id="df">
+      <div class="row-2">
+        <input id="d-person" maxlength="50" placeholder="Kim? (Ism)" required>
+        <input id="d-sum" type="number" inputmode="numeric" min="1" placeholder="Summa" required>
+      </div>
+      <div class="row-2">
+        <select id="d-type">
+          <option value="lent">Men berdim</option>
+          <option value="borrowed">Men oldim</option>
+        </select>
+        <input id="d-date" type="date" required>
+      </div>
+      <input id="d-note" maxlength="80" placeholder="Qisqa izoh">
+      <button class="btn-primary" id="btn-add-debt" type="submit">Saqlash</button>
+    </form>
+    <div id="dlist"></div>
+  </div>
+
+  <div class="sub-view" id="m-chart" style="display:none">
+    <div class="chart-box">
+      <h4 id="lbl-donut-title">Kategoriyalar ulushi</h4>
+      <div class="donut-wrap">
+        <svg id="donut-svg" width="130" height="130" viewBox="0 0 130 130"></svg>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <h4 id="lbl-week-title">So'nggi 7 kun</h4>
+      <div class="week-bars" id="week-bars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet 2: Kun tartibi -->
+<div class="sheet" id="sheet-plan">
+  <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
+  <div class="sheet-head">
+    <h2 id="sh-plan-title">Kun tartibi</h2>
+    <button class="close-btn" data-close type="button" aria-label="Yopish">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sub-pills" id="plan-pills">
+    <button class="sub-pill on" data-sub="p-rem" id="pill-rem">Vazifalar</button>
+    <button class="sub-pill" data-sub="p-hab" id="pill-hab">Odatlar</button>
+    <button class="sub-pill" data-sub="p-pom" id="pill-pom">Fokus 25/5</button>
+  </div>
+
+  <div class="sub-view" id="p-rem">
+    <div class="stat-banner sand-bg">
+      <div><small id="lbl-left-rem">Faol vazifalar</small><b id="left">0</b></div>
+      <div class="right"><small id="lbl-prio-note">Tartib</small><strong id="lbl-prio-val">Muhimi tepada</strong></div>
+    </div>
+    <form class="card-form" id="rf">
+      <input id="title" maxlength="120" placeholder="Vazifa nomi..." required>
+      <input id="date" type="date" required>
+      <label class="check"><input id="hot" type="checkbox"> <span id="lbl-hot">Muhim vazifa sifatida belgilash</span></label>
+      <button class="btn-primary" id="btn-save-rem" type="submit">Saqlash</button>
+    </form>
+    <div id="rlist"></div>
+  </div>
+
+  <div class="sub-view" id="p-hab" style="display:none">
+    <div class="preset-chips" id="hab-presets"></div>
+    <form class="card-form" id="hf">
+      <div class="row-2" style="grid-template-columns: 1fr auto;">
+        <input id="h-title" maxlength="60" placeholder="Yangi odat..." required>
+        <button class="btn-primary" id="btn-add-hab" type="submit" style="padding:0 18px">+</button>
+      </div>
+    </form>
+    <div id="hlist"></div>
+  </div>
+
+  <div class="sub-view" id="p-pom" style="display:none">
+    <div class="pom-card">
+      <div class="pom-modes">
+        <button type="button" class="pom-mode-btn on" id="pom-m-work">Fokus (25:00)</button>
+        <button type="button" class="pom-mode-btn" id="pom-m-break">Tanaffus (05:00)</button>
+      </div>
+      <div class="pom-ring-wrap">
+        <svg width="184" height="184" viewBox="0 0 184 184">
+          <circle cx="92" cy="92" r="80" fill="none" stroke="var(--surface-soft)" stroke-width="10"/>
+          <circle id="pom-prog" cx="92" cy="92" r="80" fill="none" stroke="var(--crimson)" stroke-width="10" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="0"/>
+        </svg>
+        <div>
+          <div class="pom-time" id="pom-display">25:00</div>
+          <div class="pom-sub" id="pom-sessions">Bugun: 0 sessiya</div>
+        </div>
+      </div>
+      <div class="pom-actions">
+        <button type="button" class="btn-primary" id="pom-toggle" style="min-width:124px">Boshlash</button>
+        <button type="button" class="btn-secondary" id="pom-reset">Qayta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sheet 3: Yutuqlar -->
+<div class="sheet" id="sheet-fun">
+  <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
+  <div class="sheet-head">
+    <h2 id="sh-fun-title">Yutuqlar</h2>
+    <button class="close-btn" data-close type="button" aria-label="Yopish">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="badge-grid" id="badge-grid"></div>
+</div>
+
+<!-- Sheet 4: Yozuv mashinkasini tahrirlash -->
+<div class="sheet" id="sheet-tw">
+  <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
+  <div class="sheet-head">
+    <h2 id="sh-tw-title">Kun so'zi va Duo</h2>
+    <button class="close-btn" data-close type="button" aria-label="Yopish">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <form class="card-form" id="tw-form">
+    <div class="preset-chips" id="tw-presets"></div>
+    <div class="field-group">
+      <label id="lbl-tw-head">Sarlavha</label>
+      <input id="in-tw-title" maxlength="36" placeholder="KUN SO'ZI & DUO" required>
+    </div>
+    <div class="field-group">
+      <label id="lbl-tw-text">Matn</label>
+      <textarea id="in-tw-body" maxlength="240" required></textarea>
+    </div>
+    <div class="field-group">
+      <label id="lbl-tw-img">Qog'oz ichidagi rasm (ixtiyoriy)</label>
+      <input id="in-tw-file" type="file" accept="image/*">
+      <button type="button" class="btn-secondary" id="btn-clear-tw-img" style="margin-top:6px;width:100%">Rasmni olib tashlash</button>
+    </div>
+    <button class="btn-primary" id="btn-save-tw" type="submit">Saqlash</button>
+  </form>
+</div>
+
+<!-- Sheet 5: Profil -->
+<div class="sheet" id="sheet-profile">
+  <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
+  <div class="sheet-head">
+    <h2 id="sh-prof-title">Profil va Sozlamalar</h2>
+    <button class="close-btn" data-close type="button" aria-label="Yopish">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <form class="card-form" id="prof-form">
+    <div class="field-group">
+      <label id="lbl-p-name">Ismingiz</label>
+      <input id="in-p-name" maxlength="40" required>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-photo">Profil rasmi</label>
+      <input id="in-p-file" type="file" accept="image/*">
+      <button type="button" class="btn-secondary" id="btn-clear-p-img" style="margin-top:6px;width:100%">Rasmni o'chirish</button>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-lang">Til</label>
+      <select id="in-p-lang">
+        <option value="uz">O'zbek tili</option>
+        <option value="ru">Русский язык</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-tz">Vaqt mintaqasi</label>
+      <select id="in-p-tz">
+        <option value="Asia/Tashkent">UTC+5 — Toshkent</option>
+        <option value="Asia/Almaty">UTC+6 — Olmaota</option>
+        <option value="Asia/Dubai">UTC+4 — Dubay</option>
+        <option value="Europe/Moscow">UTC+3 — Moskva</option>
+        <option value="Europe/Berlin">UTC+1 — Berlin</option>
+        <option value="Europe/London">UTC+0 — London</option>
+        <option value="America/New_York">UTC-5 — Nyu-York</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label id="lbl-p-theme">Ko'rinish</label>
+      <select id="in-p-theme">
+        <option value="light">Kunduzgi — Qirmizi, Qum va Petrol</option>
+        <option value="dark">Tungi — Chuqur Muted</option>
+      </select>
+    </div>
+    <button class="btn-primary" id="btn-save-prof" type="submit">Saqlash</button>
+  </form>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let tg = null;
+let cloud = null;
+let items = {};
+
+const defaultCfg = {
+  name: 'Isfandiyor',
+  lang: 'uz',
+  tz: 'Asia/Tashkent',
+  theme: 'light',
+  twTitle: "KUN SO'ZI & DUO",
+  twBody: "Allohim, bugungi kunimizga baraka, ishlarimizga rivoj va qalbimizga xotirjamlik ato et.",
+  twSound: true,
+  monthlyLimit: 0,
+  pomDay: '',
+  pomCount: 0
+};
+
+let cfg = { ...defaultCfg };
+let localMedia = { twPhoto: '', avatarPhoto: '' };
+try { localMedia = { ...localMedia, ...JSON.parse(localStorage.getItem('hamyon_media') || '{}') }; } catch (e) {}
+
+const SVG = {
+  soundOn: '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+  soundOff: '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+  undo: '<svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+};
+
+const BADGE_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  '<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>',
+  '<svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+];
+
+const I18N = {
+  uz: {
+    locale: 'uz-UZ',
+    greeting: n => `Salom, ${n}`,
+    editBtn: "Tahrirlash", folders: "Bo'limlar", tapHint: "Tanlang",
+    fMoneyT: "Pul va Hamyon", fMoneyS: "Xarajatlar, byudjet va qarz daftari",
+    fPlanT: "Kun tartibi", fPlanS: "Vazifalar, odatlar va fokus taymer",
+    fFunT: "Yutuqlar", fFunS: "Ketma-ket kunlar va intizom ko'rsatkichi",
+    todayMini: s => `Bugun: ${s}`, activeTasks: n => `${n} ta faol`, pctDone: p => `${p}% bajarildi`, streakMini: n => `${n} kun seriya`,
+    currency: "so'm", pillExp: "Xarajatlar", pillBud: "Byudjet", pillDebt: "Qarzlar", pillChart: "Tahlil",
+    pillRem: "Vazifalar", pillHab: "Odatlar", pillPom: "Fokus 25/5",
+    monthExp: "Shu oydagi xarajat", todayExp: "Bugun", addExp: "Xarajatni qo'shish", sumPh: "Summa (so'm)", notePh: "Izoh (ixtiyoriy)",
+    netBal: "Sof qoldiq", incMonth: "Oylik daromad", budLimitLbl: "Oylik xarajat limiti (so'm)",
+    saveLimit: "Saqlash", budUsage: "Limit sarfi", incSumPh: "Daromad summasi (so'm)", incNotePh: "Manba (Oylik, Loyiha)", addInc: "Daromadni qo'shish",
+    warn80: p => `Diqqat: oylik limitning ${p}% qismi sarflandi.`,
+    warn100: p => `Ogohlantirish: oylik limitdan oshib ketdingiz (${p}%).`,
+    debtLent: "Menga qaytariladi", debtBor: "Men qaytaraman", dPersonPh: "Kim? (Ism)", dSumPh: "Summa",
+    dLentOpt: "Men berdim", dBorOpt: "Men oldim", dNotePh: "Qisqa izoh", addDebt: "Saqlash",
+    settledTxt: "Yopilgan", settleBtn: "Yopish", donutTitle: "Kategoriyalar ulushi", weekTitle: "So'nggi 7 kun",
+    leftRem: "Faol vazifalar", prioNote: "Tartib", prioVal: "Muhimi tepada", remPh: "Vazifa nomi...", hotLbl: "Muhim vazifa sifatida belgilash", saveBtn: "Saqlash",
+    habPh: "Yangi odat...", habDone: "Bugun bajarildi", habDo: "Bajarilmagan",
+    habPresets: ["2 litr suv ichish", "20 bet kitob o'qish", "30 daqiqa jismoniy mashq", "10 daqiqa sokinlik"],
+    pomWork: "Fokus (25:00)", pomBreak: "Tanaffus (05:00)", pomSess: n => `Bugun: ${n} sessiya`,
+    pomStart: "Boshlash", pomPause: "Pauza", pomReset: "Qayta",
+    doneTxt: "Bajarildi", todayTxt: "Bugun", daysLeft: n => `${n} kun qoldi`, daysOver: n => `${n} kun o'tdi`,
+    emptyExp: "Hali xarajat kiritilmagan.", emptyInc: "Hali daromad kiritilmagan.",
+    emptyDebt: "Qarz yozuvlari yo'q.", emptyRem: "Faol vazifalar yo'q.", emptyHab: "Odat qo'shing.",
+    confirmDel: "O'chirilsinmi?", saved: "Saqlandi", rewarded: "Bajarildi",
+    cloudOn: "Telegram bulutida sinxronlanadi", cloudOff: "Qurilma xotirasida saqlanadi",
+    badges: [
+      { title: 'Birinchi qadam', desc: '1-xarajat yozildi' },
+      { title: 'Moliyaviy nazorat', desc: '10 ta xarajat yozildi' },
+      { title: "Jamg'arma", desc: '1-daromad kiritildi' },
+      { title: 'Halol hisob', desc: 'Qarz yopildi' },
+      { title: 'Intizom', desc: '1-vazifa bajarildi' },
+      { title: '7 kunlik seriya', desc: 'Odatda 7 kun streak' }
+    ],
+    presets: [
+      { t: "KUN SO'ZI & DUO", b: "Allohim, bugungi kunimizga baraka, ishlarimizga rivoj va qalbimizga xotirjamlik ato et." },
+      { t: "KUN REJASI", b: "Kichik qadamlar har kuni takrorlansa, katta natijalarga aylanadi. Bugun faqat muhimiga diqqat qil." },
+      { t: "MAQSAD", b: "Vaqtim va mablag'im — eng katta sarmoyam. Bugun ikkalasini ham ongli boshqaraman." }
+    ]
+  },
+  ru: {
+    locale: 'ru-RU',
+    greeting: n => `Привет, ${n}`,
+    editBtn: "Изменить", folders: "Разделы", tapHint: "Выберите",
+    fMoneyT: "Кошелёк", fMoneyS: "Расходы, бюджет и книга долгов",
+    fPlanT: "Распорядок дня", fPlanS: "Задачи, привычки и фокус-таймер",
+    fFunT: "Достижения", fFunS: "Серии дней и показатели дисциплины",
+    todayMini: s => `Сегодня: ${s}`, activeTasks: n => `${n} активных`, pctDone: p => `${p}% выполнено`, streakMini: n => `${n} дн. серия`,
+    currency: "сум", pillExp: "Расходы", pillBud: "Бюджет", pillDebt: "Долги", pillChart: "Аналитика",
+    pillRem: "Задачи", pillHab: "Привычки", pillPom: "Фокус 25/5",
+    monthExp: "Расходы за месяц", todayExp: "Сегодня", addExp: "Добавить расход", sumPh: "Сумма (сум)", notePh: "Комментарий",
+    netBal: "Чистый остаток", incMonth: "Доход за месяц", budLimitLbl: "Месячный лимит (сум)",
+    saveLimit: "Сохранить", budUsage: "Использовано", incSumPh: "Сумма дохода", incNotePh: "Источник", addInc: "Добавить доход",
+    warn80: p => `Внимание: израсходовано ${p}% месячного лимита.`,
+    warn100: p => `Превышен месячный лимит расходов (${p}%).`,
+    debtLent: "Мне должны", debtBor: "Я должен", dPersonPh: "Кто? (Имя)", dSumPh: "Сумма",
+    dLentOpt: "Я дал в долг", dBorOpt: "Я взял в долг", dNotePh: "Заметка", addDebt: "Сохранить",
+    settledTxt: "Закрыто", settleBtn: "Закрыть", donutTitle: "Доли категорий", weekTitle: "Последние 7 дней",
+    leftRem: "Активные задачи", prioNote: "Порядок", prioVal: "Важные сверху", remPh: "Название задачи...", hotLbl: "Отметить как важную", saveBtn: "Сохранить",
+    habPh: "Новая привычка...", habDone: "Выполнено сегодня", habDo: "Не выполнено",
+    habPresets: ["2 литра воды", "20 страниц книги", "30 минут спорта", "10 минут тишины"],
+    pomWork: "Фокус (25:00)", pomBreak: "Перерыв (05:00)", pomSess: n => `Сегодня: ${n} сессий`,
+    pomStart: "Старт", pomPause: "Пауза", pomReset: "Сброс",
+    doneTxt: "Выполнено", todayTxt: "Сегодня", daysLeft: n => `Осталось ${n} дн.`, daysOver: n => `Просрочено ${n} дн.`,
+    emptyExp: "Расходов пока нет.", emptyInc: "Доходов пока нет.",
+    emptyDebt: "Записей о долгах нет.", emptyRem: "Активных задач нет.", emptyHab: "Добавьте привычку.",
+    confirmDel: "Удалить?", saved: "Сохранено", rewarded: "Выполнено",
+    cloudOn: "Синхронизировано с Telegram Cloud", cloudOff: "Сохраняется локально",
+    badges: [
+      { title: 'Первый шаг', desc: '1-й расход' },
+      { title: 'Контроль', desc: '10 расходов' },
+      { title: 'Капитал', desc: '1-й доход' },
+      { title: 'Чистый счёт', desc: 'Закрыт долг' },
+      { title: 'Дисциплина', desc: '1-я задача' },
+      { title: 'Серия 7 дней', desc: '7 дней подряд' }
+    ],
+    presets: [
+      { t: "СЛОВО ДНЯ", b: "Пусть сегодняшний день принесёт благополучие, ясность мыслей и успех в каждом деле." },
+      { t: "ПЛАН ДНЯ", b: "Маленькие шаги каждый день приводят к большим результатам." },
+      { t: "ФОКУС", b: "Время и финансы любят порядок. Сегодня я управляю ими осознанно." }
+    ]
+  },
+  en: {
+    locale: 'en-US',
+    greeting: n => `Hello, ${n}`,
+    editBtn: "Edit", folders: "Sections", tapHint: "Select",
+    fMoneyT: "Wallet", fMoneyS: "Expenses, budget & debt ledger",
+    fPlanT: "Daily Routine", fPlanS: "Tasks, habits & focus timer",
+    fFunT: "Milestones", fFunS: "Daily streaks & consistency metrics",
+    todayMini: s => `Today: ${s}`, activeTasks: n => `${n} active`, pctDone: p => `${p}% done`, streakMini: n => `${n}d streak`,
+    currency: "UZS", pillExp: "Expenses", pillBud: "Budget", pillDebt: "Debts", pillChart: "Analytics",
+    pillRem: "Tasks", pillHab: "Habits", pillPom: "Focus 25/5",
+    monthExp: "Monthly spending", todayExp: "Today", addExp: "Add expense", sumPh: "Amount", notePh: "Note (optional)",
+    netBal: "Net Balance", incMonth: "Monthly income", budLimitLbl: "Monthly limit",
+    saveLimit: "Save", budUsage: "Used", incSumPh: "Income amount", incNotePh: "Source", addInc: "Add income",
+    warn80: p => `Notice: ${p}% of monthly budget used.`,
+    warn100: p => `Alert: monthly limit exceeded (${p}%).`,
+    debtLent: "Owed to me", debtBor: "I owe", dPersonPh: "Person", dSumPh: "Amount",
+    dLentOpt: "I lent", dBorOpt: "I borrowed", dNotePh: "Note", addDebt: "Save",
+    settledTxt: "Settled", settleBtn: "Settle", donutTitle: "Category breakdown", weekTitle: "Last 7 days",
+    leftRem: "Active tasks", prioNote: "Order", prioVal: "Priority on top", remPh: "Task title...", hotLbl: "Mark as priority", saveBtn: "Save",
+    habPh: "New habit...", habDone: "Completed today", habDo: "Pending",
+    habPresets: ["Drink 2L water", "Read 20 pages", "30m exercise", "10m stillness"],
+    pomWork: "Focus (25:00)", pomBreak: "Break (05:00)", pomSess: n => `Today: ${n} sessions`,
+    pomStart: "Start", pomPause: "Pause", pomReset: "Reset",
+    doneTxt: "Completed", todayTxt: "Today", daysLeft: n => `${n}d left`, daysOver: n => `${n}d overdue`,
+    emptyExp: "No expenses recorded.", emptyInc: "No income recorded.",
+    emptyDebt: "No debt records.", emptyRem: "No active tasks.", emptyHab: "Add a habit.",
+    confirmDel: "Delete?", saved: "Saved", rewarded: "Completed",
+    cloudOn: "Synced with Telegram Cloud", cloudOff: "Stored on this device",
+    badges: [
+      { title: 'First Step', desc: '1st expense' },
+      { title: 'Tracker', desc: '10 expenses' },
+      { title: 'Builder', desc: '1st income' },
+      { title: 'Clear Ledger', desc: 'Settled debt' },
+      { title: 'Disciplined', desc: '1st task' },
+      { title: '7-Day Streak', desc: '7-day streak' }
+    ],
+    presets: [
+      { t: "WORD OF THE DAY", b: "May today bring clarity, steady progress, and barakah in every effort." },
+      { t: "DAILY NOTE", b: "Small disciplined steps repeated daily turn into remarkable results." },
+      { t: "FOCUS", b: "Time and money follow intention. Today I invest both wisely." }
+    ]
+  }
+};
+
+const t = () => I18N[cfg.lang] || I18N.uz;
+
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playKeyTick() {
+  if (!cfg.twSound) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(500 + Math.random() * 140, ctx.currentTime);
+  gain.gain.setValueAtTime(0.022, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.032);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + 0.035);
+}
+function playCleanChime() {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  [587.33, 880].forEach((freq, idx) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine';
+    const start = ctx.currentTime + idx * 0.08;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.045, start);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(start); osc.stop(start + 0.36);
+  });
+}
+
+const store = {
+  load(done) {
+    if (!cloud) {
+      try { done(null, JSON.parse(localStorage.getItem('hamyon') || '{}')); } catch (e) { done(e); }
+      return;
+    }
+    try {
+      cloud.getKeys((err, keys) => {
+        if (err) return done(err);
+        if (!keys || !keys.length) return done(null, {});
+        cloud.getItems(keys, (err2, values) => {
+          if (err2) return done(err2);
+          const out = {};
+          for (const k in values) { try { out[k] = JSON.parse(values[k]); } catch (e) {} }
+          done(null, out);
+        });
+      });
+    } catch (e) { done(e); }
+  },
+  save(key, val, done) {
+    if (cloud) {
+      const cb = err => done(!err);
+      val ? cloud.setItem(key, JSON.stringify(val), cb) : cloud.removeItem(key, cb);
+      return;
+    }
+    try {
+      const next = { ...items };
+      val ? next[key] = val : delete next[key];
+      localStorage.setItem('hamyon', JSON.stringify(next));
+      done(true);
+    } catch (e) { done(false); }
+  }
+};
+
+function put(key, val, after) {
+  store.save(key, val, ok => {
+    if (!ok) return toast("Saqlanmadi");
+    val ? items[key] = val : delete items[key];
+    render();
+    if (after) after();
+  });
+}
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(el.t);
+  el.t = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+function buzz(style = 'light') {
+  if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.impactOccurred(style);
+}
+
+let rewardTimer = null;
+function celebrate(label) {
+  const pulse = $('reward-pulse');
+  $('reward-text').textContent = label || t().rewarded;
+  pulse.classList.add('active');
+  playCleanChime();
+  if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) tg.HapticFeedback.notificationOccurred('success');
+  clearTimeout(rewardTimer);
+  rewardTimer = setTimeout(() => pulse.classList.remove('active'), 1800);
+}
+
+function day(d = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: cfg.tz || 'Asia/Tashkent', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(d);
+    const get = type => parts.find(p => p.type === type).value;
+    return `${get('year')}-${get('month')}-${get('day')}`;
+  } catch (e) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+}
+const offsetDay = n => day(new Date(Date.now() - n * 864e5));
+const money = n => `${Math.round(n).toLocaleString('ru-RU')} ${t().currency}`;
+
+function formatHumanDate() {
+  try {
+    const s = new Intl.DateTimeFormat(t().locale, {
+      timeZone: cfg.tz || 'Asia/Tashkent', day: 'numeric', month: 'long', weekday: 'long'
+    }).format(new Date());
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  } catch (e) { return day(); }
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function row(title, sub, cls, buttons, showDot = false) {
+  const r = el('div', 'item ' + cls);
+  if (showDot) {
+    const dot = el('span', 'status-dot');
+    dot.innerHTML = SVG.check;
+    r.append(dot);
+  }
+  const info = el('div', 'info', title);
+  info.append(el('small', '', sub));
+  r.append(info);
+  buttons.forEach(([svgHtml, label, fn, extraCls = '']) => {
+    const b = el('button', 'icon-btn ' + extraCls);
+    b.type = 'button';
+    b.innerHTML = svgHtml;
+    b.setAttribute('aria-label', label);
+    b.onclick = () => fn(r);
+    r.append(b);
+  });
+  return r;
+}
+
+function remove(key, r) {
+  const ask = ok => { if (ok) { r.classList.add('out'); setTimeout(() => put(key, null), 240); } };
+  tg && tg.initData && tg.isVersionAtLeast && tg.isVersionAtLeast('6.2') ? tg.showConfirm(t().confirmDel, ask) : ask(confirm(t().confirmDel));
+}
+
+const empty = (box, text) => box.append(el('div', 'empty', text));
+
+let twTimer = null;
+function playTypewriter() {
+  clearInterval(twTimer);
+  const paper = $('tw-paper');
+  paper.classList.remove('feed');
+  void paper.offsetWidth;
+  paper.classList.add('feed');
+
+  $('tw-title').textContent = cfg.twTitle || defaultCfg.twTitle;
+  const photoEl = $('tw-photo');
+  if (localMedia.twPhoto) { photoEl.src = localMedia.twPhoto; photoEl.classList.add('show'); }
+  else { photoEl.removeAttribute('src'); photoEl.classList.remove('show'); }
+
+  const full = cfg.twBody || defaultCfg.twBody;
+  const target = $('tw-typed');
+  target.textContent = '';
+  let i = 0;
+  twTimer = setInterval(() => {
+    target.textContent += full[i] || '';
+    if (i % 2 === 0 && full[i] && full[i] !== ' ') playKeyTick();
+    i++;
+    if (i >= full.length) clearInterval(twTimer);
+  }, 26);
+}
+
+function applyProfileUI() {
+  const L = t();
+  document.documentElement.lang = cfg.lang;
+  document.body.className = cfg.theme === 'dark' ? 'dark' : '';
+
+  const firstName = (cfg.name || 'User').split(' ')[0];
+  $('lbl-today-date').textContent = formatHumanDate();
+  $('lbl-greeting').textContent = L.greeting(firstName);
+  $('top-name').textContent = cfg.name;
+  $('top-meta').textContent = `${cfg.lang.toUpperCase()} · ${(cfg.tz.split('/')[1] || cfg.tz).replace('_', ' ')}`;
+  $('tw-sound').innerHTML = cfg.twSound ? SVG.soundOn : SVG.soundOff;
+
+  const av = $('top-avatar');
+  av.replaceChildren();
+  if (localMedia.avatarPhoto) { const img = document.createElement('img'); img.src = localMedia.avatarPhoto; av.append(img); }
+  else av.textContent = (cfg.name || 'U').trim()[0].toUpperCase();
+
+  $('lbl-edit-btn').textContent = L.editBtn;
+  $('lbl-folders').textContent = L.folders;
+  $('lbl-tap-hint').textContent = L.tapHint;
+  $('f-money-title').textContent = L.fMoneyT;
+  $('f-money-sub').textContent = L.fMoneyS;
+  $('f-plan-title').textContent = L.fPlanT;
+  $('f-plan-sub').textContent = L.fPlanS;
+  $('f-fun-title').textContent = L.fFunT;
+  $('f-fun-sub').textContent = L.fFunS;
+
+  $('pill-exp').textContent = L.pillExp;
+  $('pill-bud').textContent = L.pillBud;
+  $('pill-debt').textContent = L.pillDebt;
+  $('pill-chart').textContent = L.pillChart;
+  $('pill-rem').textContent = L.pillRem;
+  $('pill-hab').textContent = L.pillHab;
+  $('pill-pom').textContent = L.pillPom;
+
+  $('lbl-month-exp').textContent = L.monthExp;
+  $('lbl-today-exp').textContent = L.todayExp;
+  $('sum').placeholder = L.sumPh;
+  $('note').placeholder = L.notePh;
+  $('btn-add-exp').textContent = L.addExp;
+
+  $('lbl-net-bal').textContent = L.netBal;
+  $('lbl-inc-month').textContent = L.incMonth;
+  $('lbl-bud-limit').textContent = L.budLimitLbl;
+  $('btn-save-limit').textContent = L.saveLimit;
+  $('lbl-bud-usage').textContent = L.budUsage;
+  $('inc-sum').placeholder = L.incSumPh;
+  $('inc-note').placeholder = L.incNotePh;
+  $('btn-add-inc').textContent = L.addInc;
+
+  $('lbl-debt-lent').textContent = L.debtLent;
+  $('lbl-debt-bor').textContent = L.debtBor;
+  $('d-person').placeholder = L.dPersonPh;
+  $('d-sum').placeholder = L.dSumPh;
+  $('d-type').options[0].textContent = L.dLentOpt;
+  $('d-type').options[1].textContent = L.dBorOpt;
+  $('d-note').placeholder = L.dNotePh;
+  $('btn-add-debt').textContent = L.addDebt;
+
+  $('lbl-donut-title').textContent = L.donutTitle;
+  $('lbl-week-title').textContent = L.weekTitle;
+  $('lbl-left-rem').textContent = L.leftRem;
+  $('lbl-prio-note').textContent = L.prioNote;
+  $('lbl-prio-val').textContent = L.prioVal;
+  $('title').placeholder = L.remPh;
+  $('lbl-hot').textContent = L.hotLbl;
+  $('btn-save-rem').textContent = L.saveBtn;
+  $('h-title').placeholder = L.habPh;
+  $('pom-m-work').textContent = L.pomWork;
+  $('pom-m-break').textContent = L.pomBreak;
+  $('pom-reset').textContent = L.pomReset;
+  $('where').textContent = cloud ? L.cloudOn : L.cloudOff;
+}
+
+function renderCharts(mineExpenses, allExpenses, monthTotal) {
+  const cats = {};
+  mineExpenses.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
+  const entries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const palette = ['#9e1f2d', '#175854', '#d9a466', '#4a7c59', '#7f4f24', '#6b665c'];
+
+  const svg = $('donut-svg'), legend = $('donut-legend');
+  svg.replaceChildren(); legend.replaceChildren();
+  const cx = 65, cy = 65, r = 46, circ = 2 * Math.PI * r;
+  const bgC = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  bgC.setAttribute('cx', cx); bgC.setAttribute('cy', cy); bgC.setAttribute('r', r);
+  bgC.setAttribute('fill', 'none'); bgC.setAttribute('stroke', 'var(--surface-soft)'); bgC.setAttribute('stroke-width', '16');
+  svg.append(bgC);
+
+  if (monthTotal > 0 && entries.length) {
+    let offset = 0;
+    entries.forEach(([c, val], idx) => {
+      const color = palette[idx % palette.length], pct = val / monthTotal;
+      const seg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      seg.setAttribute('cx', cx); seg.setAttribute('cy', cy); seg.setAttribute('r', r);
+      seg.setAttribute('fill', 'none'); seg.setAttribute('stroke', color); seg.setAttribute('stroke-width', '16');
+      seg.setAttribute('stroke-dasharray', `${pct * circ} ${circ}`);
+      seg.setAttribute('stroke-dashoffset', `${-offset * circ}`);
+      seg.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+      svg.append(seg);
+      offset += pct;
+
+      const rowEl = el('div', 'leg-row'), left = el('span'), dot = el('i', 'leg-dot');
+      dot.style.background = color;
+      left.append(dot, c);
+      rowEl.append(left, el('b', '', `${Math.round(pct * 100)}%`));
+      legend.append(rowEl);
+    });
+  } else legend.append(el('small', '', t().emptyExp));
+
+  const weekBox = $('week-bars');
+  weekBox.replaceChildren();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const dStr = offsetDay(i);
+    days.push({ label: dStr.slice(8, 10), sum: allExpenses.filter(([, v]) => v.d === dStr).reduce((s, [, v]) => s + (v.s || 0), 0) });
+  }
+  const maxDay = Math.max(...days.map(x => x.sum), 1);
+  days.forEach(d => {
+    const col = el('div', 'w-col'), bar = el('div', 'w-bar');
+    bar.style.height = Math.max(8, Math.round((d.sum / maxDay) * 86)) + '%';
+    col.append(bar, el('span', '', d.label));
+    weekBox.append(col);
+  });
+}
+
+function render() {
+  if (items.cfg) cfg = { ...defaultCfg, ...items.cfg };
+  applyProfileUI();
+
+  const L = t(), all = Object.entries(items), todayStr = day(), yesterdayStr = offsetDay(1), monthStr = todayStr.slice(0, 7);
+  const ex = all.filter(([k]) => k.startsWith('e_')).sort((a, b) => b[0].localeCompare(a[0]));
+  const mine = ex.filter(([, v]) => v.d && v.d.startsWith(monthStr));
+  const total = list => list.reduce((s, [, v]) => s + (v.s || 0), 0);
+  const monthTotal = total(mine), todayTotal = total(mine.filter(([, v]) => v.d === todayStr));
+
+  $('month').textContent = money(monthTotal);
+  $('card-month-total').textContent = money(monthTotal);
+  $('today').textContent = money(todayTotal);
+  $('card-today-mini').textContent = L.todayMini(todayTotal.toLocaleString('ru-RU'));
+
+  const cats = {};
+  mine.forEach(([, v]) => cats[v.c] = (cats[v.c] || 0) + v.s);
+  $('bars').replaceChildren();
+  Object.entries(cats).sort((a, b) => b[1] - a[1]).forEach(([c, s]) => {
+    const b = el('div', 'bar'), head = el('div'), track = el('div', 'track'), fill = el('div', 'fill');
+    fill.style.background = 'var(--crimson)';
+    head.append(el('span', '', c), el('span', '', money(s)));
+    track.append(fill); b.append(head, track); $('bars').append(b);
+    setTimeout(() => fill.style.width = (monthTotal ? (s / monthTotal * 100) : 0) + '%', 30);
+  });
+
+  $('elist').replaceChildren();
+  ex.slice(0, 50).forEach(([k, v]) => $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [[SVG.trash, 'Delete', r => remove(k, r)]])));
+  if (!ex.length) empty($('elist'), L.emptyExp);
+
+  const inc = all.filter(([k]) => k.startsWith('i_')).sort((a, b) => b[0].localeCompare(a[0]));
+  const incMonthTotal = total(inc.filter(([, v]) => v.d && v.d.startsWith(monthStr)));
+  $('inc-total').textContent = money(incMonthTotal);
+  $('net-bal').textContent = money(incMonthTotal - monthTotal);
+  if (document.activeElement !== $('in-bud-limit')) $('in-bud-limit').value = cfg.monthlyLimit || '';
+
+  const limit = Number(cfg.monthlyLimit) || 0, warnBox = $('bud-warn');
+  warnBox.className = 'warn-banner';
+  if (limit > 0) {
+    const pct = Math.round((monthTotal / limit) * 100);
+    $('bud-pct-txt').textContent = `${pct}% (${money(limit)})`;
+    $('bud-fill').style.width = Math.min(100, pct) + '%';
+    $('bud-fill').style.background = pct >= 100 ? 'var(--crimson)' : pct >= 80 ? 'var(--amber)' : 'var(--petrol)';
+    if (pct >= 100) { warnBox.textContent = L.warn100(pct); warnBox.classList.add('show', 'danger'); }
+    else if (pct >= 80) { warnBox.textContent = L.warn80(pct); warnBox.classList.add('show'); }
+  } else { $('bud-pct-txt').textContent = '—'; $('bud-fill').style.width = '0%'; }
+
+  $('ilist').replaceChildren();
+  inc.slice(0, 30).forEach(([k, v]) => $('ilist').append(row(`+ ${money(v.s)}`, `${v.d}${v.n ? ' · ' + v.n : ''}`, '', [[SVG.trash, 'Delete', r => remove(k, r)]])));
+  if (!inc.length) empty($('ilist'), L.emptyInc);
+
+  const debts = all.filter(([k]) => k.startsWith('d_')).sort(([, a], [, b]) => (a.ok || 0) - (b.ok || 0) || a.d.localeCompare(b.d));
+  $('debt-lent-total').textContent = money(debts.filter(([, v]) => !v.ok && v.type === 'lent').reduce((s, [, v]) => s + v.s, 0));
+  $('debt-bor-total').textContent = money(debts.filter(([, v]) => !v.ok && v.type === 'borrowed').reduce((s, [, v]) => s + v.s, 0));
+
+  $('dlist').replaceChildren();
+  debts.forEach(([k, v]) => {
+    const n = Math.round((Date.parse(v.d) - Date.parse(todayStr)) / 864e5);
+    const when = v.ok ? L.settledTxt : n === 0 ? L.todayTxt : n > 0 ? L.daysLeft(n) : L.daysOver(-n);
+    const btns = [];
+    if (!v.ok) btns.push([SVG.check, L.settleBtn, () => put(k, { ...v, ok: 1 }, () => celebrate(L.settledTxt)), 'primary-circle']);
+    btns.push([SVG.trash, 'Delete', r => remove(k, r)]);
+    $('dlist').append(row(`${v.p} — ${money(v.s)}`, `${v.type === 'lent' ? L.dLentOpt : L.dBorOpt} · ${v.d} · ${when}${v.n ? ' · ' + v.n : ''}`, v.ok ? 'done' : (v.type === 'lent' ? 'debt-lent' : 'debt-borrowed'), btns));
+  });
+  if (!debts.length) empty($('dlist'), L.emptyDebt);
+
+  renderCharts(mine, ex, monthTotal);
+
+  const rem = all.filter(([k]) => k.startsWith('r_')).sort(([, a], [, b]) => a.ok - b.ok || b.h - a.h || a.d.localeCompare(b.d));
+  const activeCount = rem.filter(([, v]) => !v.ok).length, doneCount = rem.filter(([, v]) => v.ok).length;
+  $('left').textContent = activeCount;
+  $('card-tasks-left').textContent = L.activeTasks(activeCount);
+  $('card-plan-pct').textContent = L.pctDone(rem.length ? Math.round((doneCount / rem.length) * 100) : 0);
+
+  $('rlist').replaceChildren();
+  rem.forEach(([k, v]) => {
+    const n = Math.round((Date.parse(v.d) - Date.parse(todayStr)) / 864e5);
+    const when = v.ok ? L.doneTxt : n === 0 ? L.todayTxt : n > 0 ? L.daysLeft(n) : L.daysOver(-n);
+    $('rlist').append(row(v.t, `${v.d} · ${when}`, v.ok ? 'done' : v.h || n <= 0 ? 'hot' : '', [
+      [v.ok ? SVG.undo : SVG.check, 'Toggle', () => put(k, { ...v, ok: v.ok ? 0 : 1 }, () => { if (!v.ok) celebrate(L.doneTxt); }), v.ok ? '' : 'primary-circle'],
+      [SVG.trash, 'Delete', r => remove(k, r)]
+    ], true));
+  });
+  if (!rem.length) empty($('rlist'), L.emptyRem);
+
+  const pBox = $('hab-presets');
+  pBox.replaceChildren();
+  L.habPresets.forEach(txt => { const c = el('button', 'chip', txt); c.type = 'button'; c.onclick = () => { $('h-title').value = txt; }; pBox.append(c); });
+
+  const habs = all.filter(([k]) => k.startsWith('h_')).sort((a, b) => a[0].localeCompare(b[0]));
+  let maxStreak = 0;
+  $('hlist').replaceChildren();
+  habs.forEach(([k, v]) => {
+    const doneToday = v.last === todayStr;
+    const validStreak = (v.last === todayStr || v.last === yesterdayStr) ? (v.streak || 0) : 0;
+    if (validStreak > maxStreak) maxStreak = validStreak;
+    $('hlist').append(row(v.t, `${validStreak} kun · ${doneToday ? L.habDone : L.habDo}`, doneToday ? 'done' : '', [
+      [doneToday ? SVG.undo : SVG.check, 'Check', () => doneToday ? put(k, { ...v, last: '', streak: Math.max(0, validStreak - 1) }) : put(k, { ...v, last: todayStr, streak: validStreak + 1 }, () => celebrate(`${validStreak + 1} kun`)), doneToday ? '' : 'primary-circle'],
+      [SVG.trash, 'Delete', r => remove(k, r)]
+    ], true));
+  });
+  if (!habs.length) empty($('hlist'), L.emptyHab);
+  $('card-streak-mini').textContent = L.streakMini(maxStreak);
+
+  $('pom-sessions').textContent = L.pomSess(cfg.pomDay === todayStr ? (cfg.pomCount || 0) : 0);
+  updatePomUI();
+
+  const unlockStates = [ex.length >= 1, ex.length >= 10, inc.length >= 1, debts.filter(([, v]) => v.ok).length >= 1, doneCount >= 1, maxStreak >= 7];
+  $('card-badges-count').textContent = `${unlockStates.filter(Boolean).length} / 6`;
+  $('badge-grid').replaceChildren();
+  L.badges.forEach((b, idx) => {
+    const card = el('div', 'badge-card' + (unlockStates[idx] ? '' : ' locked'));
+    const ring = el('div', 'badge-icon-ring');
+    ring.innerHTML = BADGE_ICONS[idx];
+    card.append(ring, el('b', '', b.title), el('small', '', b.desc));
+    $('badge-grid').append(card);
+  });
+}
+
+function openSheet(id) {
+  closeSheet(false);
+  const s = $(id);
+  if (!s) return;
+  $('backdrop').classList.add('open');
+  s.classList.add('open');
+  buzz('medium');
+}
+function closeSheet(vibrate = true) {
+  $('backdrop').classList.remove('open');
+  document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
+  if (vibrate) buzz('light');
+}
+document.querySelectorAll('[data-folder]').forEach(f => f.onclick = () => openSheet('sheet-' + f.dataset.folder));
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeSheet());
+$('backdrop').onclick = () => closeSheet();
+
+function bindSubPills(containerId) {
+  const box = $(containerId);
+  box.querySelectorAll('.sub-pill').forEach(btn => {
+    btn.onclick = () => {
+      box.querySelectorAll('.sub-pill').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      box.parentElement.querySelectorAll('.sub-view').forEach(v => v.style.display = 'none');
+      const target = $(btn.dataset.sub);
+      if (target) target.style.display = 'block';
+    };
+  });
+}
+bindSubPills('money-pills');
+bindSubPills('plan-pills');
+
+let pomMode = 'work', pomTotal = 1500, pomLeft = 1500, pomTimer = null;
+function updatePomUI() {
+  $('pom-display').textContent = `${String(Math.floor(pomLeft / 60)).padStart(2, '0')}:${String(pomLeft % 60).padStart(2, '0')}`;
+  $('pom-prog').style.strokeDashoffset = 502.65 * (1 - pomLeft / pomTotal);
+  $('pom-toggle').textContent = pomTimer ? t().pomPause : t().pomStart;
+}
+function setPomMode(mode) {
+  clearInterval(pomTimer); pomTimer = null; pomMode = mode;
+  pomTotal = mode === 'work' ? 1500 : 300; pomLeft = pomTotal;
+  $('pom-m-work').classList.toggle('on', mode === 'work');
+  $('pom-m-break').classList.toggle('on', mode === 'break');
+  updatePomUI();
+}
+$('pom-m-work').onclick = () => setPomMode('work');
+$('pom-m-break').onclick = () => setPomMode('break');
+$('pom-reset').onclick = () => setPomMode(pomMode);
+$('pom-toggle').onclick = () => {
+  if (pomTimer) { clearInterval(pomTimer); pomTimer = null; updatePomUI(); return; }
+  pomTimer = setInterval(() => {
+    pomLeft--;
+    if (pomLeft <= 0) {
+      clearInterval(pomTimer); pomTimer = null; celebrate();
+      if (pomMode === 'work') {
+        const todayStr = day();
+        put('cfg', { ...cfg, pomDay: todayStr, pomCount: (cfg.pomDay === todayStr ? (cfg.pomCount || 0) : 0) + 1 });
+      }
+      setPomMode(pomMode === 'work' ? 'break' : 'work');
+    } else updatePomUI();
+  }, 1000);
+  updatePomUI();
+};
+
+function compressImage(file, maxW, done) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width), canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      done(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+const saveLocalMedia = () => { try { localStorage.setItem('hamyon_media', JSON.stringify(localMedia)); } catch (e) {} };
+
+$('tw-sound').onclick = () => put('cfg', { ...cfg, twSound: !cfg.twSound }, () => { if (cfg.twSound) playKeyTick(); });
+$('tw-replay').onclick = () => playTypewriter();
+$('tw-edit').onclick = () => {
+  $('in-tw-title').value = cfg.twTitle; $('in-tw-body').value = cfg.twBody; $('in-tw-file').value = '';
+  const box = $('tw-presets'); box.replaceChildren();
+  t().presets.forEach(p => { const c = el('button', 'chip', p.t); c.type = 'button'; c.onclick = () => { $('in-tw-title').value = p.t; $('in-tw-body').value = p.b; }; box.append(c); });
+  openSheet('sheet-tw');
+};
+$('btn-clear-tw-img').onclick = () => { localMedia.twPhoto = ''; saveLocalMedia(); playTypewriter(); toast(t().saved); };
+$('tw-form').onsubmit = e => {
+  e.preventDefault();
+  const nextCfg = { ...cfg, twTitle: $('in-tw-title').value.trim() || defaultCfg.twTitle, twBody: $('in-tw-body').value.trim() || defaultCfg.twBody };
+  const file = $('in-tw-file').files[0];
+  const finish = () => put('cfg', nextCfg, () => { closeSheet(false); playTypewriter(); toast(t().saved); });
+  file ? compressImage(file, 640, url => { localMedia.twPhoto = url; saveLocalMedia(); finish(); }) : finish();
+};
+
+$('open-profile').onclick = () => {
+  $('in-p-name').value = cfg.name; $('in-p-lang').value = cfg.lang; $('in-p-tz').value = cfg.tz;
+  $('in-p-theme').value = cfg.theme === 'dark' ? 'dark' : 'light'; $('in-p-file').value = '';
+  openSheet('sheet-profile');
+};
+$('btn-clear-p-img').onclick = () => { localMedia.avatarPhoto = ''; saveLocalMedia(); applyProfileUI(); toast(t().saved); };
+$('prof-form').onsubmit = e => {
+  e.preventDefault();
+  const nextCfg = { ...cfg, name: $('in-p-name').value.trim() || defaultCfg.name, lang: $('in-p-lang').value, tz: $('in-p-tz').value, theme: $('in-p-theme').value };
+  const file = $('in-p-file').files[0];
+  const finish = () => put('cfg', nextCfg, () => { $('date').value = day(); $('d-date').value = day(); closeSheet(false); toast(t().saved); });
+  file ? compressImage(file, 240, url => { localMedia.avatarPhoto = url; saveLocalMedia(); finish(); }) : finish();
+};
+
+$('btn-save-limit').onclick = () => put('cfg', { ...cfg, monthlyLimit: Math.max(0, Math.round(+$('in-bud-limit').value || 0)) }, () => toast(t().saved));
+
+const newKey = p => p + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+function submit(form, prefix, make) {
+  form.onsubmit = e => {
+    e.preventDefault();
+    const val = make();
+    if (!val) return;
+    put(newKey(prefix), val, () => { form.reset(); $('date').value = day(); $('d-date').value = day(); toast(t().saved); });
+  };
+}
+submit($('ef'), 'e', () => { const s = Math.round(+$('sum').value); return s > 0 && { s, c: $('cat').value, n: $('note').value.trim(), d: day() }; });
+submit($('inf'), 'i', () => { const s = Math.round(+$('inc-sum').value); return s > 0 && { s, n: $('inc-note').value.trim(), d: day() }; });
+submit($('df'), 'd', () => { const p = $('d-person').value.trim(), s = Math.round(+$('d-sum').value); return p && s > 0 && { p, s, type: $('d-type').value, d: $('d-date').value, n: $('d-note').value.trim(), ok: 0 }; });
+submit($('rf'), 'r', () => { const tv = $('title').value.trim(); return tv && { t: tv, d: $('date').value, h: $('hot').checked ? 1 : 0, ok: 0 }; });
+submit($('hf'), 'h', () => { const tv = $('h-title').value.trim(); return tv && { t: tv, streak: 0, last: '' }; });
+
+$('date').value = day();
+$('d-date').value = day();
+store.load((err, data) => {
+  if (!err && data) items = data;
+  render();
+  playTypewriter();
+});
+
+function initTelegram() {
+  tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  try { tg.ready(); tg.expand(); } catch (e) {}
+  cloud = tg.initData && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
+  const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u && !items.cfg) {
+    defaultCfg.name = [u.first_name, u.last_name].filter(Boolean).join(' ') || defaultCfg.name;
+    if (tg.colorScheme === 'dark') defaultCfg.theme = 'dark';
+  }
+  store.load((err, data) => {
+    if (!err && data) items = data;
+    render();
+  });
+}
+
+const tgScript = document.createElement('script');
+tgScript.src = 'https://telegram.org/js/telegram-web-app.js';
+tgScript.async = true;
+tgScript.onload = initTelegram;
+document.head.appendChild(tgScript);
+</script>
+</body>
+</html>
