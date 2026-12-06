@@ -2580,5 +2580,314 @@ if (!tg) {
   document.head.append(s);
 }
 </script>
+  <!-- MANDARIN: AUTH, PRIVACY & APP INFO MODULE -->
+<style>
+  #mnd-auth-overlay, #mnd-modal-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(24, 24, 24, 0.55);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .mnd-card {
+    background: #ffffff; color: #181818;
+    width: 100%; max-width: 420px; border-radius: 24px;
+    padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    max-height: 88vh; overflow-y: auto;
+  }
+  .mnd-logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .mnd-logo-row img { width: 44px; height: 44px; border-radius: 12px; }
+  .mnd-title { font-size: 20px; font-weight: 800; margin: 0; color: #181818; }
+  .mnd-sub { font-size: 13px; color: #6b665c; margin: 2px 0 0; }
+  .mnd-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #f6f2e9; padding: 4px; border-radius: 14px; margin-bottom: 16px;
+  }
+  .mnd-tab {
+    border: none; background: transparent; padding: 10px;
+    border-radius: 10px; font-weight: 700; font-size: 13px;
+    color: #6b665c; cursor: pointer;
+  }
+  .mnd-tab.active { background: #ffffff; color: #9e1f2d; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .mnd-input {
+    width: 100%; box-sizing: border-box; padding: 12px 14px;
+    border: 1.5px solid #e6dfd3; border-radius: 14px;
+    font-size: 14px; margin-bottom: 10px; outline: none;
+    font-family: inherit; background: #faf8f4;
+  }
+  .mnd-input:focus { border-color: #9e1f2d; background: #fff; }
+  .mnd-btn {
+    width: 100%; border: none; padding: 13px; border-radius: 14px;
+    font-weight: 700; font-size: 14px; cursor: pointer;
+    background: #9e1f2d; color: #ffffff; margin-top: 4px;
+  }
+  .mnd-btn-sec { background: #175854; color: #fff; }
+  .mnd-btn-danger { background: #fdecec; color: #9e1f2d; margin-top: 10px; }
+  .mnd-err { color: #b91c1c; font-size: 12px; margin-bottom: 8px; display: none; }
+  .mnd-links {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid #efe9dc;
+  }
+  .mnd-link-btn {
+    background: none; border: none; color: #6b665c; font-size: 12px;
+    font-weight: 600; cursor: pointer; text-decoration: underline; padding: 4px;
+  }
+  #mnd-bottom-bar {
+    max-width: 480px; margin: 8px auto 28px; padding: 0 16px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .mnd-pill-btn {
+    background: #ffffff; border: 1px solid rgba(24,24,24,0.1);
+    color: #181818; font-size: 12px; font-weight: 600;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .mnd-pill-btn.logout { color: #9e1f2d; border-color: rgba(158,31,45,0.25); }
+  .mnd-info-box {
+    background: #f6f2e9; border-radius: 14px; padding: 12px 14px;
+    font-size: 13px; line-height: 1.5; margin-bottom: 12px;
+  }
+  .mnd-info-box strong { color: #175854; }
+</style>
+
+<div id="mnd-auth-overlay">
+  <div class="mnd-card">
+    <div class="mnd-logo-row">
+      <img src="/icon.png" alt="Mandarin" onerror="this.style.display='none'">
+      <div>
+        <h2 class="mnd-title">Mandarin</h2>
+        <p class="mnd-sub">Shaxsiy hamyon va kun tartibi</p>
+      </div>
+    </div>
+
+    <div class="mnd-tabs">
+      <button type="button" class="mnd-tab active" id="mnd-tab-login">Kirish</button>
+      <button type="button" class="mnd-tab" id="mnd-tab-reg">Ro'yxatdan o'tish</button>
+    </div>
+
+    <div id="mnd-err" class="mnd-err"></div>
+
+    <form id="mnd-login-form">
+      <input type="text" id="mnd-l-user" class="mnd-input" placeholder="Login yoki Email" required>
+      <input type="password" id="mnd-l-pass" class="mnd-input" placeholder="Parol" required>
+      <button type="submit" class="mnd-btn">Kirish</button>
+    </form>
+
+    <form id="mnd-reg-form" style="display:none;">
+      <input type="text" id="mnd-r-name" class="mnd-input" placeholder="Ismingiz (masalan: Isfandiyor)" required>
+      <input type="text" id="mnd-r-user" class="mnd-input" placeholder="Login yoki Email o'ylab toping" required>
+      <input type="password" id="mnd-r-pass" class="mnd-input" placeholder="Parol (kamida 4 ta belgi)" required>
+      <button type="submit" class="mnd-btn mnd-btn-sec">Ro'yxatdan o'tish</button>
+    </form>
+
+    <div class="mnd-links">
+      <button type="button" class="mnd-link-btn" onclick="window.mndOpenModal('about')">Ilova haqida</button>
+      <button type="button" class="mnd-link-btn" onclick="window.mndOpenModal('privacy')">Maxfiylik siyosati</button>
+    </div>
+  </div>
+</div>
+
+<div id="mnd-modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mnd-card" id="mnd-modal-body"></div>
+</div>
+
+<script>
+(function() {
+  const USERS_KEY = 'mandarin_auth_users';
+  const CURR_KEY = 'mandarin_auth_current';
+  const VAULT_PREFIX = 'mandarin_auth_vault_';
+
+  const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+  const saveUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+
+  function saveUserVault(username) {
+    if (!username) return;
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && !k.startsWith('mandarin_auth_')) {
+        data[k] = localStorage.getItem(k);
+      }
+    }
+    localStorage.setItem(VAULT_PREFIX + username, JSON.stringify(data));
+  }
+
+  function loadUserVault(username) {
+    const raw = localStorage.getItem(VAULT_PREFIX + username);
+    if (!raw) return;
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && !k.startsWith('mandarin_auth_')) keysToRemove.push(k);
+    }
+    keysToRemove.forEach(k => localStorage.removeItem(k));
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+  }
+
+  function clearAppKeys() {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && !k.startsWith('mandarin_auth_')) keysToRemove.push(k);
+    }
+    keysToRemove.forEach(k => localStorage.removeItem(k));
+  }
+
+  window.mndLogout = function() {
+    const curr = localStorage.getItem(CURR_KEY);
+    if (curr) saveUserVault(curr);
+    clearAppKeys();
+    localStorage.removeItem(CURR_KEY);
+    location.reload();
+  };
+
+  window.mndDeleteAccount = function() {
+    if (!confirm("Haqiqatan ham akkauntingiz va barcha saqlangan ma'lumotlaringizni o'chirmoqchimisiz?")) return;
+    const curr = localStorage.getItem(CURR_KEY);
+    if (curr) {
+      const users = getUsers();
+      delete users[curr];
+      saveUsers(users);
+      localStorage.removeItem(VAULT_PREFIX + curr);
+    }
+    clearAppKeys();
+    localStorage.removeItem(CURR_KEY);
+    location.reload();
+  };
+
+  window.mndOpenModal = function(type) {
+    const overlay = document.getElementById('mnd-modal-overlay');
+    const body = document.getElementById('mnd-modal-body');
+    const curr = localStorage.getItem(CURR_KEY);
+    const users = getUsers();
+    const userObj = curr ? users[curr] : null;
+
+    if (type === 'about') {
+      body.innerHTML = `
+        <h3 class="mnd-title" style="margin-bottom:8px;">Mandarin ilovasi haqida</h3>
+        <p class="mnd-sub" style="margin-bottom:14px;">Shaxsiy moliya, kun tartibi va intizomni bir joyda boshqaruvchi yordamchi.</p>
+        <div class="mnd-info-box">
+          <strong>Asosiy imkoniyatlar:</strong><br>
+          • <strong>Pul va Hamyon:</strong> Kunlik xarajatlar, tayyor pullar va qarzlarni hisoblash.<br>
+          • <strong>Kun tartibi:</strong> Vazifalar, kunlik suv balansi (2.0 L) va kitob mutolaasi nazorati.<br>
+          • <strong>Intizom va Maqsadlar:</strong> Kunlik reyting va shaxsiy yutuqlarni kuzatish.
+        </div>
+        <div class="mnd-info-box">
+          <strong>Xotira turi:</strong> Qurilma xotirasi (Browser LocalStorage). Barcha yozuvlaringiz to'g'ridan-to'g'ri o'z qurilmangizda saqlanadi va internetsiz (oflayn) ham ishlaydi.
+        </div>
+        <button type="button" class="mnd-btn" onclick="document.getElementById('mnd-modal-overlay').style.display='none'">Yopish</button>
+      `;
+    } else if (type === 'privacy') {
+      body.innerHTML = `
+        <h3 class="mnd-title" style="margin-bottom:8px;">Maxfiylik siyosati</h3>
+        <p class="mnd-sub" style="margin-bottom:14px;">Ma'lumotlaringiz xavfsizligi va maxfiyligi kafolati</p>
+        <div class="mnd-info-box">
+          1. <strong>To'liq maxfiylik:</strong> Kiritilgan moliyaviy xarajatlar, rejalar va profil ma'lumotlari hech qanday tashqi serverga yuborilmaydi va uchinchi shaxslarga berilmaydi.<br><br>
+          2. <strong>Mahalliy himoya:</strong> Har bir foydalanuvchi ma'lumotlari uning shaxsiy logini ostida qurilma xotirasida alohida saqlanadi.<br><br>
+          3. <strong>Ma'lumotlarni boshqarish:</strong> Siz istalgan vaqtda o'z akkauntingiz va barcha yozuvlaringizni bir tugma bilan butunlay o'chirib tashlashingiz mumkin.
+        </div>
+        ${userObj ? `<button type="button" class="mnd-btn mnd-btn-danger" onclick="window.mndDeleteAccount()">Akkaunt va ma'lumotlarni o'chirish</button>` : ''}
+        <button type="button" class="mnd-btn" style="margin-top:8px;" onclick="document.getElementById('mnd-modal-overlay').style.display='none'">Tushunarli</button>
+      `;
+    } else if (type === 'profile') {
+      body.innerHTML = `
+        <h3 class="mnd-title" style="margin-bottom:4px;">${userObj ? userObj.name : 'Foydalanuvchi'}</h3>
+        <p class="mnd-sub" style="margin-bottom:14px;">Login: ${curr || 'Mehmon'}</p>
+        <div class="mnd-info-box">
+          <strong>Holat:</strong> Faol (Qurilma xotirasi ulangan)
+        </div>
+        <button type="button" class="mnd-btn mnd-btn-sec" onclick="window.mndOpenModal('about')">Ilova haqida va Imkoniyatlar</button>
+        <button type="button" class="mnd-btn" style="margin-top:8px; background:#efe9dc; color:#181818;" onclick="window.mndOpenModal('privacy')">Maxfiylik siyosati</button>
+        <button type="button" class="mnd-btn mnd-btn-danger" onclick="window.mndLogout()">Ilovadan chiqish (Log out)</button>
+      `;
+    }
+    overlay.style.display = 'flex';
+  };
+
+  // Auth tab switching
+  const tabLogin = document.getElementById('mnd-tab-login');
+  const tabReg = document.getElementById('mnd-tab-reg');
+  const formLogin = document.getElementById('mnd-login-form');
+  const formReg = document.getElementById('mnd-reg-form');
+  const errBox = document.getElementById('mnd-err');
+
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.style.display = msg ? 'block' : 'none';
+  }
+
+  tabLogin.onclick = () => {
+    tabLogin.classList.add('active'); tabReg.classList.remove('active');
+    formLogin.style.display = 'block'; formReg.style.display = 'none'; showErr('');
+  };
+  tabReg.onclick = () => {
+    tabReg.classList.add('active'); tabLogin.classList.remove('active');
+    formReg.style.display = 'block'; formLogin.style.display = 'none'; showErr('');
+  };
+
+  formReg.onsubmit = (e) => {
+    e.preventDefault();
+    const name = document.getElementById('mnd-r-name').value.trim();
+    const user = document.getElementById('mnd-r-user').value.trim().toLowerCase();
+    const pass = document.getElementById('mnd-r-pass').value;
+    if (pass.length < 4) return showErr("Parol kamida 4 ta belgidan iborat bo'lishi kerak.");
+    const users = getUsers();
+    if (users[user]) return showErr("Bu login band. Boshqa login tanlang.");
+    users[user] = { name, pass };
+    saveUsers(users);
+    if (Object.keys(users).length > 1) clearAppKeys();
+    localStorage.setItem(CURR_KEY, user);
+    location.reload();
+  };
+
+  formLogin.onsubmit = (e) => {
+    e.preventDefault();
+    const user = document.getElementById('mnd-l-user').value.trim().toLowerCase();
+    const pass = document.getElementById('mnd-l-pass').value;
+    const users = getUsers();
+    if (!users[user] || users[user].pass !== pass) {
+      return showErr("Login yoki parol noto'g'ri!");
+    }
+    loadUserVault(user);
+    localStorage.setItem(CURR_KEY, user);
+    location.reload();
+  };
+
+  // Init on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const isTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user);
+    const curr = localStorage.getItem(CURR_KEY);
+
+    if (!isTg && !curr) {
+      document.getElementById('mnd-auth-overlay').style.display = 'flex';
+    }
+
+    // Update greeting name if logged in
+    if (curr) {
+      const users = getUsers();
+      if (users[curr] && users[curr].name) {
+        document.querySelectorAll('h1, h2, .greeting, [class*="name"]').forEach(el => {
+          if (el.textContent.includes('Salom, Isfandiyor')) {
+            el.textContent = 'Salom, ' + users[curr].name;
+          }
+        });
+      }
+    }
+
+    // Add bottom bar buttons
+    const bar = document.createElement('div');
+    bar.id = 'mnd-bottom-bar';
+    bar.innerHTML = `
+      <button type="button" class="mnd-pill-btn" onclick="window.mndOpenModal('about')">ℹ️ Ilova haqida</button>
+      <button type="button" class="mnd-pill-btn" onclick="window.mndOpenModal('privacy')">🔒 Maxfiylik siyosati</button>
+      <button type="button" class="mnd-pill-btn" onclick="window.mndOpenModal('profile')">👤 Profil</button>
+      <button type="button" class="mnd-pill-btn logout" onclick="window.mndLogout()">🚪 Chiqish</button>
+    `;
+    document.body.appendChild(bar);
+  });
+})();
+</script>
 </body>
 </html>
