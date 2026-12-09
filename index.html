@@ -55,7 +55,7 @@ body.dark {
   --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 -4px 16px rgba(0, 0, 0, 0.3), 0 14px 28px rgba(0, 0, 0, 0.45);
 }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   padding: 14px 14px 36px;
@@ -65,6 +65,34 @@ body {
   transition: background .25s ease, color .25s ease;
 }
 main { max-width: 440px; margin: 0 auto; }
+
+/* Splash Screen ("Be kind to your mind") */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #FFD43B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-inner {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #FFB703 0%, #FFB703 38%, #FFE066 38.5%, #FFE066 64%, #FFD43B 64.5%);
+  padding: 20px;
+}
 
 /* Header */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
@@ -269,7 +297,7 @@ input, select, textarea {
 textarea { resize: vertical; min-height: 70px; }
 input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--petrol); background: var(--surface); }
 
-/* COIN STACKS STAGE (Inspired by stacked metallic coins reference) */
+/* COIN STACKS STAGE */
 .coin-stage {
   position: relative;
   background: var(--surface);
@@ -351,7 +379,6 @@ body.dark .coin-col.active { background: rgba(239, 210, 173, 0.08); }
 .coin-col.active .coin-col-lbl { color: var(--crimson); font-weight: 800; }
 body.dark .coin-col.active .coin-col-lbl { color: var(--sand); }
 
-/* Falling Coin Pouring Physics Animation */
 .pouring-coin {
   position: absolute;
   top: -16px;
@@ -477,7 +504,6 @@ body.dark .cash-total-val { color: var(--sand); }
 .bill-count.show { display: grid; animation: popBadge .22s ease; }
 @keyframes popBadge { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
 
-/* Category Choice Pills in Expense Form */
 .cat-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .cat-pill {
   border: 1px solid var(--border); background: var(--bg); color: var(--ink);
@@ -594,6 +620,23 @@ body.dark .task-tag.urgent { color: #f59e0b; }
 .book-top span { font-size: 12px; font-weight: 700; color: var(--amber); }
 .book-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: 9px; }
 
+/* Mood Calendar inside Kun tartibi */
+.mood-card {
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  border-radius: 22px; padding: 15px; margin-bottom: 12px;
+}
+.mood-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+}
+.mood-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  border-radius: 14px; padding: 11px 12px; font-family: inherit; font-size: 13px;
+  font-weight: 700; cursor: pointer; text-align: left; transition: all .2s ease;
+}
+.mood-btn.active {
+  background: var(--petrol); color: #fcf9f2; border-color: transparent;
+}
+
 /* Charts, Pomodoro, Score & Notifications */
 .chart-box { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 22px; padding: 15px; margin-bottom: 12px; }
 .chart-box h4 { margin: 0 0 10px; font-size: 14px; font-weight: 800; }
@@ -690,6 +733,31 @@ body.dark .task-tag.urgent { color: #f59e0b; }
 </style>
 </head>
 <body>
+
+<!-- 1. "Be kind to your mind" Splash Screen -->
+<div id="splash-screen" onclick="closeSplash()">
+  <div class="splash-inner">
+    <svg width="310" height="360" viewBox="0 0 320 370" fill="none">
+      <defs>
+        <path id="topArc" d="M 55,155 A 105,105 0 0,1 265,155" />
+        <path id="bottomArc" d="M 48,215 A 115,115 0 0,0 272,215" />
+      </defs>
+      <text fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">Be kind</textPath>
+      </text>
+      <path d="M160 118 C160 105, 165 96, 170 92" stroke="#6B7A2C" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160 108 C142 92, 122 96, 118 108 C132 116, 148 115, 160 108 Z" fill="#5C9E31"/>
+      <circle cx="160" cy="198" r="84" fill="#FF6B00"/>
+      <path d="M133 145 Q143 157 153 145" stroke="#3D2314" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M167 145 Q177 157 187 145" stroke="#3D2314" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M153 161 Q160 170 167 161" stroke="#3D2314" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <text fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="33">
+        <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">to your mind</textPath>
+      </text>
+    </svg>
+  </div>
+</div>
+
 <main>
   <header class="topbar">
     <div class="brand-wrap">
@@ -745,7 +813,7 @@ body.dark .task-tag.urgent { color: #f59e0b; }
     </svg>
   </section>
 
-  <!-- Live Reminder & Results Strip (Joy/Vaqt, Suv, Kitob) -->
+  <!-- Live Reminder & Results Strip -->
   <div class="alert-strip" id="home-alert-bar" role="button" tabindex="0">
     <div class="alert-strip-left">
       <span class="alert-pulse-dot" id="home-alert-dot"></span>
@@ -813,7 +881,7 @@ body.dark .task-tag.urgent { color: #f59e0b; }
           <div class="sc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
           <div class="sc-title-wrap">
             <h3 id="f-plan-title">Kun tartibi</h3>
-            <p id="f-plan-sub">Marshrut, suv balansi va kitob mutolaasi</p>
+            <p id="f-plan-sub">Marshrut, suv balansi, kitob va kayfiyat</p>
             <div class="sc-rule"></div>
           </div>
         </div>
@@ -890,7 +958,6 @@ body.dark .task-tag.urgent { color: #f59e0b; }
       <div class="right"><small id="lbl-today-exp">Bugun</small><strong id="today">0 so'm</strong></div>
     </div>
 
-    <!-- Stacked Coins Stage (Tanga ustunlari va tanga to'kilish animatsiyasi) -->
     <div class="coin-stage" id="coin-stage">
       <div class="coin-stage-head">
         <b id="lbl-coin-stage">Xarajat tanga ustunlari</b>
@@ -899,7 +966,6 @@ body.dark .task-tag.urgent { color: #f59e0b; }
       <div class="coin-columns" id="coin-columns"></div>
     </div>
 
-    <!-- Zero-Typing Ready Bills & Coins Form -->
     <form class="card-form" id="ef">
       <div class="cash-tray">
         <div class="cash-tray-top">
@@ -1012,6 +1078,7 @@ body.dark .task-tag.urgent { color: #f59e0b; }
   <div class="sub-pills" id="plan-pills">
     <button class="sub-pill on" data-sub="p-rem" id="pill-rem">Marshrut & Vazifalar</button>
     <button class="sub-pill" data-sub="p-hab" id="pill-hab">Suv & Kitob</button>
+    <button class="sub-pill" data-sub="p-mood" id="pill-mood">Kayfiyat</button>
     <button class="sub-pill" data-sub="p-pom" id="pill-pom">Fokus 25/5</button>
   </div>
 
@@ -1037,7 +1104,6 @@ body.dark .task-tag.urgent { color: #f59e0b; }
   </div>
 
   <div class="sub-view" id="p-hab" style="display:none">
-    <!-- Water Card -->
     <div class="water-card">
       <div class="water-head">
         <div class="water-title">
@@ -1070,7 +1136,6 @@ body.dark .task-tag.urgent { color: #f59e0b; }
       </div>
     </div>
 
-    <!-- Built-in Daily Book Reading Tracker -->
     <div class="book-card">
       <div class="book-top">
         <b id="lbl-book-title">Kunlik kitob mutolaasi</b>
@@ -1092,6 +1157,22 @@ body.dark .task-tag.urgent { color: #f59e0b; }
       </div>
     </form>
     <div id="hlist"></div>
+  </div>
+
+  <!-- 3. Kayfiyat Kalendari -->
+  <div class="sub-view" id="p-mood" style="display:none">
+    <div class="mood-card">
+      <div class="book-top">
+        <b>Kayfiyat kalendari</b>
+        <span id="mood-selected-status">Tanlanmagan</span>
+      </div>
+      <div class="field-group" style="margin-bottom:4px">
+        <label for="mood-date-input">Sana</label>
+        <input id="mood-date-input" type="date">
+      </div>
+      <div class="mood-grid" id="mood-options-grid"></div>
+    </div>
+    <div id="mood-history-list"></div>
   </div>
 
   <div class="sub-view" id="p-pom" style="display:none">
@@ -1155,7 +1236,7 @@ body.dark .task-tag.urgent { color: #f59e0b; }
   <div class="badge-grid" id="badge-grid"></div>
 </div>
 
-<!-- Sheet 4: Bildirishnomalar (Joy/Vaqt, Suv, Kitob) va Natijalar -->
+<!-- Sheet 4: Bildirishnomalar va Natijalar -->
 <div class="sheet" id="sheet-notif">
   <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
   <div class="sheet-head">
@@ -1245,6 +1326,14 @@ body.dark .task-tag.urgent { color: #f59e0b; }
 const $ = id => document.getElementById(id);
 let tg = null, cloud = null, items = {};
 
+function closeSplash() {
+  const sp = $('splash-screen');
+  if (!sp) return;
+  sp.classList.add('hide');
+  setTimeout(() => { sp.style.display = 'none'; }, 400);
+}
+setTimeout(closeSplash, 1500);
+
 const EXP_CATS = [
   { key: 'Ovqatlanish', short: 'Ovqat' },
   { key: "Yo'l va transport", short: "Yo'l" },
@@ -1254,6 +1343,16 @@ const EXP_CATS = [
   { key: 'Boshqa', short: 'Boshqa' }
 ];
 let selectedExpCat = 'Ovqatlanish';
+
+const MOODS = [
+  { id: 'xursand', label: '😊 xursand' },
+  { id: 'odatiy', label: '🙂 odatiy' },
+  { id: 'charchoq', label: '😮‍💨 charchoq' },
+  { id: 'xafa', label: '😔 xafa' },
+  { id: 'asabiy', label: '😤 asabiy' },
+  { id: 'stress', label: '🤯 stress' },
+  { id: 'uyqusirash', label: '😴 uyqusirash' }
+];
 
 const defaultCfg = {
   name: 'Isfandiyor',
@@ -1267,7 +1366,8 @@ const defaultCfg = {
   waterTargetGlasses: 8,
   bookTargetPages: 20,
   pomDay: '',
-  pomCount: 0
+  pomCount: 0,
+  moods: {}
 };
 
 let cfg = { ...defaultCfg };
@@ -1302,11 +1402,11 @@ const I18N = {
     editBtn: "Tahrirlash", folders: "Bo'limlar", tapHint: "Tanlang",
     qExp: "Xarajat (Tanga)", qTask: "Marshrut / Vazifa", hntTag: "Navbatdagi marshrut",
     fMoneyT: "Pul va Hamyon", fMoneyS: "Tanga ustunlari, tayyor pullar va qarzlar",
-    fPlanT: "Kun tartibi", fPlanS: "Marshrut, suv balansi va kitob mutolaasi",
+    fPlanT: "Kun tartibi", fPlanS: "Marshrut, suv, kitob va kayfiyat kalendari",
     fFunT: "Intizom va Maqsadlar", fFunS: "Kunlik reyting, maqsadlar va yutuqlar",
     todayMini: s => `Bugun: ${s}`, activeTasks: n => `${n} ta faol`, waterMini: (d, t) => `Suv: ${d} / ${t} L`,
     currency: "so'm", pillExp: "Xarajatlar", pillBud: "Byudjet", pillDebt: "Qarzlar", pillChart: "Tahlil",
-    pillRem: "Marshrut & Vazifalar", pillHab: "Suv & Kitob", pillPom: "Fokus 25/5",
+    pillRem: "Marshrut & Vazifalar", pillHab: "Suv & Kitob", pillMood: "Kayfiyat", pillPom: "Fokus 25/5",
     coinStage: "Xarajat tanga ustunlari", coinHint: "Ustunni bosing",
     trayTitle: "Yig'ilgan summa (raqamsiz)", padUndo: "↩ Orqaga", padClear: "Tozalash",
     monthExp: "Shu oydagi xarajat", todayExp: "Bugun", addExp: "Tanga to'kish (Qo'shish)", notePh: "Qisqa izoh (ixtiyoriy)",
@@ -1361,11 +1461,11 @@ const I18N = {
     editBtn: "Изменить", folders: "Разделы", tapHint: "Выберите",
     qExp: "Расход (Монеты)", qTask: "Маршрут / Задача", hntTag: "Следующий маршрут",
     fMoneyT: "Кошелёк", fMoneyS: "Стопки монет, купюры и долги",
-    fPlanT: "Распорядок дня", fPlanS: "Маршрут, вода и чтение книг",
+    fPlanT: "Распорядок дня", fPlanS: "Маршрут, вода, книга и настроение",
     fFunT: "Дисциплина и Цели", fFunS: "Дневной рейтинг, цели и награды",
     todayMini: s => `Сегодня: ${s}`, activeTasks: n => `${n} активных`, waterMini: (d, t) => `Вода: ${d} / ${t} л`,
     currency: "сум", pillExp: "Расходы", pillBud: "Бюджет", pillDebt: "Долги", pillChart: "Аналитика",
-    pillRem: "Маршрут и Задачи", pillHab: "Вода и Книга", pillPom: "Фокус 25/5",
+    pillRem: "Маршрут и Задачи", pillHab: "Вода и Книга", pillMood: "Настроение", pillPom: "Фокус 25/5",
     coinStage: "Стопки монет по расходам", coinHint: "Нажмите стопку",
     trayTitle: "Собранная сумма (без цифр)", padUndo: "↩ Назад", padClear: "Сброс",
     monthExp: "Расходы за месяц", todayExp: "Сегодня", addExp: "Насыпать монеты (Добавить)", notePh: "Комментарий",
@@ -1417,11 +1517,11 @@ const I18N = {
     editBtn: "Edit", folders: "Sections", tapHint: "Select",
     qExp: "Expense (Coins)", qTask: "Route / Task", hntTag: "Next route task",
     fMoneyT: "Wallet", fMoneyS: "Coin stacks, ready bills & debts",
-    fPlanT: "Daily Routine", fPlanS: "Route tasks, water & daily reading",
+    fPlanT: "Daily Routine", fPlanS: "Route tasks, water, book & mood calendar",
     fFunT: "Discipline & Goals", fFunS: "Daily score, personal goals & milestones",
     todayMini: s => `Today: ${s}`, activeTasks: n => `${n} active`, waterMini: (d, t) => `Water: ${d} / ${t} L`,
     currency: "UZS", pillExp: "Expenses", pillBud: "Budget", pillDebt: "Debts", pillChart: "Analytics",
-    pillRem: "Route & Tasks", pillHab: "Water & Book", pillPom: "Focus 25/5",
+    pillRem: "Route & Tasks", pillHab: "Water & Book", pillMood: "Mood", pillPom: "Focus 25/5",
     coinStage: "Expense coin stacks", coinHint: "Tap a stack",
     trayTitle: "Collected total (no typing)", padUndo: "↩ Undo", padClear: "Clear",
     monthExp: "Monthly spending", todayExp: "Today", addExp: "Pour Coins (Add)", notePh: "Note (optional)",
@@ -1542,7 +1642,6 @@ function playCelebrationChime() {
   });
 }
 
-/* Zero-Typing Tactile Money Tray */
 function getTrayTotal() {
   return billHistory.reduce((acc, v) => acc + v, 0);
 }
@@ -1590,7 +1689,6 @@ $('btn-bill-clear').onclick = () => {
   buzz('light');
 };
 
-/* Coin Pouring Physics Animation onto Selected Category Stack */
 function pourCoinsIntoCategory(catKey) {
   const idx = EXP_CATS.findIndex(c => c.key === catKey);
   if (idx < 0) return;
@@ -1815,6 +1913,7 @@ function applyProfileUI() {
   $('pill-chart').textContent = L.pillChart;
   $('pill-rem').textContent = L.pillRem;
   $('pill-hab').textContent = L.pillHab;
+  $('pill-mood').textContent = L.pillMood;
   $('pill-pom').textContent = L.pillPom;
 
   $('lbl-coin-stage').textContent = L.coinStage;
@@ -1898,7 +1997,6 @@ function renderCoinStacksAndCategoryPills(cats) {
     const val = cats[c.key] || 0;
     const isSel = selectedExpCat === c.key;
 
-    // Stacked Coin Column
     const col = el('div', 'coin-col' + (isSel ? ' active' : ''));
     col.onclick = () => {
       selectedExpCat = c.key;
@@ -1916,7 +2014,6 @@ function renderCoinStacksAndCategoryPills(cats) {
     col.append(pile, el('div', 'coin-col-lbl', c.short));
     colsBox.append(col);
 
-    // Category Pill in Form
     const pill = el('button', 'cat-pill' + (isSel ? ' on' : ''), c.short);
     pill.type = 'button';
     pill.onclick = () => {
@@ -2004,6 +2101,45 @@ function setBookPages(nextPages) {
   });
 }
 
+function renderMoodCalendar(todayStr) {
+  const dateInput = $('mood-date-input');
+  if (!dateInput.value) dateInput.value = todayStr;
+  const chosenDate = dateInput.value || todayStr;
+  const moodsMap = cfg.moods || {};
+  const currentMoodId = moodsMap[chosenDate] || '';
+  const currentMoodObj = MOODS.find(m => m.id === currentMoodId);
+
+  $('mood-selected-status').textContent = currentMoodObj ? currentMoodObj.label : 'Tanlanmagan';
+
+  const grid = $('mood-options-grid');
+  grid.replaceChildren();
+  MOODS.forEach(m => {
+    const btn = el('button', 'mood-btn' + (currentMoodId === m.id ? ' active' : ''), m.label);
+    btn.type = 'button';
+    btn.onclick = () => {
+      cfg.moods = { ...(cfg.moods || {}), [chosenDate]: m.id };
+      put('cfg', cfg, () => toast(`${chosenDate}: ${m.label}`));
+    };
+    grid.append(btn);
+  });
+
+  const histBox = $('mood-history-list');
+  histBox.replaceChildren();
+  const entries = Object.entries(moodsMap).sort((a, b) => b[0].localeCompare(a[0]));
+  entries.forEach(([dKey, mId]) => {
+    const mObj = MOODS.find(x => x.id === mId);
+    const lbl = mObj ? mObj.label : mId;
+    histBox.append(row(lbl, dKey, '', [
+      [SVG.trash, 'Delete', r => {
+        const nextMoods = { ...(cfg.moods || {}) };
+        delete nextMoods[dKey];
+        cfg.moods = nextMoods;
+        put('cfg', cfg);
+      }]
+    ]));
+  });
+}
+
 let lastCopySummary = '';
 
 function render() {
@@ -2030,7 +2166,6 @@ function render() {
   ex.slice(0, 50).forEach(([k, v]) => $('elist').append(row(money(v.s), `${v.c} · ${v.d}${v.n ? ' · ' + v.n : ''}`, '', [[SVG.trash, 'Delete', r => remove(k, r)]])));
   if (!ex.length) empty($('elist'), L.emptyExp);
 
-  /* Budget & Debts */
   const inc = all.filter(([k]) => k.startsWith('i_')).sort((a, b) => b[0].localeCompare(a[0]));
   const incMonthTotal = total(inc.filter(([, v]) => v.d && v.d.startsWith(monthStr)));
   $('inc-total').textContent = money(incMonthTotal);
@@ -2069,7 +2204,6 @@ function render() {
 
   renderCharts(mine, ex, monthTotal);
 
-  /* Enlarged Route & Daily Tasks */
   const rChips = $('route-chips');
   rChips.replaceChildren();
   L.routePresets.forEach(place => {
@@ -2085,7 +2219,6 @@ function render() {
   $('left').textContent = activeTasks.length;
   $('card-tasks-left').textContent = L.activeTasks(activeTasks.length);
 
-  /* Home Live Next Route Task Card */
   const hntBox = $('home-next-box');
   if (activeTasks.length) {
     const [nextKey, nextVal] = activeTasks[0];
@@ -2125,7 +2258,6 @@ function render() {
   });
   if (!rem.length) empty($('rlist'), L.emptyRem);
 
-  /* Water & Book Reading */
   const targetG = Math.max(4, Math.min(16, Number(cfg.waterTargetGlasses) || 8));
   const drunkG = Math.min(targetG, Number((items['w_' + todayStr] || {}).g) || 0);
   const leftG = Math.max(0, targetG - drunkG);
@@ -2155,7 +2287,8 @@ function render() {
   $('book-prog-txt').textContent = `${bookRead} / ${bookGoal} bet`;
   $('book-fill').style.width = Math.min(100, Math.round((bookRead / bookGoal) * 100)) + '%';
 
-  /* Habits */
+  renderMoodCalendar(todayStr);
+
   const pBox = $('hab-presets');
   pBox.replaceChildren();
   L.habPresets.forEach(txt => { const c = el('button', 'chip', txt); c.type = 'button'; c.onclick = () => { $('h-title').value = txt; }; pBox.append(c); });
@@ -2175,7 +2308,6 @@ function render() {
   $('pom-sessions').textContent = L.pomSess(cfg.pomDay === todayStr ? (cfg.pomCount || 0) : 0);
   updatePomUI();
 
-  /* Discipline Score, Goals & Badges */
   const waterPct = Math.round((drunkG / targetG) * 100);
   const taskPct = rem.length ? Math.round((doneCount / rem.length) * 100) : 0;
   const bookPct = Math.min(100, Math.round((bookRead / bookGoal) * 100));
@@ -2233,7 +2365,6 @@ function render() {
     $('badge-grid').append(card);
   });
 
-  /* Dedicated Notifications: 1. Route/Place+Time, 2. Water, 3. Book Reading, 4. Debts */
   const notifs = [];
   activeTasks.forEach(([k, v]) => {
     if (v.d <= todayStr) {
@@ -2305,7 +2436,6 @@ function render() {
   });
   if (!notifs.length) empty(nList, L.noNotifs);
 
-  /* Daily Results Grid */
   const resGrid = $('results-grid');
   resGrid.replaceChildren();
   [
@@ -2324,7 +2454,6 @@ function render() {
   lastCopySummary = `📊 ${formatHumanDate()}\n💸 Bugungi xarajat: ${money(todayTotal)}\n✅ Vazifalar: ${doneCount}/${rem.length}\n💧 Suv: ${drunkL}/${goalL} L\n📖 Kitob: ${bookRead}/${bookGoal} bet\n🏆 Intizom: ${totalDisc}%`;
 }
 
-/* Live Timed Route Alert Checker (Rings when a task's exact HH:MM arrives) */
 let alertedKeys = {};
 setInterval(() => {
   const curD = day(), curT = nowHHMM();
@@ -2337,7 +2466,6 @@ setInterval(() => {
   });
 }, 15000);
 
-/* Sheet Navigation */
 function openSheet(id) {
   document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
   $(id).classList.add('open');
@@ -2372,13 +2500,14 @@ $('home-alert-bar').onclick = () => openSheet('sheet-notif');
   });
 });
 
+$('mood-date-input').onchange = () => renderMoodCalendar(day());
+
 $('btn-copy-res').onclick = () => {
   if (navigator.clipboard && lastCopySummary) {
     navigator.clipboard.writeText(lastCopySummary).then(() => toast(t().copiedTxt));
   } else toast(t().copiedTxt);
 };
 
-/* Water & Book Controls */
 $('btn-drink-glass').onclick = () => setWaterGlasses((Number((items['w_' + day()] || {}).g) || 0) + 1);
 $('btn-undo-glass').onclick = () => setWaterGlasses((Number((items['w_' + day()] || {}).g) || 0) - 1);
 $('w-target-inc').onclick = () => { const n = Math.min(16, (Number(cfg.waterTargetGlasses) || 8) + 1); cfg.waterTargetGlasses = n; put('cfg', cfg); };
@@ -2388,7 +2517,6 @@ $('btn-read-10').onclick = () => setBookPages((Number((items['b_' + day()] || {}
 $('btn-read-20').onclick = () => setBookPages((Number((items['b_' + day()] || {}).p) || 0) + 20);
 $('btn-read-reset').onclick = () => setBookPages(0);
 
-/* Typewriter & Profile */
 $('tw-sound').onclick = () => { cfg.twSound = !cfg.twSound; put('cfg', cfg); if (cfg.twSound) playKeyTick(); };
 $('tw-replay').onclick = () => { playTypewriter(); buzz('light'); };
 $('tw-edit').onclick = () => {
@@ -2450,7 +2578,6 @@ $('prof-form').onsubmit = e => {
   put('cfg', cfg, () => { closeSheets(); playTypewriter(); toast(t().saved); });
 };
 
-/* Form Submissions */
 $('ef').onsubmit = e => {
   e.preventDefault();
   const s = Math.round(getTrayTotal());
@@ -2510,7 +2637,6 @@ $('gf').onsubmit = e => {
   });
 };
 
-/* Pomodoro */
 let pomMode = 'work', pomSecs = 25 * 60, pomRunning = false, pomInterval = null;
 function updatePomUI() {
   const total = pomMode === 'work' ? 25 * 60 : 5 * 60;
@@ -2541,10 +2667,10 @@ $('pom-toggle').onclick = () => {
   }, 1000);
 };
 
-/* Boot */
 function init() {
   $('date').value = day();
   $('d-date').value = day();
+  $('mood-date-input').value = day();
   render();
   playTypewriter();
   store.load((err, data) => {
@@ -2552,6 +2678,7 @@ function init() {
       items = data;
       $('date').value = day();
       $('d-date').value = day();
+      $('mood-date-input').value = day();
       render();
       playTypewriter();
     }
@@ -2580,15 +2707,17 @@ if (!tg) {
   document.head.append(s);
 }
 </script>
-  <!-- MANDARIN: AUTH, PRIVACY & APP INFO MODULE -->
+
+<!-- MANDARIN: AUTH, 4-DIGIT PIN, PRIVACY & APP INFO MODULE -->
 <style>
-  #mnd-auth-overlay, #mnd-modal-overlay {
+  #mnd-auth-overlay, #mnd-modal-overlay, #mnd-pin-overlay {
     position: fixed; inset: 0; z-index: 99999;
     background: rgba(24, 24, 24, 0.55);
     backdrop-filter: blur(6px);
     display: none; align-items: center; justify-content: center;
     padding: 16px; font-family: 'Plus Jakarta Sans', sans-serif;
   }
+  #mnd-pin-overlay { z-index: 999999; }
   .mnd-card {
     background: #ffffff; color: #181818;
     width: 100%; max-width: 420px; border-radius: 24px;
@@ -2616,6 +2745,9 @@ if (!tg) {
     font-family: inherit; background: #faf8f4;
   }
   .mnd-input:focus { border-color: #9e1f2d; background: #fff; }
+  .mnd-pin-input {
+    text-align: center; font-size: 24px; letter-spacing: 12px; font-weight: 800;
+  }
   .mnd-btn {
     width: 100%; border: none; padding: 13px; border-radius: 14px;
     font-weight: 700; font-size: 14px; cursor: pointer;
@@ -2688,6 +2820,19 @@ if (!tg) {
   </div>
 </div>
 
+<!-- 2. 4-Digit Quick PIN Screen -->
+<div id="mnd-pin-overlay">
+  <div class="mnd-card">
+    <h3 class="mnd-title" id="mnd-pin-title" style="margin-bottom:6px;">4 xonali PIN-kod</h3>
+    <p class="mnd-sub" id="mnd-pin-desc" style="margin-bottom:14px;">Tezkor kirish uchun 4 ta raqam kiriting</p>
+    <div id="mnd-pin-err" class="mnd-err"></div>
+    <form id="mnd-pin-form">
+      <input type="password" id="mnd-pin-input" class="mnd-input mnd-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
+      <button type="submit" class="mnd-btn mnd-btn-sec" id="mnd-pin-submit">Tasdiqlash</button>
+    </form>
+  </div>
+</div>
+
 <div id="mnd-modal-overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="mnd-card" id="mnd-modal-body"></div>
 </div>
@@ -2700,6 +2845,60 @@ if (!tg) {
 
   const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
   const saveUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+
+  let pinState = { mode: 'verify', username: '', afterDone: null };
+
+  function openPinModal(mode, username, afterDone) {
+    pinState = { mode, username, afterDone };
+    const overlay = document.getElementById('mnd-pin-overlay');
+    const title = document.getElementById('mnd-pin-title');
+    const desc = document.getElementById('mnd-pin-desc');
+    const err = document.getElementById('mnd-pin-err');
+    const inp = document.getElementById('mnd-pin-input');
+
+    err.textContent = '';
+    err.style.display = 'none';
+    inp.value = '';
+    title.textContent = mode === 'create' ? "4 xonali PIN-kod o'rnating" : "PIN-kodni kiriting";
+    desc.textContent = mode === 'create'
+      ? "Ro'yxatdan o'tish yakunlandi. Keyingi kirishlar uchun 4 ta raqam tanlang."
+      : "Akkauntga kirish uchun 4 xonali PIN-kodni kiriting.";
+    overlay.style.display = 'flex';
+    setTimeout(() => inp.focus(), 60);
+  }
+
+  function closePinModal() {
+    document.getElementById('mnd-pin-overlay').style.display = 'none';
+  }
+
+  document.getElementById('mnd-pin-form').onsubmit = (e) => {
+    e.preventDefault();
+    const enteredPin = document.getElementById('mnd-pin-input').value.trim();
+    const err = document.getElementById('mnd-pin-err');
+    if (!/^\d{4}$/.test(enteredPin)) {
+      err.textContent = "Aynan 4 ta raqam kiriting!";
+      err.style.display = 'block';
+      return;
+    }
+    const users = getUsers();
+    const u = users[pinState.username];
+    if (!u) return;
+
+    if (pinState.mode === 'create') {
+      u.pin = enteredPin;
+      saveUsers(users);
+      closePinModal();
+      if (typeof pinState.afterDone === 'function') pinState.afterDone();
+    } else {
+      if (enteredPin === u.pin) {
+        closePinModal();
+        if (typeof pinState.afterDone === 'function') pinState.afterDone();
+      } else {
+        err.textContent = "PIN-kod noto'g'ri!";
+        err.style.display = 'block';
+      }
+    }
+  };
 
   function saveUserVault(username) {
     if (!username) return;
@@ -2770,9 +2969,9 @@ if (!tg) {
         <p class="mnd-sub" style="margin-bottom:14px;">Shaxsiy moliya, kun tartibi va intizomni bir joyda boshqaruvchi yordamchi.</p>
         <div class="mnd-info-box">
           <strong>Asosiy imkoniyatlar:</strong><br>
-          • <strong>Pul va Hamyon:</strong> Kunlik xarajatlar, tayyor pullar va qarzlarni hisoblash.<br>
-          • <strong>Kun tartibi:</strong> Vazifalar, kunlik suv balansi (2.0 L) va kitob mutolaasi nazorati.<br>
-          • <strong>Intizom va Maqsadlar:</strong> Kunlik reyting va shaxsiy yutuqlarni kuzatish.
+- <strong>Pul va Hamyon:</strong> Kunlik xarajatlar, tayyor pullar va qarzlarni hisoblash.<br>
+- <strong>Kun tartibi:</strong> Vazifalar, kunlik suv balansi (2.0 L), kitob mutolaasi va kayfiyat kalendari.<br>
+- <strong>Intizom va Maqsadlar:</strong> Kunlik reyting va shaxsiy yutuqlarni kuzatish.
         </div>
         <div class="mnd-info-box">
           <strong>Xotira turi:</strong> Qurilma xotirasi (Browser LocalStorage). Barcha yozuvlaringiz to'g'ridan-to'g'ri o'z qurilmangizda saqlanadi va internetsiz (oflayn) ham ishlaydi.
@@ -2784,9 +2983,9 @@ if (!tg) {
         <h3 class="mnd-title" style="margin-bottom:8px;">Maxfiylik siyosati</h3>
         <p class="mnd-sub" style="margin-bottom:14px;">Ma'lumotlaringiz xavfsizligi va maxfiyligi kafolati</p>
         <div class="mnd-info-box">
-          1. <strong>To'liq maxfiylik:</strong> Kiritilgan moliyaviy xarajatlar, rejalar va profil ma'lumotlari hech qanday tashqi serverga yuborilmaydi va uchinchi shaxslarga berilmaydi.<br><br>
-          2. <strong>Mahalliy himoya:</strong> Har bir foydalanuvchi ma'lumotlari uning shaxsiy logini ostida qurilma xotirasida alohida saqlanadi.<br><br>
-          3. <strong>Ma'lumotlarni boshqarish:</strong> Siz istalgan vaqtda o'z akkauntingiz va barcha yozuvlaringizni bir tugma bilan butunlay o'chirib tashlashingiz mumkin.
+1. <strong>To'liq maxfiylik:</strong> Kiritilgan moliyaviy xarajatlar, rejalar va profil ma'lumotlari hech qanday tashqi serverga yuborilmaydi va uchinchi shaxslarga berilmaydi.<br><br>
+2. <strong>Mahalliy himoya:</strong> Har bir foydalanuvchi ma'lumotlari uning shaxsiy logini ostida qurilma xotirasida alohida saqlanadi.<br><br>
+3. <strong>Ma'lumotlarni boshqarish:</strong> Siz istalgan vaqtda o'z akkauntingiz va barcha yozuvlaringizni bir tugma bilan butunlay o'chirib tashlashingiz mumkin.
         </div>
         ${userObj ? `<button type="button" class="mnd-btn mnd-btn-danger" onclick="window.mndDeleteAccount()">Akkaunt va ma'lumotlarni o'chirish</button>` : ''}
         <button type="button" class="mnd-btn" style="margin-top:8px;" onclick="document.getElementById('mnd-modal-overlay').style.display='none'">Tushunarli</button>
@@ -2806,7 +3005,6 @@ if (!tg) {
     overlay.style.display = 'flex';
   };
 
-  // Auth tab switching
   const tabLogin = document.getElementById('mnd-tab-login');
   const tabReg = document.getElementById('mnd-tab-reg');
   const formLogin = document.getElementById('mnd-login-form');
@@ -2835,11 +3033,11 @@ if (!tg) {
     if (pass.length < 4) return showErr("Parol kamida 4 ta belgidan iborat bo'lishi kerak.");
     const users = getUsers();
     if (users[user]) return showErr("Bu login band. Boshqa login tanlang.");
-    users[user] = { name, pass };
+    users[user] = { name, pass, pin: '' };
     saveUsers(users);
     if (Object.keys(users).length > 1) clearAppKeys();
     localStorage.setItem(CURR_KEY, user);
-    location.reload();
+    openPinModal('create', user, () => location.reload());
   };
 
   formLogin.onsubmit = (e) => {
@@ -2850,12 +3048,18 @@ if (!tg) {
     if (!users[user] || users[user].pass !== pass) {
       return showErr("Login yoki parol noto'g'ri!");
     }
-    loadUserVault(user);
-    localStorage.setItem(CURR_KEY, user);
-    location.reload();
+    const finishLogin = () => {
+      loadUserVault(user);
+      localStorage.setItem(CURR_KEY, user);
+      location.reload();
+    };
+    if (users[user].pin && /^\d{4}$/.test(users[user].pin)) {
+      openPinModal('verify', user, finishLogin);
+    } else {
+      finishLogin();
+    }
   };
 
-  // Init on load
   window.addEventListener('DOMContentLoaded', () => {
     const isTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user);
     const curr = localStorage.getItem(CURR_KEY);
@@ -2864,7 +3068,6 @@ if (!tg) {
       document.getElementById('mnd-auth-overlay').style.display = 'flex';
     }
 
-    // Update greeting name if logged in
     if (curr) {
       const users = getUsers();
       if (users[curr] && users[curr].name) {
@@ -2876,7 +3079,6 @@ if (!tg) {
       }
     }
 
-    // Add bottom bar buttons
     const bar = document.createElement('div');
     bar.id = 'mnd-bottom-bar';
     bar.innerHTML = `
@@ -2885,7 +3087,7 @@ if (!tg) {
       <button type="button" class="mnd-pill-btn" onclick="window.mndOpenModal('profile')">👤 Profil</button>
       <button type="button" class="mnd-pill-btn logout" onclick="window.mndLogout()">🚪 Chiqish</button>
     `;
-    document.body.appendChild(bar);
+    document.body.append(bar);
   });
 })();
 </script>
