@@ -453,62 +453,82 @@
     .book-top span { font-size: 12px; font-weight: 700; color: var(--amber); }
     .book-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; margin-top: 9px; }
 
-    /* Mood Calendar Widget */
+    /* Mood Calendar Widget (1-rasm bilan bir xil) */
     .cal-box {
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-      border-radius: 22px; padding: 15px; margin-bottom: 12px;
+      border-radius: 24px; padding: 16px 14px; margin-bottom: 12px;
     }
-    .cal-top-ask { text-align: center; margin-bottom: 10px; }
-    .cal-top-ask b { display: block; font-size: 15px; font-weight: 800; }
-    .cal-top-ask span { font-size: 12.5px; font-weight: 700; color: var(--crimson); }
+    .cal-top-ask { text-align: center; margin-bottom: 12px; }
+    .cal-top-ask b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .cal-top-ask span { display: inline-block; margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--crimson); }
     body.dark .cal-top-ask span { color: var(--sand); }
 
     .emo-strip {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
     }
     .emo-item {
-      border: 1.5px solid transparent; background: transparent; border-radius: 12px;
-      padding: 6px 2px; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; gap: 4px; font-family: inherit; color: var(--ink);
+      border: 1.5px solid transparent; background: transparent; border-radius: 14px;
+      padding: 6px 2px 7px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; gap: 5px; font-family: inherit; color: var(--ink);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
     }
+    .emo-item:active { transform: scale(.92); }
     .emo-item.selected {
-      background: var(--surface-soft); border-color: var(--crimson);
+      background: #fdfaf3; border-color: var(--crimson);
+      box-shadow: 0 3px 10px rgba(158, 31, 45, 0.12);
     }
-    .emo-circle {
-      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-      font-size: 11px; font-weight: 800;
+    body.dark .emo-item.selected { background: var(--surface-soft); border-color: var(--sand); }
+    .emo-svg-wrap {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      filter: drop-shadow(0 3px 5px rgba(24, 20, 15, 0.14));
     }
-    .emo-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .emo-svg-wrap svg { width: 32px; height: 32px; display: block; }
+    .emo-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; letter-spacing: -0.01em; }
     .emo-item.selected .emo-lbl { color: var(--ink); font-weight: 800; }
 
     .cal-month-nav {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
     }
     .cal-nav-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 17px; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .cal-month-title { font-size: 15px; font-weight: 800; }
+    .cal-nav-btn:active { transform: scale(.92); }
+    .cal-month-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; }
     .cal-weekdays, .cal-days-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 4px; text-align: center;
     }
-    .cal-weekdays span { font-size: 11.5px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+    .cal-weekdays { margin-bottom: 6px; }
+    .cal-weekdays span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .cal-day-cell {
-      min-height: 54px; border-radius: 12px; padding: 4px 2px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
-      border: 1.5px solid transparent; transition: background .18s ease;
+      min-height: 62px; border-radius: 14px; padding: 5px 2px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
+      border: 1.5px solid transparent; transition: background .18s ease, border-color .18s ease;
     }
-    .cal-day-cell.empty-cell { cursor: default; }
-    .cal-day-cell.selected-day { border-color: var(--crimson); background: rgba(158, 31, 45, 0.05); }
+    .cal-day-cell.empty-cell { cursor: default; pointer-events: none; }
+    .cal-day-cell.selected-day {
+      border-color: var(--crimson);
+      background: rgba(158, 31, 45, 0.03);
+    }
+    body.dark .cal-day-cell.selected-day { border-color: var(--sand); }
     .cal-day-num {
       width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 800;
-      display: grid; place-items: center;
+      display: grid; place-items: center; color: var(--ink);
     }
-    .cal-day-cell.is-today .cal-day-num { background: var(--petrol); color: #ffffff; }
-    .cal-day-badge {
-      width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-      font-size: 10px; font-weight: 800; background: var(--surface-soft);
+    .cal-day-cell.is-today .cal-day-num {
+      background: var(--petrol); color: #ffffff;
     }
+    .cal-day-slot {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #f0ebe0; display: grid; place-items: center;
+    }
+    body.dark .cal-day-slot { background: #2a2723; }
+    .cal-day-slot.has-mood {
+      background: transparent;
+      filter: drop-shadow(0 2px 4px rgba(24, 20, 15, 0.16));
+    }
+    .cal-day-slot svg { width: 29px; height: 29px; display: block; }
 
     /* Notification Cards & Results */
     .notif-card {
@@ -753,11 +773,11 @@
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Sheet 1: Pul va Hamyon (Faqat Xarajatlar) -->
+  <!-- Sheet 1: Xarajatlar (Faqat Xarajatlar) -->
   <div class="sheet" id="sheet-money">
     <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
     <div class="sheet-head">
-      <h2 id="sh-money-title">Pul va Hamyon</h2>
+      <h2 id="sh-money-title">Xarajatlar</h2>
       <button class="close-btn" data-close type="button" aria-label="Yopish">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -820,7 +840,7 @@
   <div class="sheet" id="sheet-plan">
     <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
     <div class="sheet-head">
-      <h2 id="sh-plan-title">Kun tartibi</h2>
+      <h2 id="sh-plan-title">Suv</h2>
       <button class="close-btn" data-close type="button" aria-label="Yopish">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -886,11 +906,11 @@
     </div>
   </div>
 
-  <!-- Sheet 3: Kalendar (Intizom va Maqsadlar o'rnida) -->
+  <!-- Sheet 3: Kalendar -->
   <div class="sheet" id="sheet-fun">
     <div class="sheet-handle-zone" data-close><div class="sheet-handle"></div></div>
     <div class="sheet-head">
-      <h2 id="sh-fun-title">Kayfiyat Kalendari</h2>
+      <h2 id="sh-fun-title">Kalendar</h2>
       <button class="close-btn" data-close type="button" aria-label="Yopish">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -1026,13 +1046,146 @@
     let selectedExpCat = 'Ovqatlanish';
 
     const MOODS = [
-      { id: 'xursand', label: 'xursand', badge: '♥', bg: '#fce7f3', color: '#be185d' },
-      { id: 'odatiy', label: 'odatiy', badge: '•_•', bg: '#dbeafe', color: '#1d4ed8' },
-      { id: 'charchoq', label: 'charchoq', badge: '˘_˘', bg: '#e5e7eb', color: '#374151' },
-      { id: 'xafa', label: 'xafa', badge: '|-|', bg: '#e0e7ff', color: '#4338ca' },
-      { id: 'asabiy', label: 'asabiy', badge: '><', bg: '#ffe4e6', color: '#be123c' },
-      { id: 'stress', label: 'stress', badge: '(@)', bg: '#fecdd3', color: '#9f1239' },
-      { id: 'uyqusirash', label: 'uyqusirash', badge: 'z_z', bg: '#e0e7ff', color: '#3730a3' }
+      {
+        id: 'xursand',
+        label: 'xursand',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-heart" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffd1e3"/>
+              <stop offset="55%" stop-color="#f79ac0"/>
+              <stop offset="100%" stop-color="#d96b98"/>
+            </radialGradient>
+          </defs>
+          <path d="M20 35.5C20 35.5 5.5 26.2 5.5 15.4C5.5 10.4 9.3 6.8 13.8 6.8C16.7 6.8 18.9 8.3 20 10.3C21.1 8.3 23.3 6.8 26.2 6.8C30.7 6.8 34.5 10.4 34.5 15.4C34.5 26.2 20 35.5 20 35.5Z" fill="url(#g-heart)"/>
+          <ellipse cx="12.5" cy="11.5" rx="2.6" ry="1.3" transform="rotate(-28 12.5 11.5)" fill="#fff" opacity="0.65"/>
+          <path d="M12.2 17.2L15.2 18.7L12.2 20.2" stroke="#3b1d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.8 17.2L24.8 18.7L27.8 20.2" stroke="#3b1d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.3 21.4C19.2 22.6 20.8 22.6 21.7 21.4" stroke="#3b1d2a" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'odatiy',
+        label: 'odatiy',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-calm" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#e3f1ff"/>
+              <stop offset="58%" stop-color="#b6d8fa"/>
+              <stop offset="100%" stop-color="#84b4e8"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="14.5" fill="url(#g-calm)"/>
+          <ellipse cx="14.5" cy="11.5" rx="3.2" ry="1.5" transform="rotate(-22 14.5 11.5)" fill="#fff" opacity="0.65"/>
+          <circle cx="15" cy="19.5" r="1.9" fill="#1e293b"/>
+          <circle cx="25" cy="19.5" r="1.9" fill="#1e293b"/>
+          <path d="M17.8 22.6C19.1 23.7 20.9 23.7 22.2 22.6" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'charchoq',
+        label: 'charchoq',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-tired" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#f3f4f6"/>
+              <stop offset="60%" stop-color="#d6dae0"/>
+              <stop offset="100%" stop-color="#aeb4be"/>
+            </radialGradient>
+          </defs>
+          <path d="M5.5 21.5C5.5 13.8 11.8 7.5 20 7.5C28.2 7.5 34.5 13.8 34.5 21.5C34.5 28.5 28.5 33 20 33C11.5 33 5.5 28.5 5.5 21.5Z" fill="url(#g-tired)"/>
+          <ellipse cx="14.5" cy="12" rx="3" ry="1.4" transform="rotate(-20 14.5 12)" fill="#fff" opacity="0.65"/>
+          <path d="M12.5 18.8L16.2 20.2" stroke="#27272a" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M27.5 18.8L23.8 20.2" stroke="#27272a" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="15.2" cy="21.4" r="1.4" fill="#27272a"/>
+          <circle cx="24.8" cy="21.4" r="1.4" fill="#27272a"/>
+          <path d="M18.2 25C19.3 24.2 20.7 24.2 21.8 25" stroke="#27272a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'xafa',
+        label: 'xafa',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-sad" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#c4d3ff"/>
+              <stop offset="58%" stop-color="#89a5f5"/>
+              <stop offset="100%" stop-color="#5d7ce0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="14.5" fill="url(#g-sad)"/>
+          <ellipse cx="14.5" cy="11.5" rx="3.1" ry="1.4" transform="rotate(-22 14.5 11.5)" fill="#fff" opacity="0.55"/>
+          <rect x="13.8" y="16.2" width="2.3" height="8.5" rx="1.15" fill="#1e2542"/>
+          <rect x="23.9" y="16.2" width="2.3" height="8.5" rx="1.15" fill="#1e2542"/>
+          <path d="M12.5 18.2H17.4" stroke="#1e2542" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22.6 18.2H27.5" stroke="#1e2542" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M18 22.8C19.2 21.7 20.8 21.7 22 22.8" stroke="#1e2542" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'asabiy',
+        label: 'asabiy',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-angry" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ff9aa8"/>
+              <stop offset="55%" stop-color="#f5536c"/>
+              <stop offset="100%" stop-color="#c92a42"/>
+            </radialGradient>
+          </defs>
+          <path d="M20 6L23.5 10.2L28.5 7.8L29.5 13C32.6 15.4 34.5 19.1 34.5 23.2C34.5 30.2 28.2 35 20 35C11.8 35 5.5 30.2 5.5 23.2C5.5 19.1 7.4 15.4 10.5 13L11.5 7.8L16.5 10.2L20 6Z" fill="url(#g-angry)"/>
+          <path d="M13 18.5L17.4 20.8" stroke="#2d0a10" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M27 18.5L22.6 20.8" stroke="#2d0a10" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="15" cy="22.4" r="1.6" fill="#2d0a10"/>
+          <circle cx="25" cy="22.4" r="1.6" fill="#2d0a10"/>
+          <path d="M17.2 27.2C18.8 25.3 21.2 25.3 22.8 27.2" stroke="#2d0a10" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'stress',
+        label: 'stress',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-stress" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#f7c4c8"/>
+              <stop offset="58%" stop-color="#e39198"/>
+              <stop offset="100%" stop-color="#bd646c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="10.5" cy="11.5" r="4.5" fill="url(#g-stress)"/>
+          <circle cx="29.5" cy="11.5" r="4.5" fill="url(#g-stress)"/>
+          <circle cx="10.5" cy="11.5" r="2.1" fill="#9c4850" opacity="0.55"/>
+          <circle cx="29.5" cy="11.5" r="2.1" fill="#9c4850" opacity="0.55"/>
+          <circle cx="20" cy="21.5" r="13.5" fill="url(#g-stress)"/>
+          <circle cx="15.2" cy="19.5" r="3.4" fill="#fff"/>
+          <circle cx="24.8" cy="19.5" r="3.4" fill="#fff"/>
+          <circle cx="15.2" cy="19.5" r="1.7" fill="#2b1215"/>
+          <circle cx="24.8" cy="19.5" r="1.7" fill="#2b1215"/>
+          <path d="M14.5 27.2L16.8 25.6L19 27.2L21.2 25.6L23.5 27.2L25.5 25.8" stroke="#2b1215" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: 'uyqusirash',
+        label: 'uyqusirash',
+        svg: `<svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <radialGradient id="g-sleepy" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#e4e6fa"/>
+              <stop offset="58%" stop-color="#c1c5eb"/>
+              <stop offset="100%" stop-color="#969bc9"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="14.5" fill="url(#g-sleepy)"/>
+          <ellipse cx="14.5" cy="11.5" rx="3.1" ry="1.4" transform="rotate(-22 14.5 11.5)" fill="#fff" opacity="0.6"/>
+          <circle cx="14.8" cy="19.5" r="3.3" fill="#fff"/>
+          <circle cx="25.2" cy="19.5" r="3.3" fill="#fff"/>
+          <path d="M11.6 19.3H18" stroke="#23253d" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M22 19.3H28.4" stroke="#23253d" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="14.8" cy="20.6" r="1.3" fill="#23253d"/>
+          <circle cx="25.2" cy="20.6" r="1.3" fill="#23253d"/>
+          <path d="M18.2 25.2H21.8" stroke="#23253d" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>`
+      }
     ];
 
     const MONTH_NAMES = [
@@ -1078,9 +1231,9 @@
         locale: 'uz-UZ', greeting: n => `Salom, ${n}`,
         editBtn: "Tahrirlash", folders: "Bo'limlar", tapHint: "Tanlang",
         qWater: "Suv (+1 stakan)", qExp: "Xarajat (Tanga)",
-        fMoneyT: "Xarajatlar", fMoneyS: "Tanga ustunlari, tayyor pullar va xarajatlar",
-        fPlanT: "Suv", fPlanS: "Kunlik suv balansi, kitob mutolaasi va odatlar",
-        fFunT: "Kalendar", fFunS: "Kunlik kayfiyat va emotsiyalar taqvimi",
+        fMoneyT: "Pul va Hamyon", fMoneyS: "Tanga ustunlari, tayyor pullar va xarajatlar",
+        fPlanT: "Kun tartibi", fPlanS: "Kunlik suv balansi, kitob mutolaasi va odatlar",
+        fFunT: "Kayfiyat Kalendari", fFunS: "Kunlik kayfiyat va emotsiyalar taqvimi",
         todayMini: s => `Bugun: ${s}`, waterMini: (d, t) => `Suv: ${d} / ${t} L`,
         currency: "so'm", pillExp: "Xarajatlar", pillHab: "Suv & Kitob",
         coinStage: "Xarajat tanga ustunlari", coinHint: "Ustunni bosing",
@@ -1622,10 +1775,9 @@
       MOODS.forEach(m => {
         const item = el('button', 'emo-item' + (currentMoodId === m.id ? ' selected' : ''));
         item.type = 'button';
-        const circle = el('div', 'emo-circle', m.badge);
-        circle.style.background = m.bg;
-        circle.style.color = m.color;
-        item.append(circle, el('span', 'emo-lbl', m.label));
+        const iconWrap = el('div', 'emo-svg-wrap');
+        iconWrap.innerHTML = m.svg;
+        item.append(iconWrap, el('span', 'emo-lbl', m.label));
         item.onclick = () => {
           cfg.moods = { ...(cfg.moods || {}), [moodSelectedDate]: m.id };
           put('cfg', cfg, () => toast(`${moodSelectedDate}: ${m.label}`));
@@ -1639,12 +1791,9 @@
       }, (cell, dStr) => {
         const mId = moodsMap[dStr];
         const mObj = MOODS.find(x => x.id === mId);
-        if (mObj) {
-          const b = el('div', 'cal-day-badge', mObj.badge);
-          b.style.background = mObj.bg;
-          b.style.color = mObj.color;
-          cell.append(b);
-        }
+        const slot = el('div', 'cal-day-slot' + (mObj ? ' has-mood' : ''));
+        if (mObj) slot.innerHTML = mObj.svg;
+        cell.append(slot);
       });
     }
 
@@ -2236,12 +2385,12 @@
         if (type === 'about') {
           body.innerHTML = `
             <h3 class="mnd-title" style="margin-bottom:8px;">Mandarin ilovasi haqida</h3>
-            <p class="mnd-sub" style="margin-bottom:14px;">Xarajatlar, Suv va Kalendarni bir joyda boshqaruvchi yordamchi.</p>
+            <p class="mnd-sub" style="margin-bottom:14px;">Shaxsiy xarajat, kun tartibi va kayfiyat kalendarini bir joyda boshqaruvchi yordamchi.</p>
             <div class="mnd-info-box">
               <strong>Asosiy imkoniyatlar:</strong><br>
-- <strong>Xarajatlar:</strong> Kunlik xarajatlar, tanga ustunlari va tayyor pullar.<br>
-- <strong>Suv:</strong> Suv balansi, kitob mutolaasi va odatlar.<br>
-- <strong>Kalendar:</strong> Kunlik emotsiyalar va oylik kayfiyat taqvimi.
+- <strong>Pul va Hamyon:</strong> Kunlik xarajatlar, tanga ustunlari va tayyor pullar.<br>
+- <strong>Kun tartibi:</strong> Suv balansi, kitob mutolaasi va odatlar.<br>
+- <strong>Kayfiyat Kalendari:</strong> Kunlik emotsiyalar va oylik kayfiyat taqvimi.
             </div>
             <div class="mnd-info-box">
               <strong>Xotira turi:</strong> Qurilma xotirasi (Browser LocalStorage). Barcha yozuvlaringiz to'g'ridan-to'g'ri o'z qurilmangizda saqlanadi va internetsiz (oflayn) ham ishlaydi.
