@@ -1509,4 +1509,628 @@
 
       if (mode === 'create' || mode === 'change') {
         title.textContent = "Tezkor 4 talik PIN o'rnating";
-        sub.textContent = "Key
+        sub.textContent = "Keyingi safar ilovaga bir zumda kirish uchun";
+        forgot.style.display = 'none';
+      } else {
+        const users = getUsers();
+        const uName = users[currentUser] ? users[currentUser].name : '';
+        title.textContent = `Salom, ${uName}`;
+        sub.textContent = "Kirish uchun 4 talik PIN-kodni tering";
+        forgot.style.display = 'inline-block';
+      }
+      document.getElementById('pin-overlay').classList.add('open');
+    }
+
+    function updatePinDots(isError = false) {
+      const dots = document.querySelectorAll('#pin-dots .pin-dot');
+      dots.forEach((d, idx) => {
+        d.classList.toggle('filled', idx < pinBuffer.length);
+        d.classList.toggle('error', isError);
+      });
+    }
+
+    function pressPin(digit) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      updatePinDots();
+
+      if (pinBuffer.length === 4) {
+        setTimeout(() => {
+          const users = getUsers();
+          if (pinMode === 'create' || pinMode === 'change') {
+            users[currentUser].pin = pinBuffer;
+            saveUsers(users);
+            document.getElementById('pin-overlay').classList.remove('open');
+            showToast("4 talik PIN-kod saqlandi!");
+          } else {
+            if (users[currentUser] && users[currentUser].pin === pinBuffer) {
+              document.getElementById('pin-overlay').classList.remove('open');
+              showToast("Xush kelibsiz!");
+            } else {
+              updatePinDots(true);
+              showToast("PIN-kod noto'g'ri!");
+              setTimeout(() => {
+                pinBuffer = '';
+                updatePinDots(false);
+              }, 500);
+            }
+          }
+        }, 160);
+      }
+    }
+
+    function backspacePin() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots();
+    }
+
+    function resetPinToLogin() {
+      document.getElementById('pin-overlay').classList.remove('open');
+      logoutUser();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(CURR_KEY);
+      currentUser = null;
+      document.getElementById('info-overlay').classList.remove('open');
+      document.getElementById('auth-overlay').classList.add('open');
+      switchAuthTab('log');
+    }
+
+    /* ==================== DASHBOARD REFRESH ==================== */
+    function refreshDashboard() {
+      const users = getUsers();
+      const u = currentUser && users[currentUser] ? users[currentUser] : { name: 'Isfandiyor' };
+      document.getElementById('user-greeting').textContent = `Salom, ${u.name}`;
+      document.getElementById('user-avatar-letter').textContent = (u.name[0] || 'M').toUpperCase();
+
+      const data = getUserData();
+
+      // Quote
+      document.getElementById('daily-quote-text').textContent = data.customQuote || QUOTES[data.quoteIdx % QUOTES.length];
+
+      // Wallet stats
+      let coinsSum = 0;
+      Object.entries(data.coins).forEach(([val, cnt]) => { coinsSum += Number(val) * Number(cnt); });
+      const totalBalance = Number(data.cashBalance || 0) + coinsSum;
+      const todayStr = getTodayStr();
+      const todayExp = data.expenses
+        .filter(e => e.date === todayStr)
+        .reduce((s, e) => s + Number(e.amount), 0);
+
+      document.getElementById('card-wallet-total').textContent = formatSum(totalBalance);
+      document.getElementById('card-wallet-today').textContent = `Bugun: ${Number(todayExp).toLocaleString('ru-RU')}`;
+
+      // Water & Book stats
+      const drankL = (data.waterGlasses * 0.25).toFixed(1);
+      const goalL = (data.waterGoal * 0.25).toFixed(1);
+      const remGlasses = Math.max(0, data.waterGoal - data.waterGlasses);
+      const remL = (remGlasses * 0.25).toFixed(1);
+
+      document.getElementById('card-water-stat').textContent = `${drankL} / ${goalL} L`;
+      document.getElementById('card-book-stat').textContent = `Kitob: ${data.bookRead}/${data.bookTotal} bet`;
+      document.getElementById('status-bar-text').textContent = remGlasses > 0
+        ? `Ichiladigan suv: yana ${remGlasses} stakan (${remL} L)`
+        : `Ajoyib! Kunlik suv me'yori (${goalL} L) bajarildi!`;
+
+      // Mood stats
+      const todayMoodId = data.moods[todayStr];
+      const monthPrefix = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+      const monthCount = Object.keys(data.moods).filter(k => k.startsWith(monthPrefix)).length;
+
+      if (todayMoodId) {
+        const mObj = MOODS.find(m => m.id === todayMoodId);
+        document.getElementById('card-mood-today').textContent = mObj ? mObj.label : 'Belgilangan';
+        document.getElementById('card-mood-icon').innerHTML = getMoodSVG(todayMoodId, 30);
+      } else {
+        document.getElementById('card-mood-today').textContent = 'Belgilanmagan';
+        document.getElementById('card-mood-icon').innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+      }
+      document.getElementById('card-mood-count').textContent = `Shu oy: ${monthCount} kun`;
+    }
+
+    function nextQuote() {
+      const data = getUserData();
+      data.customQuote = '';
+      data.quoteIdx = (data.quoteIdx + 1) % QUOTES.length;
+      saveUserData(data);
+    }
+
+    function editQuote() {
+      const data = getUserData();
+      const curr = data.customQuote || QUOTES[data.quoteIdx % QUOTES.length];
+      const next = prompt("Kun so'zi yoki duoni kiriting:", curr);
+      if (next !== null && next.trim()) {
+        data.customQuote = next.trim();
+        saveUserData(data);
+        showToast("Kun so'zi yangilandi");
+      }
+    }
+
+    function quickAddWater() {
+      const data = getUserData();
+      data.waterGlasses += 1;
+      saveUserData(data);
+      showToast(`💧 +1 stakan suv qo'shildi (${(data.waterGlasses * 0.25).toFixed(2)} L)`);
+    }
+
+    /* ==================== SECTION NAVIGATION & SHEETS ==================== */
+    function openSection(sec) {
+      ['wallet', 'routine', 'mood'].forEach(k => {
+        const el = document.getElementById('cap-' + k);
+        if (el) el.classList.toggle('active', k === sec);
+      });
+
+      const sheet = document.getElementById('section-sheet');
+      const title = document.getElementById('sheet-title');
+      sheet.classList.add('open');
+
+      if (sec === 'wallet') {
+        title.textContent = 'Pul va Hamyon';
+        renderWalletTab('overview');
+      } else if (sec === 'routine') {
+        title.textContent = 'Kun tartibi';
+        renderRoutineTab('waterbook');
+      } else if (sec === 'mood') {
+        title.textContent = 'Kayfiyat Kalendari';
+        renderMoodCalendar();
+      }
+    }
+
+    function closeSheet() {
+      document.getElementById('section-sheet').classList.remove('open');
+    }
+
+    /* ==================== 1. WALLET SECTION ==================== */
+    function openQuickExpense() {
+      openSection('wallet');
+      renderWalletTab('expense');
+    }
+
+    function renderWalletTab(tab) {
+      const data = getUserData();
+      const box = document.getElementById('sheet-content');
+
+      let coinsSum = 0;
+      Object.entries(data.coins).forEach(([v, c]) => { coinsSum += Number(v) * Number(c); });
+      const total = Number(data.cashBalance || 0) + coinsSum;
+
+      let html = `
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab ${tab==='overview'?'active':''}" onclick="renderWalletTab('overview')">Umumiy</button>
+          <button type="button" class="sub-tab ${tab==='expense'?'active':''}" onclick="renderWalletTab('expense')">+ Xarajat</button>
+          <button type="button" class="sub-tab ${tab==='coins'?'active':''}" onclick="renderWalletTab('coins')">Tanga ustunlari</button>
+          <button type="button" class="sub-tab ${tab==='debts'?'active':''}" onclick="renderWalletTab('debts')">Qarzlar</button>
+        </div>
+      `;
+
+      if (tab === 'overview') {
+        html += `
+          <div class="white-box" style="background:var(--mandarin); color:#fff;">
+            <div style="font-size:12px; opacity:0.85;">Jami hamyon balansi</div>
+            <div style="font-size:26px; font-weight:800; margin:4px 0 12px;">${formatSum(total)}</div>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="cash-input" class="inp" style="margin:0; background:#fff;" placeholder="Tayyor pul (so'm)" value="${data.cashBalance || ''}">
+              <button type="button" class="btn-primary btn-choco" style="width:auto; padding:0 16px;" onclick="saveCashBalance()">Saqlash</button>
+            </div>
+          </div>
+
+          <div class="white-box">
+            <div style="font-weight:800; margin-bottom:10px;">So'nggi xarajatlar</div>
+            ${data.expenses.length === 0 ? `<p style="color:var(--muted); font-size:13px; margin:0;">Hozircha xarajatlar yo'q.</p>` :
+              data.expenses.slice().reverse().slice(0, 8).map((e, idx) => `
+                <div class="list-row">
+                  <div>
+                    <div style="font-weight:700; font-size:14px;">${e.cat} ${e.note ? '· ' + e.note : ''}</div>
+                    <div style="font-size:11px; color:var(--muted);">${e.date}</div>
+                  </div>
+                  <div style="font-weight:800; color:var(--mandarin);">-${formatSum(e.amount)}</div>
+                </div>
+              `).join('')
+            }
+          </div>
+        `;
+      } else if (tab === 'expense') {
+        const cats = ['Oziq-ovqat', "Yo'l kira", 'Kafe', 'Xarid', 'Kommunal', 'Boshqa'];
+        html += `
+          <div class="white-box">
+            <div style="font-weight:800; margin-bottom:10px;">Yangi xarajat qo'shish</div>
+            <div class="tag-chips">
+              ${cats.map(c => `<button type="button" class="tag-chip ${activeExpenseCat===c?'selected':''}" onclick="activeExpenseCat='${c}'; renderWalletTab('expense')">${c}</button>`).join('')}
+            </div>
+            <input type="number" id="exp-amount" class="inp" placeholder="Summa (so'm)">
+            <input type="text" id="exp-note" class="inp" placeholder="Izoh (ixtiyoriy)">
+            <button type="button" class="btn-primary" onclick="addExpense()">+ Xarajatni saqlash</button>
+          </div>
+        `;
+      } else if (tab === 'coins') {
+        const denoms = [200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000];
+        html += `
+          <div class="white-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-weight:800;">Tanga va kupyuralar</span>
+              <span style="font-weight:800; color:var(--mandarin);">${formatSum(coinsSum)}</span>
+            </div>
+            ${denoms.map(d => `
+              <div class="list-row">
+                <span style="font-weight:700;">${d.toLocaleString('ru-RU')} so'm</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <button type="button" class="cal-nav-btn" onclick="changeCoin(${d}, -1)">-</button>
+                  <span style="font-weight:800; min-width:22px; text-align:center;">${data.coins[d] || 0}</span>
+                  <button type="button" class="cal-nav-btn" onclick="changeCoin(${d}, 1)">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'debts') {
+        html += `
+          <div class="white-box">
+            <div style="font-weight:800; margin-bottom:10px;">Qarz qo'shish</div>
+            <input type="text" id="debt-person" class="inp" placeholder="Kimdan / Kimga (Ism)">
+            <input type="number" id="debt-amount" class="inp" placeholder="Summa (so'm)">
+            <select id="debt-type" class="inp">
+              <option value="berdim">Men qarz berdim (menga qaytadi)</option>
+              <option value="oldim">Men qarz oldim (qaytarishim kerak)</option>
+            </select>
+            <button type="button" class="btn-primary btn-choco" onclick="addDebt()">+ Qarzni saqlash</button>
+          </div>
+          <div class="white-box">
+            <div style="font-weight:800; margin-bottom:8px;">Qarzlar ro'yxati</div>
+            ${data.debts.length === 0 ? `<p style="color:var(--muted); font-size:13px; margin:0;">Faol qarzlar yo'q.</p>` :
+              data.debts.map((d, i) => `
+                <div class="list-row">
+                  <div>
+                    <div style="font-weight:700;">${d.person} <span style="font-size:11px; color:var(--muted);">(${d.type === 'berdim' ? 'Berilgan' : 'Olingan'})</span></div>
+                    <div style="font-weight:800; color:${d.type==='berdim'?'#175854':'#C92A2A'};">${formatSum(d.amount)}</div>
+                  </div>
+                  <button type="button" class="mini-chip" style="background:#FEECEB; color:#C92A2A;" onclick="removeDebt(${i})">Yopildi ✕</button>
+                </div>
+              `).join('')
+            }
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function saveCashBalance() {
+      const val = Number(document.getElementById('cash-input').value || 0);
+      const data = getUserData();
+      data.cashBalance = val;
+      saveUserData(data);
+      renderWalletTab('overview');
+      showToast("Balans saqlandi");
+    }
+
+    function addExpense() {
+      const amount = Number(document.getElementById('exp-amount').value || 0);
+      const note = document.getElementById('exp-note').value.trim();
+      if (amount <= 0) return showToast("Summani kiriting!");
+      const data = getUserData();
+      data.expenses.push({ cat: activeExpenseCat, amount, note, date: getTodayStr() });
+      if (data.cashBalance >= amount) data.cashBalance -= amount;
+      saveUserData(data);
+      renderWalletTab('overview');
+      showToast("Xarajat saqlandi");
+    }
+
+    function changeCoin(denom, delta) {
+      const data = getUserData();
+      data.coins[denom] = Math.max(0, (data.coins[denom] || 0) + delta);
+      saveUserData(data);
+      renderWalletTab('coins');
+    }
+
+    function addDebt() {
+      const person = document.getElementById('debt-person').value.trim();
+      const amount = Number(document.getElementById('debt-amount').value || 0);
+      const type = document.getElementById('debt-type').value;
+      if (!person || amount <= 0) return showToast("Ism va summani kiriting!");
+      const data = getUserData();
+      data.debts.push({ person, amount, type });
+      saveUserData(data);
+      renderWalletTab('debts');
+      showToast("Qarz qo'shildi");
+    }
+
+    function removeDebt(idx) {
+      const data = getUserData();
+      data.debts.splice(idx, 1);
+      saveUserData(data);
+      renderWalletTab('debts');
+      showToast("Qarz yopildi");
+    }
+
+    /* ==================== 2. KUN TARTIBI (NO MARSHRUT & VAZIFALAR) ==================== */
+    function renderRoutineTab(tab) {
+      const data = getUserData();
+      const box = document.getElementById('sheet-content');
+
+      let html = `
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab ${tab==='waterbook'?'active':''}" onclick="renderRoutineTab('waterbook')">Suv & Kitob</button>
+          <button type="button" class="sub-tab ${tab==='focus'?'active':''}" onclick="renderRoutineTab('focus')">Fokus 25/5</button>
+        </div>
+      `;
+
+      if (tab === 'waterbook') {
+        const pct = Math.min(100, Math.round((data.waterGlasses / data.waterGoal) * 100));
+        const bookPct = data.bookTotal > 0 ? Math.min(100, Math.round((data.bookRead / data.bookTotal) * 100)) : 0;
+        html += `
+          <div class="white-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-weight:800; font-size:16px;">💧 Suv balansi</span>
+              <span style="font-weight:800; color:var(--mandarin);">${(data.waterGlasses*0.25).toFixed(2)} / ${(data.waterGoal*0.25).toFixed(2)} L</span>
+            </div>
+            <div style="height:10px; background:#F1ECE1; border-radius:99px; overflow:hidden; margin-bottom:14px;">
+              <div style="height:100%; width:${pct}%; background:var(--mandarin); transition:width 0.25s;"></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn-primary" onclick="adjustWater(1)">+ 1 stakan (250 ml)</button>
+              <button type="button" class="btn-primary btn-soft" onclick="adjustWater(-1)">- 1 stakan</button>
+            </div>
+          </div>
+
+          <div class="white-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-weight:800; font-size:16px;">📖 Kitob mutolaasi</span>
+              <span style="font-weight:800; color:var(--choco);">${bookPct}%</span>
+            </div>
+            <input type="text" id="book-title-inp" class="inp" value="${data.bookTitle}" placeholder="Kitob nomi">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="number" id="book-read-inp" class="inp" value="${data.bookRead}" placeholder="O'qilgan bet">
+              <input type="number" id="book-total-inp" class="inp" value="${data.bookTotal}" placeholder="Jami bet">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn-primary btn-choco" onclick="saveBookProgress()">Saqlash</button>
+              <button type="button" class="btn-primary btn-soft" onclick="addTenPages()">+ 10 bet o'qidim</button>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'focus') {
+        const mins = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+        const secs = String(focusSeconds % 60).padStart(2, '0');
+        html += `
+          <div class="white-box" style="text-align:center; padding:26px 16px;">
+            <div style="display:inline-flex; gap:6px; background:var(--cream-light); padding:4px; border-radius:999px; margin-bottom:16px;">
+              <button type="button" class="mini-chip" style="${focusMode==='work'?'background:var(--mandarin);color:#fff;':''}" onclick="setFocusMode('work')">Fokus 25 daq</button>
+              <button type="button" class="mini-chip" style="${focusMode==='break'?'background:var(--choco);color:#fff;':''}" onclick="setFocusMode('break')">Tanaffus 5 daq</button>
+            </div>
+            <div id="focus-timer-display" style="font-size:52px; font-weight:800; color:var(--choco); font-variant-numeric:tabular-nums; margin:10px 0 20px;">
+              ${mins}:${secs}
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px;">
+              <button type="button" class="btn-primary" style="max-width:130px;" onclick="startFocus()">Boshlash</button>
+              <button type="button" class="btn-primary btn-soft" style="max-width:130px;" onclick="pauseFocus()">To'xtatish</button>
+            </div>
+            <p style="margin:16px 0 0; font-size:12px; color:var(--muted); font-weight:700;">Bugun yakunlangan sessiyalar: ${data.focusCount} ta</p>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function adjustWater(delta) {
+      const data = getUserData();
+      data.waterGlasses = Math.max(0, data.waterGlasses + delta);
+      saveUserData(data);
+      renderRoutineTab('waterbook');
+    }
+
+    function saveBookProgress() {
+      const data = getUserData();
+      data.bookTitle = document.getElementById('book-title-inp').value.trim() || "Kitob";
+      data.bookRead = Math.max(0, Number(document.getElementById('book-read-inp').value || 0));
+      data.bookTotal = Math.max(1, Number(document.getElementById('book-total-inp').value || 200));
+      saveUserData(data);
+      renderRoutineTab('waterbook');
+      showToast("Kitob natijasi saqlandi");
+    }
+
+    function addTenPages() {
+      const data = getUserData();
+      data.bookRead = Math.min(data.bookTotal, data.bookRead + 10);
+      saveUserData(data);
+      renderRoutineTab('waterbook');
+      showToast("+10 bet qo'shildi!");
+    }
+
+    function setFocusMode(mode) {
+      pauseFocus();
+      focusMode = mode;
+      focusSeconds = mode === 'work' ? 25 * 60 : 5 * 60;
+      renderRoutineTab('focus');
+    }
+
+    function startFocus() {
+      if (focusInterval) return;
+      focusInterval = setInterval(() => {
+        if (focusSeconds > 0) {
+          focusSeconds--;
+          const el = document.getElementById('focus-timer-display');
+          if (el) {
+            el.textContent = `${String(Math.floor(focusSeconds/60)).padStart(2,'0')}:${String(focusSeconds%60).padStart(2,'0')}`;
+          }
+        } else {
+          pauseFocus();
+          if (focusMode === 'work') {
+            const data = getUserData();
+            data.focusCount += 1;
+            saveUserData(data);
+          }
+          showToast("Vaqt tugadi!");
+        }
+      }, 1000);
+    }
+
+    function pauseFocus() {
+      if (focusInterval) {
+        clearInterval(focusInterval);
+        focusInterval = null;
+      }
+    }
+
+    /* ==================== 3. MOOD CALENDAR (DailyBean Style) ==================== */
+    function renderMoodCalendar() {
+      const data = getUserData();
+      const box = document.getElementById('sheet-content');
+      const monthNames = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+      const weekdays = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+
+      const selectedMood = data.moods[selectedCalDate] || '';
+
+      // Calendar math (Monday first)
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const startOffset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      let cellsHtml = '';
+      for (let i = 0; i < startOffset; i++) {
+        cellsHtml += `<div></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const mId = data.moods[dateStr];
+        const isToday = dateStr === todayStr;
+        const isSelected = dateStr === selectedCalDate;
+
+        cellsHtml += `
+          <div class="cal-cell ${isToday ? 'today' : ''} ${isSelected ? 'active-day' : ''}" onclick="selectCalDay('${dateStr}')">
+            <div class="cal-day-num">${d}</div>
+            ${mId ? getMoodSVG(mId, 34) : `<div class="cal-empty-slot"></div>`}
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="white-box">
+          <div class="mood-question">Hozir o'zingizni qanday his qilyapsiz?</div>
+          <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px; font-weight:700;">
+            Tanlangan sana: <span style="color:var(--mandarin);">${selectedCalDate}</span>
+          </div>
+          <div class="mood-picker-row">
+            ${MOODS.map(m => `
+              <button type="button" class="mood-choice ${selectedMood === m.id ? 'selected' : ''}" onclick="setDayMood('${m.id}')">
+                ${getMoodSVG(m.id, 36)}
+                <span>${m.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="white-box">
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
+            <div class="cal-month-title">${monthNames[calViewMonth]} ${calViewYear}</div>
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1)">›</button>
+          </div>
+          <div class="cal-weekdays">
+            ${weekdays.map(w => `<div>${w}</div>`).join('')}
+          </div>
+          <div class="cal-grid">
+            ${cellsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCalDay(dateStr) {
+      selectedCalDate = dateStr;
+      renderMoodCalendar();
+    }
+
+    function setDayMood(moodId) {
+      const data = getUserData();
+      data.moods[selectedCalDate] = moodId;
+      saveUserData(data);
+      renderMoodCalendar();
+      const mObj = MOODS.find(m => m.id === moodId);
+      showToast(`${selectedCalDate}: ${mObj ? mObj.label : ''} saqlandi`);
+    }
+
+    function changeCalMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderMoodCalendar();
+    }
+
+    /* ==================== INFO, PRIVACY & PROFILE MODALS ==================== */
+    function openInfoModal(type) {
+      const overlay = document.getElementById('info-overlay');
+      const body = document.getElementById('info-modal-body');
+      const users = getUsers();
+      const u = currentUser && users[currentUser] ? users[currentUser] : null;
+
+      if (type === 'about') {
+        body.innerHTML = `
+          <h2 style="margin:0 0 6px; font-size:20px; font-weight:800; color:var(--choco);">Mandarin ilovasi haqida</h2>
+          <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Shaxsiy moliya, suv-kitob tartibi va kunlik emotsiyalar kalendari.</p>
+          <div style="background:var(--cream-light); border-radius:18px; padding:14px; font-size:13px; line-height:1.55; margin-bottom:12px;">
+            <strong>Asosiy imkoniyatlar:</strong><br>
+            • <strong>Pul va Hamyon:</strong> Xarajatlar, tayyor pullar, tanga ustunlari va qarzlar nazorati.<br>
+            • <strong>Kun tartibi:</strong> Kunlik suv balansi, kitob mutolaasi va Fokus 25/5 taymeri.<br>
+            • <strong>Kayfiyat Kalendari:</strong> 7 xil emotsiya orqali har kunlik ruhiy holatni kuzatish.
+          </div>
+          <div style="background:#FAF8F4; border:1px solid var(--border); border-radius:18px; padding:14px; font-size:13px; line-height:1.5; margin-bottom:14px;">
+            <strong>Xotira turi:</strong> Qurilma xotirasi (Browser LocalStorage). Ma'lumotlaringiz to'g'ridan-to'g'ri o'z qurilmangizda saqlanadi va internetsiz ham ishlaydi.
+          </div>
+          <button type="button" class="btn-primary" onclick="document.getElementById('info-overlay').classList.remove('open')">Tushunarli</button>
+        `;
+      } else if (type === 'privacy') {
+        body.innerHTML = `
+          <h2 style="margin:0 0 6px; font-size:20px; font-weight:800; color:var(--choco);">Maxfiylik siyosati</h2>
+          <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Ma'lumotlaringiz xavfsizligi kafolati</p>
+          <div style="background:var(--cream-light); border-radius:18px; padding:14px; font-size:13px; line-height:1.55; margin-bottom:14px;">
+            1. <strong>To'liq maxfiylik:</strong> Kiritilgan moliyaviy yozuvlar va emotsiyalar hech qanday tashqi serverga yuborilmaydi.<br><br>
+            2. <strong>PIN-kod himoyasi:</strong> Har bir foydalanuvchi o'z profilini 4 xonali tezkor PIN-kod bilan himoyalaydi.<br><br>
+            3. <strong>To'liq boshqaruv:</strong> Istalgan vaqtda akkaunt va barcha yozuvlarni butunlay o'chirishingiz mumkin.
+          </div>
+          ${u ? `<button type="button" class="btn-primary btn-danger" style="margin-bottom:8px;" onclick="deleteCurrentAccount()">Akkaunt va ma'lumotlarni o'chirish</button>` : ''}
+          <button type="button" class="btn-primary btn-choco" onclick="document.getElementById('info-overlay').classList.remove('open')">Yopish</button>
+        `;
+      } else if (type === 'profile') {
+        body.innerHTML = `
+          <h2 style="margin:0 0 4px; font-size:20px; font-weight:800; color:var(--choco);">${u ? u.name : 'Foydalanuvchi'}</h2>
+          <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Login: ${currentUser || 'Mehmon'}</p>
+          <button type="button" class="btn-primary btn-soft" style="margin-bottom:8px;" onclick="document.getElementById('info-overlay').classList.remove('open'); openPinScreen('change');">
+            🔑 4 talik PIN-kodni o'zgartirish
+          </button>
+          <button type="button" class="btn-primary btn-soft" style="margin-bottom:8px;" onclick="openInfoModal('about')">
+            ℹ️ Ilova haqida
+          </button>
+          <button type="button" class="btn-primary btn-soft" style="margin-bottom:8px;" onclick="openInfoModal('privacy')">
+            🔒 Maxfiylik siyosati
+          </button>
+          <button type="button" class="btn-primary btn-danger" onclick="logoutUser()">
+            🚪 Ilovadan chiqish
+          </button>
+        `;
+      }
+
+      overlay.classList.add('open');
+    }
+
+    function deleteCurrentAccount() {
+      if (!confirm("Haqiqatan ham akkauntingiz va barcha saqlangan ma'lumotlaringizni o'chirmoqchimisiz?")) return;
+      if (currentUser) {
+        const users = getUsers();
+        delete users[currentUser];
+        saveUsers(users);
+        localStorage.removeItem(DATA_PREFIX + currentUser);
+      }
+      logoutUser();
+      showToast("Akkaunt o'chirildi");
+    }
+  </script>
+</body>
+</html>
